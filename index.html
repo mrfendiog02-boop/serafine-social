@@ -146,6 +146,8 @@ svg.ver{width:16px;height:16px;color:var(--rose);flex:none;vertical-align:-2px}
 .utag.sm{font-size:11px;padding:1px 8px}
 .utag.t-creador{color:var(--rose)}.utag.t-nano{background:#fdeef2;color:#c23a6a}.utag.t-micro{background:#f7dfee;color:#a3307a}.utag.t-macro{background:#ecdcf6;color:#6f3aa8}.utag.t-mega{background:linear-gradient(90deg,#f6a37f,#e0487a);color:#fff}
 .utag.t-marca{background:#f6ecd6;color:#8a6414}.utag.t-personal{background:var(--soft);color:var(--mute)}
+.staff{display:inline-flex;align-items:center;vertical-align:1px;padding:1px 7px 1px;border-radius:999px;border:0;cursor:pointer;font:700 9.5px/1.5 var(--sans,system-ui),sans-serif;letter-spacing:.12em;color:#fff;background:linear-gradient(135deg,#e0497a,#b04fd0 55%,#d9a441);box-shadow:0 1px 4px rgba(176,79,208,.35);flex:none}
+.phead h1 .staff{font-size:11px;padding:2px 9px;vertical-align:4px}
 svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.big{width:26px;height:26px}svg.ver.huge{width:64px;height:64px;margin-bottom:6px}
 .reqs{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
 .reqs li{display:flex;gap:8px;align-items:center;font-weight:600}.reqs li.ok{color:var(--sage)}.reqs li.no{color:var(--warn)}.reqs svg.i{width:18px;height:18px}
@@ -231,6 +233,7 @@ svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.big{width:26px;height:
 .trend:hover{background:var(--soft)}
 .trend small{color:var(--mute);font-size:13px}
 .foot{color:var(--mute);font-size:13px;line-height:1.5}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line,#eadde3)}
 .credit{color:var(--mute);font-size:12px;letter-spacing:.04em;text-align:center;margin:22px 0 6px}.credit b{color:var(--ink,inherit);font-weight:700;letter-spacing:.08em}
 
 /* ===== Botones y campos ===== */
@@ -433,6 +436,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .frames .thumb button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;display:grid;place-items:center;z-index:1}
 .frames .thumb button svg.i{width:14px;height:14px;stroke-width:2.4}
 .drop{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pfmedia{margin:4px 0 20px}.pfcov{position:relative;height:120px;border-radius:14px;overflow:hidden;background:var(--soft)}.pfcov>svg,.pfcov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(20,10,16,.62);color:#fff;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}.pfbtn svg{width:16px;height:16px}.pfav{position:relative;width:88px;margin:-44px 0 0 16px}.pfav>.av{border:4px solid var(--card)}.pfcam{position:absolute;right:-2px;bottom:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent,#e0497a);color:#fff;border:3px solid var(--card);cursor:pointer}.pfcam svg{width:15px;height:15px}.pfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pfacts label{cursor:pointer}
 .filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
 .fl{flex:none;width:72px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .fl .thumb{width:64px;height:80px;border:2px solid transparent;border-radius:12px}
@@ -812,10 +816,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const rich = s => esc(s).replace(/#([\wáéíóúñü]+)/gi, '<a href="#descubrir" class="tag" data-act="tag" data-tag="$1">#$1</a>').replace(/@([a-z0-9._]+)/gi, (m, h) => { const u = Object.values(S.users).find(x => x.h === h.toLowerCase()); return u ? `<a href="#perfil" class="tag" data-act="prof" data-u="${u.id}">@${esc(h)}</a>` : m; });
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const blobUrl = id => typeof window.SERAFINE_BLOB === 'function' ? window.SERAFINE_BLOB(id) : '/_blob/' + id;
+const imgSrc = x => { x = String(x || ''); return /^(img\/|data:image\/)/.test(x) ? x : blobUrl(x); };
 const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta de Claude';
 /* usuario: acepta mayúsculas, espacios, tildes y @, y lo deja en formato válido */
 const normHandle = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@+/, '').trim().replace(/\s+/g, '.').replace(/[^a-z0-9._]/g, '').replace(/\.{2,}/g, '.').slice(0, 30);
-const ver = u => u && u.ver ? `<svg class="ver${accType(u) === 'marca' ? ' gold' : ''}" data-act="verinfo" data-u="${esc(u.id || '')}" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><use href="#i-ver"/></svg>` : '';
+const verMark = u => u && u.ver ? `<svg class="ver${accType(u) === 'marca' ? ' gold' : ''}" data-act="verinfo" data-u="${esc(u.id || '')}" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><use href="#i-ver"/></svg>` : '';
+const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social">STAFF</span>` : '';
+const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|opalo|equipo)/;
+const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
+const ver = u => verMark(u) + (u && u.staff ? ' ' + staffMark(u) : '');
 const uname = u => `<a href="#perfil" class="uname" data-act="prof" data-u="${u.id}">${esc(u.h)}</a>`;
 const num = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : n.toLocaleString('es');
 const money = n => n.toLocaleString('es', {style:'currency', currency:'USD'});
@@ -823,7 +832,7 @@ const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
   return m < 1 ? 'ahora' : m < 60 ? 'hace '+Math.floor(m)+' min' : m < 1440 ? 'hace '+Math.floor(m/60)+' h' : m < 10080 ? 'hace '+Math.floor(m/1440)+' d' : 'hace '+Math.floor(m/10080)+' sem'; };
 const fdate = ts => new Date(ts).toLocaleString('es', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 const av = (u, s=36, ring=null) => {
-  const a = `<span class="av ${u.brand?'brandav':''}" style="--h:${+u.hue||0};width:${s}px;height:${s}px;font-size:${s*.44}px">${u.av ? `<img src="${esc(String(u.av).startsWith('img/') ? u.av : blobUrl(u.av))}" alt="">` : esc((String(u.n||'?').trim()[0]||'?').toUpperCase())}</span>`;
+  const a = `<span class="av ${u.brand?'brandav':''}" style="--h:${+u.hue||0};width:${s}px;height:${s}px;font-size:${s*.44}px">${u.av ? `<img src="${esc(imgSrc(u.av))}" alt="">` : esc((String(u.n||'?').trim()[0]||'?').toUpperCase())}</span>`;
   return ring === null ? a : `<span class="ring ${ring?'seen':''}">${a}</span>`;
 };
 const safeUrl = u => { u = String(u||'').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };
@@ -1069,7 +1078,7 @@ const VIEWS = {
     const likes = posts.reduce((a,p) => a+p.likes, 0);
     const links = (u.links || []).filter(l => safeUrl(l.u));
     return `<div class="wrap">
-      <div class="cover">${u.covA ? `<img src="${esc(blobUrl(u.covA))}" alt="">` : art(+u.cov || u.hue*7+3)}</div>
+      <div class="cover">${u.covA ? `<img src="${esc(imgSrc(u.covA))}" alt="">` : art(+u.cov || u.hue*7+3)}</div>
       <div class="phead">${av(u,124,me ? myActiveStories().length===0 : S.seen.has(id))}
         <div class="id"><h1>${esc(u.n)} ${ver(u)}</h1><div class="idrow"><small>@${esc(u.h)}${(me ? isPrivMe() : u.priv) ? ` · ${ic('lock')} Cuenta privada` : ''}</small>${utag(u)}${me && verState().st === 'pendiente' ? '<span class="pill">Verificación en revisión</span>' : ''}</div>${songPillHtml(id)}</div>
         <div class="pbtns">${me ? `<button class="btn" data-act="edit">Editar perfil</button><button class="btn line" data-act="mediakit">${ic('copy')} Media kit</button><button class="btn line" data-act="shareprof" aria-label="Copiar enlace del perfil">${ic('link')}</button>`
@@ -1279,10 +1288,24 @@ function prevStory(){
   showStory();
 }
 
+function pfMedia(){
+  const me = ME();
+  if (LIVE && !AST) return '<p class="note" id="pfmedia">No se pueden subir fotos en este momento. Inténtalo de nuevo más tarde.</p>';
+  const inp = k => `<input type="file" accept="image/*" data-pf="${k}" hidden>`;
+  return `<div class="pfmedia" id="pfmedia"><div class="pfcov">${me.covA ? `<img src="${esc(imgSrc(me.covA))}" alt="Tu portada">` : art(+me.cov || (+me.hue||0)*7+3)}<label class="pfbtn">${ic('img')} Cambiar portada${inp('covA')}</label></div>
+    <div class="pfav">${av(me, 88)}<label class="pfcam" title="Cambiar foto de perfil" aria-label="Cambiar foto de perfil">${ic('img')}${inp('av')}</label></div>
+    <div class="pfacts"><label class="btn sm line">${me.av ? 'Cambiar foto de perfil' : 'Poner foto de perfil'}${inp('av')}</label><label class="btn sm line">${me.covA ? 'Cambiar portada' : 'Poner portada'}${inp('covA')}</label>${me.av ? '<button type="button" class="btn sm ghost" data-act="pfrm" data-k="av">Quitar foto</button>' : ''}${me.covA ? '<button type="button" class="btn sm ghost" data-act="pfrm" data-k="covA">Quitar portada</button>' : ''}</div></div>`;
+}
+const refreshPf = () => { const b = $('#pfmedia'); if (b) b.outerHTML = pfMedia(); };
+function setPhoto(k, val){
+  if (LIVE) { if (!MY.profile) return; MY.profile[k] = val; putMy('profile'); rebuild(true); }
+  else { ME()[k] = val; save(); render(); }
+  refreshPf();
+}
 function editProfile(){
   const me = ME(), ls = [...(me.links||[]), {t:'',u:''}, {t:'',u:''}, {t:'',u:''}].slice(0,3);
   openOv(`<div class="modal"><form id="pf" class="in" novalidate><h2>Editar perfil</h2><p class="lead">Así te verán marcas y seguidores.</p>
-    ${LIVE && AST ? `<div class="drop"><label class="btn ghost">${ic('img')} Foto de perfil<input type="file" accept="image/*" id="pfav" hidden></label><label class="btn ghost">${ic('img')} Portada<input type="file" accept="image/*" id="pfcov" hidden></label></div>` : ''}
+    ${pfMedia()}
     <label class="field"><span>Nombre</span><input name="n" maxlength="40" required value="${esc(me.n)}"></label>
     <label class="field"><span>Usuario</span><input name="h" maxlength="40" value="${esc(me.h)}" autocapitalize="none" autocorrect="off" spellcheck="false" data-handle></label>
     <p class="note" style="margin:-8px 0 14px" data-hint>Tu usuario será <b>@${esc(me.h)}</b></p>
@@ -1430,7 +1453,7 @@ document.addEventListener('click', e => {
     case 'menu': { const p = P(id), own = p.u === 'yo';
       sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],['Copiar enlace','copylink'],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
         : [['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink'],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
-    case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación' : 'Verificar cuenta','modver',`data-u="${uid}"`]] : [])]); break;
+    case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación' : 'Verificar cuenta','modver',`data-u="${uid}"`]] : [])]); break;
     case 'delask': sheet([['Eliminar definitivamente','delpost',`data-id="${id}"`,'danger']]); break;
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
@@ -1464,6 +1487,9 @@ document.addEventListener('click', e => {
     case 'colopen': S.colOpen = b.dataset.n; render(); break;
     case 'colback': S.colOpen = null; render(); break;
     case 'edit': editProfile(); break;
+    case 'staffinfo': e.preventDefault(); e.stopPropagation(); openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in" style="text-align:center"><p style="margin:6px 0 12px"><span class="staff" style="font-size:14px;padding:4px 14px">STAFF</span></p><h2>Equipo oficial de Serafine</h2><p class="lead">Esta cuenta pertenece al equipo de Serafine Social, creado por OPALO. INC. Solo el equipo puede dar esta distinción.</p><p class="note">El equipo nunca te pedirá tu contraseña ni códigos de acceso por mensaje.</p></div></div>`); break;
+    case 'modstaff': { const k = uidOf(uid), on = !U(uid).staff; modWrite(m => { m.staff = m.staff || {}; if (on) m.staff[k] = {ts:Date.now(), by:MEID}; else delete m.staff[k]; }); hideOv(); toast(on ? '@' + U(uid).h + ' ahora es staff de Serafine' : 'Distinción de staff retirada'); break; }
+    case 'pfrm': setPhoto(b.dataset.k === 'av' ? 'av' : 'covA', null); toast(b.dataset.k === 'av' ? 'Foto de perfil quitada' : 'Portada quitada'); break;
     case 'colab': S.colab = b.dataset.v; save(); render(); toast('Propuesta ' + S.colab); break;
     case 'box': S.box = b.dataset.b; S.chat = null; render(); break;
     case 'chat': S.chat = +b.dataset.i; S.convos[S.chat].read = true; if (LIVE && S.convos[S.chat].conv) { (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Date.now(); } save(); render(); break;
@@ -1503,8 +1529,9 @@ document.addEventListener('click', e => {
 /* publicar: revisa las imágenes antes de subirlas */
 async function publishStory(b){
   if (guardSusp()) return;
-  const s = S.draft.st, chk = await screenMedia([s.img], b); if (!chk) return;
-  if (LIVE) return livePublishStory(s, b, chk.review);
+  const s = S.draft.st, tg = textGuard(s.txt, s.q, s.a, s.b); if (tg.block) return toast(blockMsg(tg.block));
+  const chk = await screenMedia([s.img], b); if (!chk) return;
+  if (LIVE) return livePublishStory(s, b, chk.review || tg.review);
   S.myStories.push({s:s.s, img:s.img, txt:s.txt.trim(), ts:Date.now(), poll: s.poll ? {q:s.q.trim(), a:s.a.trim()||'Sí', b:s.b.trim()||'No', va:12, vb:7, v:null} : null});
   S.draft = newDraft(); save(); toast('Historia compartida'); location.hash = 'inicio';
 }
@@ -1515,8 +1542,9 @@ async function publishDraft(b){
   const tags = (d.tags.match(/@?[a-z0-9._]+/gi) || []).map(h => Object.values(S.users).find(u => u.h === h.replace('@','').toLowerCase())).filter(Boolean).map(u => u.id);
   const srcs = d.m.slice(0, d.type === 'reel' ? 1 : 10).map(it => it.img);
   if (d.type === 'reel' && d.vid) srcs.push(await videoFrame(d.vid));
+  const tg = textGuard(d.cap, d.loc, d.alt, d.audio); if (tg.block) return toast(blockMsg(tg.block));
   const chk = await screenMedia(srcs, b); if (!chk) return;
-  if (LIVE) return livePublish(d, when, tags, b, chk.review);
+  if (LIVE) return livePublish(d, when, tags, b, chk.review || (tg.review ? 'texto' : false));
   const pid = (d.type === 'reel' ? 'r' : 'm') + Date.now();
   S.posts.unshift({id:pid, type:d.type, u:'yo', m:d.m.slice(0, d.type==='reel'?1:10), f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, excl:d.excl, tags, audio:d.audio.trim() || 'Audio original · '+ME().h, likes:0, liked:false, c:[], ts: d.type==='post' && when ? when : Date.now()});
   if (d.vid) S.blobs[pid] = d.vid;
@@ -1580,10 +1608,15 @@ document.addEventListener('change', e => {
     const vu = URL.createObjectURL(f), probe = document.createElement('video'); probe.preload = 'metadata';
     probe.onloadedmetadata = () => { if (probe.duration > REEL_MAX_S + .5) { URL.revokeObjectURL(vu); toast('Los reels pueden durar hasta ' + REEL_MAX_S + ' segundos. Recorta tu video y vuelve a subirlo.'); return; } d.vid = vu; d.vidFile = f; render(); };
     probe.onerror = () => { d.vid = vu; d.vidFile = f; render(); }; probe.src = vu; }
-  else if ((t.id === 'pfav' || t.id === 'pfcov') && t.files[0]) { const isAv = t.id === 'pfav'; toast('Subiendo foto…');
-    readImage(t.files[0], isAv ? 480 : 1600, async url => { if (!url) return toast('No se pudo leer la imagen'); if (guardSusp()) return; const chk = await screenMedia([url]); if (!chk) return; const a = await upload(blobFromDataURL(url)); if (!a || !MY.profile) return;
+  else if (t.dataset && t.dataset.pf && t.files[0]) { const k = t.dataset.pf === 'av' ? 'av' : 'covA', isAv = k === 'av', f = t.files[0]; t.value = '';
+    if (!/^image\//.test(f.type)) return toast('Elige una imagen (JPG, PNG o WebP)');
+    toast(LIVE ? 'Subiendo foto…' : 'Preparando foto…');
+    readImage(f, isAv ? (LIVE ? 480 : 360) : (LIVE ? 1600 : 1200), async url => { if (!url) return toast('No se pudo leer la imagen');
+      const done = () => toast(isAv ? 'Foto de perfil actualizada' : 'Portada actualizada');
+      if (!LIVE) { setPhoto(k, url); done(); return; }
+      if (guardSusp()) return; const chk = await screenMedia([url]); if (!chk) return; const a = await upload(blobFromDataURL(url)); if (!a || !MY.profile) return toast('No se pudo subir la foto. Inténtalo de nuevo.');
       if (chk.review) autoFlag(null, 'Revisión automática de la foto de perfil o portada');
-      MY.profile[isAv ? 'av' : 'covA'] = a; putMy('profile'); rebuild(true); toast(isAv ? 'Foto de perfil actualizada' : 'Portada actualizada'); }); }
+      setPhoto(k, a); done(); }); }
   else if (t.id === 'file' && t.files.length) {
     if (d.m.length === 1 && !d.m[0].img) d.m = [];
     const files = [...t.files].slice(0, 10 - d.m.length); let left = files.length;
@@ -1595,11 +1628,17 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
+  if (f.id === 'staffadd') { if (!LIVE || !ADMIN) return; const h = normHandle(f.h.value), er = $('#stafferr'), u = Object.values(S.users).find(x => x.h === h);
+    if (!u) { er.textContent = h ? 'No existe ninguna cuenta @' + h + '.' : 'Escribe el usuario.'; er.hidden = false; return; }
+    if (u.staff) { er.textContent = '@' + h + ' ya es staff.'; er.hidden = false; return; }
+    const k = uidOf(u.id); modWrite(m => { m.staff = m.staff || {}; m.staff[k] = {ts:Date.now(), by:MEID}; }); toast('@' + h + ' ahora es staff de Serafine'); return; }
   if (f.id === 'reg') {
     const err = $('#regerr'), fail = m => { err.textContent = m; err.hidden = false; };
     const hn = normHandle(f.h.value), nm = f.n.value.trim();
     if (!nm) return fail('Escribe tu nombre.');
     if (hn.length < 3) return fail('Tu usuario necesita al menos 3 letras o números.');
+    { const tg = textGuard(nm, hn); if (tg.block) return fail(blockMsg(tg.block)); }
+    if (reservedHandle(hn)) return fail('Ese usuario está reservado para el equipo de Serafine. Elige otro.');
     if (!f.dob.value) return fail('Escribe tu fecha de nacimiento.');
     const dob = new Date(f.dob.value), now = new Date(); let age = now.getFullYear() - dob.getFullYear();
     if (now < new Date(now.getFullYear(), dob.getMonth(), dob.getDate())) age--;
@@ -1621,6 +1660,8 @@ document.addEventListener('submit', e => {
     const fd = new FormData(f), me = LIVE ? MY.profile : ME();
     const hn = normHandle(fd.get('h')), er = $('#pferr');
     if (hn.length < 3) { er.textContent = 'Tu usuario necesita al menos 3 letras o números.'; er.hidden = false; return; }
+    { const tg = textGuard(fd.get('n'), fd.get('bio'), fd.get('cat'), hn); if (tg.block) { er.textContent = blockMsg(tg.block); er.hidden = false; return; } }
+    if (reservedHandle(hn) && hn !== me.h) { er.textContent = 'Ese usuario está reservado para el equipo de Serafine. Elige otro.'; er.hidden = false; return; }
     if (LIVE && Object.entries(R.profiles).some(([u,x]) => u !== MEID && x && x.h === hn)) { er.textContent = 'Ese usuario ya existe. Prueba con otro.'; er.hidden = false; return; }
     me.n = fd.get('n').trim() || me.n; me.h = hn; me.type = ['personal','creador','marca'].includes(fd.get('tp')) ? fd.get('tp') : 'creador'; me.cat = fd.get('cat').trim() || me.cat; me.bio = fd.get('bio').trim();
     me.links = [0,1,2].map(k => ({t:fd.get('lt'+k).trim(), u:fd.get('lu'+k).trim()})).filter(l => l.u);
@@ -1636,12 +1677,14 @@ document.addEventListener('submit', e => {
   if (f.id === 'rep') { if (LIVE) { const k = (new FormData(f)).get('r'); (MY.reports.items || (MY.reports.items = {}))[uid36()] = {p:f.dataset.id || null, u:f.dataset.u ? uidOf(f.dataset.u) : null, r:REPORTS[+k] || 'Otro motivo', ts:Date.now()}; putMy('reports'); }
     if (f.dataset.id) S.hidden.add(f.dataset.id); save(); closeOv(); toast('Gracias. Revisaremos el reporte y ocultamos esto para ti.'); return; }
   if (f.id === 'dmf') { const t = f.t.value.trim(); if (!t) return; const cv = S.convos[S.chat];
+    const tg = textGuard(t); if (tg.block) return toast('No se envió: parece ' + tg.block.toLowerCase() + '. Revisa las normas de la comunidad.');
     if (LIVE && DMON()) { dmSend(cv.u, t); return; }
     cv.m.push({me:true, t, ts:Date.now()}); save(); render(); $('#dmf input')?.focus(); return; }
   const form = f.closest('.cform'); if (!form) return;
   const t = form.t.value.trim(); if (!t) return;
   const p = P(form.dataset.id); if (!p) return;
   if (guardSusp()) return;
+  const tg = textGuard(t); if (tg.block) return toast(blockMsg(tg.block)); if (tg.review) autoFlag(p.id, 'Revisión automática de un comentario: «' + t.slice(0, 120) + '»');
   const rr = form.dataset.reply || null;
   if (LIVE) { (MY.comments.items || (MY.comments.items = {}))[uid36()] = {p:p.id, t, r:rr, ts:Date.now()}; putMy('comments'); S.open.add(p.id);
     const rc = rr && p.c.find(c => c.id === rr); if (rc && rc.uid !== MEID) pushNotify(rc.uid, 'reply', p.id); if (p.u !== 'yo' && (!rc || rc.uid !== uidOf(p.u))) pushNotify(uidOf(p.u), 'comment', p.id);
@@ -1727,14 +1770,14 @@ function rebuild(quiet){
     users[idOf(u)] = {id:idOf(u), uid:u, h:str(p.h, 30).toLowerCase(), n:str(p.n, 40) || str(p.h, 30), hue:(+p.hue || 0) % 360, cat:str(p.cat, 40) || 'Creador de contenido', bio:str(p.bio, 150),
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
       av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0,
-      type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], song:cleanSong(p.song),
+      type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], song:cleanSong(p.song),
       vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
   if (!users.yo) users.yo = {id:'yo', uid:MEID, h:'tu_usuario', n:'Tú', hue:330, cat:'', bio:'', links:[], fol:0};
   S.users = users;
   const likes = {};
   Object.entries(acts).forEach(([u, x]) => { if (!users[idOf(u)]) return; Object.entries((x && x.likes) || {}).forEach(([pid, ts]) => (likes[pid] = likes[pid] || []).push([u, +ts || 0])); });
   const cm = {};
-  Object.entries(coms).forEach(([u, d]) => { if (!users[idOf(u)] || (susp[u] && u !== MEID)) return; Object.entries((d && d.items) || {}).forEach(([cid, x]) => { if (!x || !x.p) return;
+  Object.entries(coms).forEach(([u, d]) => { if (!users[idOf(u)] || (susp[u] && u !== MEID)) return; Object.entries((d && d.items) || {}).forEach(([cid, x]) => { if (!x || !x.p || (R.mod.hiddenC || {})[cid]) return;
     (cm[x.p] = cm[x.p] || []).push({u:idOf(u), uid:u, t:str(x.t, 300), ts:+x.ts || 0, id:cid, r:x.r ? str(x.r, 40) : null}); }); });
   const clk = {};
   Object.entries(acts).forEach(([u, x]) => { if (!users[idOf(u)]) return; Object.keys((x && x.clikes) || {}).forEach(cid => (clk[cid] = clk[cid] || []).push(u)); });
@@ -1786,7 +1829,7 @@ function dmSend(uid, t, silent){
 function liveStories(){
   const out = [];
   Object.entries(LV.sts || {}).forEach(([u, d]) => { const id = idOf(u); if (u === MEID || !S.users[id] || S.blocked.has(id) || S.users[id].susp || !canView(id)) return;
-    const fr = Object.entries((d && d.items) || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H).sort((a, b) => a[1].ts - b[1].ts)
+    const fr = Object.entries((d && d.items) || {}).filter(([sid, x]) => x && Date.now() - x.ts < 24*H && !(R.mod.hiddenS || {})[sid]).sort((a, b) => a[1].ts - b[1].ts)
       .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), ts:+x.ts}));
     if (fr.length) out.push({u:id, fr, ts:fr[fr.length-1].ts}); });
   return out;
@@ -1855,6 +1898,15 @@ function panelLive(){
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="mediakit">${ic('copy')} Copiar media kit</button><a class="btn line" href="#colabs">${ic('brief')} Buscar colaboraciones</a></div></div>`;
 }
 
+/* equipo de Serafine (staff): solo administradores pueden dar o quitar la distinción */
+function staffSection(){
+  const list = Object.keys(R.mod.staff || {}).map(k => S.users[idOf(k)]).filter(Boolean);
+  return `<section><h2>Equipo de Serafine · staff (${list.length})</h2><p class="note" style="margin:0 0 10px">La distinción <span class="staff">STAFF</span> aparece junto al nombre en todo Serafine. Solo las cuentas administradoras pueden darla o quitarla.</p>
+    ${list.map(u => `<div class="modrow">${av(u, 46)}<div><b>${esc(u.n)}</b> ${staffMark(u)}<br><small>@${esc(u.h)}${u.id === 'yo' ? ' · tú' : ''}</small></div><button class="btn sm line" data-act="modstaff" data-u="${u.id}">Quitar</button></div>`).join('')}
+    ${!ME().staff ? `<button class="btn sm" data-act="modstaff" data-u="yo" style="margin:4px 0 12px">Darme la distinción de staff</button>` : ''}
+    <form id="staffadd" class="row2" style="align-items:end;grid-template-columns:minmax(0,1fr) auto"><label class="field" style="margin:0"><span>Dar staff a otra cuenta</span><input name="h" placeholder="@usuario" autocapitalize="none" autocorrect="off" spellcheck="false"></label><button class="btn">Dar staff</button></form>
+    <p class="err" id="stafferr" hidden></p></section>`;
+}
 /* moderación (solo administradores) */
 function modView(){
   if (!LIVE || !ADMIN) return `<div class="set"><h1>Moderación</h1><p class="lead">Esta sección es solo para quienes administran la comunidad.</p></div>`;
@@ -1868,6 +1920,7 @@ function modView(){
   const bad = R.mod.bad || {}, hidden = S.posts.filter(p => (R.mod.hidden || {})[p.id] || p.m.some(it => bad[it.a] || bad[it.v]));
   const susp = Object.entries(R.mod.susp || {}).filter(([u]) => S.users[idOf(u)]);
   return `<div class="set"><h1>Moderación</h1><p class="lead">Objetivo: responder cada reporte y cada mensaje de soporte en menos de 24 horas. Los reportes son anónimos para la persona reportada.</p>
+    ${staffSection()}
     <div class="kpis modk"><div class="kpi"><small>Reportes pendientes</small><b>${reps.length}</b></div><div class="kpi"><small>Mensajes de soporte</small><b>${tickets.length}</b></div><div class="kpi"><small>Fuera de plazo</small><b class="${late ? 'warnc' : ''}">${late}</b></div><div class="kpi"><small>Cuentas suspendidas</small><b>${susp.length}</b></div></div>
     <section><h2>Reportes pendientes (${reps.length})</h2>${reps.length ? reps.map(x => { const p = x.p && P(x.p), tu = x.u ? U(idOf(x.u)) : p ? U(p.u) : null, au = p ? p.u : tu && tu.id;
       return `<div class="modrow">${p ? `<button class="thumb" data-act="open" data-id="${p.id}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : tu ? av(tu, 46) : ''}
@@ -1919,7 +1972,7 @@ async function livePublish(d, when, tags, btn, review){
   const pid = uid36();
   MY.posts.items[pid] = {type:d.type, m, f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, excl:d.excl, tags:tags.map(uidOf),
     audio:d.audio.trim() || 'Audio original · ' + ME().h, ts:d.type === 'post' && when ? when : Date.now()};
-  putMy('posts'); if (review) autoFlag(pid, 'Revisión automática de imagen: posible contenido sensible');
+  putMy('posts'); if (review) autoFlag(pid, review === 'texto' ? 'Revisión automática del texto: posible contenido sensible' : 'Revisión automática de imagen: posible contenido sensible');
   rebuild(true); S.draft = newDraft(); afterPublish(d, when);
   function done(){ if (btn) { btn.disabled = false; btn.textContent = 'Compartir'; } }
 }
@@ -2536,6 +2589,28 @@ async function screenMedia(srcs, btn){
   return {review:r.score >= SCAN_REVIEW, score:r.score, scanned:r.ok};
 }
 function autoFlag(p, r){ if (!LIVE) return; (MY.reports.items || (MY.reports.items = {}))[uid36()] = {p:p || null, u:p ? null : MEID, r, auto:1, ts:Date.now()}; putMy('reports'); }
+
+
+/* --- guardián de textos: primera revisión, al momento, en el dispositivo ---
+   Bloquea amenazas, contenido sexual con menores, propaganda de grupos terroristas o extremistas violentos (de cualquier ideología)
+   y lenguaje sexual explícito. Lo dudoso se publica pero va a revisión. La segunda revisión la hace la IA del servidor (función «moderar»).
+   No se bloquea a nadie por su religión, origen o ideas: «Islam», «Alá», «mezquita», «Biblia», etc. son palabras normales. */
+const normTxt = t => ' ' + String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[0@4]/g, m => ({'0':'o','@':'a','4':'a'})[m]).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/5|\$/g, 's').replace(/7/g, 't')
+  .replace(/[^a-zñ\s]/g, ' ').replace(/(.)\1{2,}/g, '$1$1').replace(/\s+/g, ' ') + ' ';
+const TXT_BLOCK = [
+  ['Amenazas o violencia', /\b(te|los|las|lo|la|les|os) (voy|vamos|van) a (matar|violar|apunalar|disparar|quemar|degollar|decapitar)|\b(te|los|las|lo|la) mato\b|\bvoy a matar(te|los|las|lo|la)\b|\bvoy a matar a (ese|esa|este|esta|tu|su|los|las|todos)\b|\bojala (te|se) mueras?\b|\bte voy a buscar y\b|\bviolar(te|la|lo|los|las)\b|\b(i ?will|i ?ll|gonna) (kill|rape|shoot|stab) (you|u)\b|\bkill yourself\b|\bkys\b|\bsuicidate\b/],
+  ['Contenido sexual con menores', /\b(pedofil|paidofil|pederast)\w*|\b(child|kid|teen) ?(porn|nudes?)|\b(nin[ao]s?|menor(es)?|chamac[ao]s?|chiquit[ao]s?) (desnud|en pelotas|xxx|porno|nudes?)\w*|\bcp (link|vendo|tengo|compro)\b|\bvendo (fotos|videos) de (nin[ao]s|menores)\b/],
+  ['Propaganda terrorista o extremista violenta', /\b(viva|unete a|apoyo a|gloria a|larga vida a?l?) ?(el )?(isis|daesh|estado islamico|al ?qaeda|boko haram|kkk|ku klux klan|tercer reich)\b|\b(heil hitler|sieg heil|white power|poder blanco|1488|14 ?88|muerte a los (judios|musulmanes|cristianos|negros|gays|gitanos|inmigrantes))\b|\b(kill|death to) (all )?(jews|muslims|christians|blacks|gays)\b|\bhay que (matar|exterminar|eliminar) a (los|las|todos)\b/],
+  ['Contenido sexual explícito', /\b(porno|porn|pornografia|xxx|hentai|vendo (pack|packs|contenido|nudes|fotos hot)|mando (pack|nudes)|nudes|sexo explicito|chupamela|mamada|follame|culear|pajear)\b/]
+];
+const TXT_REVIEW = /\b(daesh|estado islamico|al ?qaeda|boko haram|yihadista|jihadist|neonazi|bomba casera|onlyfans|desnud\w*|muerete|matate|masturb\w*|puta|puto|perra|zorra|marica|maricon|negrata|sudaca|panchito|moro de mierda|terrorist|whore|slut|fag|nigg\w*)\b/;
+function textGuard(...parts){
+  const t = normTxt(parts.join(' \n '));
+  for (const [why, re] of TXT_BLOCK) if (re.test(t)) return {block:why};
+  return TXT_REVIEW.test(t) ? {review:true} : {};
+}
+const blockMsg = why => `No se puede publicar: parece ${why.toLowerCase()}. Revisa las normas de la comunidad.`;
 
 /* --- vistas reales de publicaciones (alcance) --- */
 let viewIO = null, pvT = null;
