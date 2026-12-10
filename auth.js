@@ -237,9 +237,10 @@
   let email = '';
   const HOME = location.origin + location.pathname;
   let recovering = /[?&]reset=1/.test(location.search);
+  let cur = '';
   function view(step, msg){
-    box.hidden = false;
-    if (step === 'start' && !PROV) { box.innerHTML = `<div class="card">${brand}<p class="lead">Un momento…</p></div>`; provReady.then(() => { if (!box.hidden) view('start', msg); }); return; }
+    box.hidden = false; cur = step;
+    if (step === 'start' && !PROV) { cur = 'prov'; box.innerHTML = `<div class="card">${brand}<p class="lead">Un momento…</p></div>`; provReady.then(() => { if (!box.hidden && cur === 'prov') view('start', msg); }); return; }
     const other = (PROV.apple ? '<button class="btn block" data-l="apple" style="margin-bottom:10px;background:#000;color:#fff">Continuar con Apple</button>' : '')
       + (PROV.google ? '<button class="btn block line" data-l="google" style="margin-bottom:10px">Continuar con Google</button>' : '')
       + (PROV.phone ? '<button class="btn block line" data-l="phone">Continuar con tu teléfono</button>' : '');
@@ -376,10 +377,12 @@
     try { const {data} = await sb.rpc('is_admin'); isAdmin = !!data; } catch (e) { isAdmin = false; }
     const ident = (s.user.app_metadata && s.user.app_metadata.provider) || '';
     window.SERAFINE_ACCOUNT = ident === 'google' ? 'tu cuenta de Google' : ident === 'phone' ? 'tu número de teléfono' : s.user.email ? s.user.email : 'tu cuenta';
+    window.SERAFINE_PASSWORD = ident === 'email' ? async pw => { const {error} = await sb.auth.updateUser({password:pw}); return error ? friendly(error) : ''; } : null;
+    window.SERAFINE_SIGNOUT_ALL = async () => { try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
     box.hidden = true; box.innerHTML = '';
     resolveReady();
     resumePush();
   }
   sb.auth.onAuthStateChange((ev, s) => { if (ev === 'PASSWORD_RECOVERY') recovering = true; if (s) onSession(s); });
-  sb.auth.getSession().then(({data}) => { if (data && data.session) onSession(data.session); else view('start'); });
+  sb.auth.getSession().then(({data}) => { if (data && data.session) onSession(data.session); else if (!cur || cur === 'prov') view('start'); });
 })();

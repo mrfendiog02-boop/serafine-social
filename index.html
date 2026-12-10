@@ -1149,7 +1149,7 @@ const VIEWS = {
         <label class="field"><span>Precio de tu suscripción (USD al mes)</span><input type="number" id="price" min="0.99" max="99" step="0.5" value="${s.price}"></label>
         ${verRow()}</section>
       <section><h2>Legal</h2><div class="rowline"><div>Términos de uso</div><button class="btn sm line" data-act="legal" data-k="terminos">Leer</button></div><div class="rowline"><div>Política de privacidad</div><button class="btn sm line" data-act="legal" data-k="privacidad">Leer</button></div><div class="rowline"><div>Créditos de las fotos de ejemplo</div><button class="btn sm line" data-act="legal" data-k="creditos">Ver</button></div></section>
-      ${LIVE ? `<section><h2>Cuenta</h2><p class="note" style="margin:0 0 10px">Entras con ${esc(ACCOUNT())}. ${ADMIN ? 'Administras esta comunidad.' : ''}</p><div style="display:flex;gap:10px;flex-wrap:wrap">${ADMIN ? '<a class="btn" href="#moderar">Abrir moderación</a>' : ''}${typeof window.SERAFINE_SIGNOUT === 'function' ? '<button class="btn line" data-act="signout">Cerrar sesión</button>' : ''}${typeof window.SERAFINE_DELETE === 'function' ? '<button class="btn line" data-act="delacct" style="color:var(--warn)">Eliminar mi cuenta</button>' : ''}</div></section>${credit()}</div>`
+      ${LIVE ? `<section><h2>Cuenta</h2><p class="note" style="margin:0 0 10px">Entras con ${esc(ACCOUNT())}. ${ADMIN ? 'Administras esta comunidad.' : ''}</p><div style="display:flex;gap:10px;flex-wrap:wrap">${ADMIN ? '<a class="btn" href="#moderar">Abrir moderación</a>' : ''}${typeof window.SERAFINE_SIGNOUT === 'function' ? '<button class="btn line" data-act="signout">Cerrar sesión</button>' : ''}${typeof window.SERAFINE_PASSWORD === 'function' ? '<button class="btn line" data-act="pwchange">Cambiar contraseña</button>' : ''}${typeof window.SERAFINE_SIGNOUT_ALL === 'function' ? '<button class="btn line" data-act="signoutall">Cerrar sesión en todos los dispositivos</button>' : ''}${typeof window.SERAFINE_DELETE === 'function' ? '<button class="btn line" data-act="delacct" style="color:var(--warn)">Eliminar mi cuenta</button>' : ''}</div></section>${credit()}</div>`
         : `<section><h2>Cuenta</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn line" data-act="logout">Cerrar sesión</button><button class="btn line" data-act="reset" style="color:var(--warn)">Borrar todos los datos de esta demo</button></div></section>${credit()}</div>`}`;
   },
   moderar(){ return modView();
@@ -1490,6 +1490,11 @@ document.addEventListener('click', e => {
     case 'colopen': S.colOpen = b.dataset.n; render(); break;
     case 'colback': S.colOpen = null; render(); break;
     case 'edit': editProfile(); break;
+    case 'pwchange': openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><form class="in" id="pwf"><h2>Cambiar contraseña</h2><p class="lead">Elige una contraseña nueva de al menos 8 caracteres.</p>
+      <label class="field"><span>Contraseña nueva</span><input name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span>Repítela</span><input name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="err" id="pwerr" hidden></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn">Guardar</button></div></form></div>`); break;
+    case 'signoutall': if (confirm('Se cerrará tu sesión en todos tus dispositivos, también en este. ¿Seguir?')) window.SERAFINE_SIGNOUT_ALL(); break;
     case 'staffinfo': e.preventDefault(); e.stopPropagation(); openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in" style="text-align:center"><p style="margin:6px 0 12px"><span class="staff" style="font-size:14px;padding:4px 14px">STAFF</span></p><h2>Equipo oficial de Serafine</h2><p class="lead">Esta cuenta pertenece al equipo de Serafine Social, creado por OPALO. INC. Solo el equipo puede dar esta distinción.</p><p class="note">El equipo nunca te pedirá tu contraseña ni códigos de acceso por mensaje.</p></div></div>`); break;
     case 'modstaff': { const k = uidOf(uid), on = !U(uid).staff; modWrite(m => { m.staff = m.staff || {}; if (on) m.staff[k] = {ts:Date.now(), by:MEID}; else delete m.staff[k]; }); hideOv(); toast(on ? '@' + U(uid).h + ' ahora es staff de Serafine' : 'Distinción de staff retirada'); break; }
     case 'pfrm': setPhoto(b.dataset.k === 'av' ? 'av' : 'covA', null); toast(b.dataset.k === 'av' ? 'Foto de perfil quitada' : 'Portada quitada'); break;
@@ -1631,6 +1636,10 @@ document.addEventListener('change', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target;
+  if (f.id === 'pwf') { const er = $('#pwerr'), pw = f.pw.value; const fail = m => { er.textContent = m; er.hidden = false; };
+    if (pw.length < 8) return fail('La contraseña necesita al menos 8 caracteres.'); if (pw !== f.pw2.value) return fail('Las contraseñas no coinciden.');
+    const b = f.querySelector('.btn:not(.ghost)'); b.disabled = true;
+    window.SERAFINE_PASSWORD(pw).then(msg => { b.disabled = false; if (msg) return fail(msg); hideOv(); toast('Contraseña actualizada'); }); return; }
   if (f.id === 'staffadd') { if (!LIVE || !ADMIN) return; const h = normHandle(f.h.value), er = $('#stafferr'), u = Object.values(S.users).find(x => x.h === h);
     if (!u) { er.textContent = h ? 'No existe ninguna cuenta @' + h + '.' : 'Escribe el usuario.'; er.hidden = false; return; }
     if (u.staff) { er.textContent = '@' + h + ' ya es staff.'; er.hidden = false; return; }
