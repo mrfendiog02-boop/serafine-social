@@ -1,0 +1,14 @@
+/* Serafine Social · configuración
+   Valores de Supabase → Project Settings → API Keys (proyecto serafine-social, EE. UU. Este).
+   La clave publicable es pública por diseño: la seguridad la dan las reglas de supabase.sql.
+   NUNCA pongas aquí la clave service_role. */
+window.SERAFINE_CONFIG = {
+  supabaseUrl: 'https://apkzpcxvsrdknlbflcdy.supabase.co',
+  supabaseAnonKey: 'sb_publishable_fJMcSVtvPBIwLvS5uQX2lQ_JVel0oPK',
+  // Correo de soporte que se muestra en Ajustes → Ayuda y seguridad (lo exigen la App Store y Google Play).
+  support: '',
+  // Notificaciones en el navegador: clave PÚBLICA VAPID (ver LEEME.md → Notificaciones push). Déjala vacía si no las usas.
+  vapidPublicKey: '',
+  // Países que aparecen al entrar con número (nombre, prefijo)
+  phoneCountries: [['México','+52'],['Estados Unidos','+1'],['España','+34'],['Argentina','+54'],['Colombia','+57'],['Chile','+56'],['Perú','+51'],['Venezuela','+58'],['Ecuador','+593'],['Guatemala','+502'],['República Dominicana','+1'],['Uruguay','+598']]
+};

@@ -1,0 +1,4 @@
+Revisión de imágenes de Serafine
+- NSFWJS 4.4.0 (modelo MobileNetV2), © Infinite Red, licencia MIT (ver LICENSE-nsfwjs.txt).
+- Incluye TensorFlow.js 4.x, © Google LLC, licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+El modelo se ejecuta en el dispositivo; las fotos no se envían a ningún servidor para esta revisión.
