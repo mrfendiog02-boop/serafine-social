@@ -149,17 +149,38 @@
       }).subscribe();
       setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000);
     },
-    async send(other, text){
+    /* cambia solo MI documento de la conversación: dms/<conv>/m/<yo> */
+    async mut(other, fn){
       const me = uid(); if (!me || !other || other === me) throw new Error('destino no válido');
       const conv = [me, other].sort().join('_'), path = 'dms/' + conv + '/m/' + me;
-      const cur = this.rows[path] || {items:{}}, items = {...(cur.items || {})};
-      items[Date.now().toString(36) + Math.random().toString(36).slice(2, 6)] = {t:String(text).slice(0, 1000), ts:Date.now()};
-      const keep = Object.entries(items).sort((x, y) => x[1].ts - y[1].ts).slice(-300);
-      const data = {items:Object.fromEntries(keep)};
+      const cur = this.rows[path] || {items:{}};
+      const data = fn({items:{...(cur.items || {})}, rx:{...(cur.rx || {})}, seen:+cur.seen || 0});
+      const keep = Object.entries(data.items).sort((x, y) => x[1].ts - y[1].ts).slice(-300);
+      data.items = Object.fromEntries(keep);
+      const rxk = Object.keys(data.rx); if (rxk.length > 400) rxk.slice(0, rxk.length - 400).forEach(k => delete data.rx[k]);
       this.rows[path] = data;
       const {error} = await sb.from(TABLE).upsert({path, parent:'dms/' + conv + '/m', data, updated_at:new Date().toISOString()});
       if (error) throw error;
-    }
+    },
+    send(other, msg){
+      const m = typeof msg === 'string' ? {t:msg} : (msg || {}), x = {ts:Date.now()};
+      if (m.t) x.t = String(m.t).slice(0, 1000);
+      if (m.a) x.a = String(m.a).slice(0, 80);
+      if (m.v) { x.v = String(m.v).slice(0, 80); x.d = Math.min(600, Math.max(0, +m.d || 0)); }
+      if (m.r && m.r.k) x.r = {w:String(m.r.w || '').slice(0, 40), k:String(m.r.k).slice(0, 40), t:String(m.r.t || '').slice(0, 80)};
+      if (!x.t && !x.a && !x.v) return Promise.reject(new Error('vacío'));
+      const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      return this.mut(other, d => { d.items[k] = x; return d; });
+    },
+    del(other, k){ return this.mut(other, d => { delete d.items[k]; return d; }); },
+    react(other, key, emoji){ return this.mut(other, d => { if (emoji) d.rx[key] = String(emoji).slice(0, 8); else delete d.rx[key]; return d; }); },
+    seen(other){ return this.mut(other, d => { d.seen = Date.now(); return d; }); },
+    /* «escribiendo…»: aviso efímero por Realtime, no se guarda nada */
+    onTyping(cb){ const me = uid(); if (!me || this._tch) return; this._tch = sb.channel('typ-' + me).on('broadcast', {event:'t'}, pl => cb(pl && pl.payload && pl.payload.f)).subscribe(); },
+    typing(other){ const me = uid(), now = Date.now(); if (!me || !other || (this._tt && now - this._tt < 2500)) return; this._tt = now;
+      const oc = this._oc || (this._oc = {}); let ch = oc[other];
+      if (!ch) { ch = oc[other] = sb.channel('typ-' + other); ch.subscribe(); }
+      try { ch.send({type:'broadcast', event:'t', payload:{f:me}}); } catch (e) {} }
   };
 
 
