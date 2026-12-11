@@ -9,6 +9,10 @@ window.SERAFINE_CONFIG = {
   support: '',
   // Notificaciones en el navegador: clave PÚBLICA VAPID (ver LEEME.md → Notificaciones push). Déjala vacía si no las usas.
   vapidPublicKey: '',
+  // Membresía «Serafine Verificado»: precio que se muestra y enlace de pago de Stripe (Payment Link, empieza por https://buy.stripe.com/).
+  // Mientras memberLink esté vacío, la app ofrece «Avísame cuando se abra».
+  memberPrice: '7,99 $ al mes',
+  memberLink: '',
   // Países que aparecen al entrar con número (nombre, prefijo)
   phoneCountries: [['México','+52'],['Estados Unidos','+1'],['España','+34'],['Argentina','+54'],['Colombia','+57'],['Chile','+56'],['Perú','+51'],['Venezuela','+58'],['Ecuador','+593'],['Guatemala','+502'],['República Dominicana','+1'],['Uruguay','+598']]
 };
