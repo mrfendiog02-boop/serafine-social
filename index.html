@@ -857,6 +857,25 @@ video.mirror{transform:scaleX(-1)}
 .sbar .pin{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
 .field>span.locin{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card);margin:0;font-weight:400}.field>span.locin:focus-within{border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 18%,transparent)}.field>span.locin input:focus{outline:none}
 .locin .pin{width:18px;height:18px;flex:none;fill:none;stroke:var(--rose);stroke-width:2}.locin input{border:0!important;padding-left:0!important;background:none!important;box-shadow:none!important;flex:1;min-width:0}
+.cam-room{position:fixed;inset:0;z-index:150;background:#0c0912;display:flex;justify-content:center;color:#fff}
+.cam-shell{position:relative;width:100%;max-width:520px;height:100%;overflow:hidden}
+.cam-stage{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;overflow:hidden;background:#151020;max-height:100%;width:100%}
+.cam-stage.r-historia,.cam-stage.r-reel{aspect-ratio:9/16;height:auto;max-width:calc(100dvh * 9 / 16)}.cam-stage.r-post{aspect-ratio:4/5;height:auto;max-width:calc(100dvh * 4 / 5)}
+@media (max-aspect-ratio:9/16){.cam-stage{border-radius:0}}@media (min-aspect-ratio:9/16){.cam-stage{border-radius:22px}}
+.cam-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 30px;font-size:14px;opacity:.85}
+.cam-top{position:absolute;z-index:3;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between}
+.cam-top .dir-x{display:grid;place-items:center}.cam-mode{padding:5px 14px;border-radius:999px;background:rgba(20,14,30,.5);backdrop-filter:blur(8px);font:800 13px system-ui}
+.cam-bottom{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:10px 8px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,6,16,.75) 30%)}
+.cam-shotrow{display:flex;justify-content:center;margin-top:8px}
+.cam-shot{width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;padding:5px;background:conic-gradient(#ff7eb6,#c79bff,#7fd0ff,#ffa6d2,#ff7eb6);box-shadow:0 8px 24px rgba(255,120,190,.45);transition:transform .15s}
+.cam-shot i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #0c0912;transition:all .25s}.cam-shot:active{transform:scale(.9)}
+.cam-shot.vid i{background:#ff4f8b}.cam-shot.vid.on i{border-radius:12px;transform:scale(.55);border-width:0}
+.cam-hint{text-align:center;font-size:12px;opacity:.75;margin:8px 0 0}
+.cam-rec{position:absolute;z-index:3;top:calc(62px + env(safe-area-inset-top));left:0;right:0;margin:auto;width:max-content;display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,79,139,.85);font:800 13px system-ui}
+.cam-rec i{width:9px;height:9px;border-radius:50%;background:#fff;animation:kwBob 1s ease-in-out infinite}
+.cam-flash{position:absolute;inset:0;z-index:5;background:#fff;animation:camFlash .26s ease-out forwards}@keyframes camFlash{from{opacity:.9}to{opacity:0}}
+.cam-room .dir-fxtabs{justify-content:center}
+.btn.cambtn{background:linear-gradient(120deg,#ff5f8f,#c3a4ff);color:#fff;border:0}.btn.cambtn .dic{width:18px;height:18px;vertical-align:-4px;margin-right:2px}
 .dir-inq{width:100%;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none;margin-bottom:4px}
 .dir-inq::placeholder{color:rgba(255,255,255,.6)}.dir-inq:focus{border-color:#ffb8d2}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
@@ -1027,10 +1046,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='688a8581'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='f2c3c104'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=688a8581"></script>
-<script src="auth.js?v=688a8581"></script>
+<script src="config.js?v=f2c3c104"></script>
+<script src="auth.js?v=f2c3c104"></script>
 <script>
 {
 /* =========================================================
@@ -1421,7 +1440,7 @@ const VIEWS = {
       const s = d.st;
       return head + `<div class="create"><div><div class="media tall story" style="width:auto;aspect-ratio:9/16;border-radius:22px">${s.img ? `<img src="${esc(s.img)}" alt="">` : art(s.s)}<div class="shade"></div>
         <div class="stxt" id="stxtp">${esc(s.txt)}</div><div id="slocp">${locSticker((s.loc || '').trim(), !(s.locOn ?? stLocDef()))}</div>${s.poll ? `<div class="poll"><b id="pq">${esc(s.q || 'Tu pregunta')}</b><div class="opts"><span class="res"><span id="pa">${esc(s.a)}</span></span><span class="res"><span id="pb">${esc(s.b)}</span></span></div></div>` : ''}</div></div>
-        <div><div class="drop"><label class="btn ghost">${ic('img')} Subir foto<input type="file" accept="image/*" id="sfile" hidden></label><button class="btn ghost" data-act="sgen">${ic('spark')} Otra foto de ejemplo</button><button class="btn" data-act="studio" data-story="1">${ic('wand')} Editar</button></div>
+        <div><div class="drop"><button class="btn cambtn" data-act="camopen" data-m="historia">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir foto<input type="file" accept="image/*" id="sfile" hidden></label><button class="btn ghost" data-act="sgen">${ic('spark')} Otra foto de ejemplo</button><button class="btn" data-act="studio" data-story="1">${ic('wand')} Editar</button></div>
           <label class="field"><span>Texto</span><input id="stxt" maxlength="80" value="${esc(s.txt)}" placeholder="Escribe algo bonito"></label>
           <label class="field"><span>Ubicación</span><span class="locin">${PIN}<input id="sloc" maxlength="60" value="${esc(s.loc || '')}" placeholder="Ej.: El Bronx, Nueva York" autocomplete="off"></span></label>
           ${(s.loc || '').trim() ? `<label class="switch"><input type="checkbox" id="slocon" ${(s.locOn ?? stLocDef()) ? 'checked' : ''}><span>Mostrar la ubicación en la historia</span></label><p class="note" style="margin:-4px 0 12px">${(s.locOn ?? stLocDef()) ? 'Todos los que vean tu historia verán dónde fue tomada.' : 'Oculta: solo tú la verás y podrás mostrarla después desde tu historia.'}</p>` : ''}
@@ -1433,8 +1452,8 @@ const VIEWS = {
       : `<div class="media">${media({m:d.m, f:d.f, u:'yo'})}</div><div class="frames">${d.m.map((it,k) => `<span class="thumb">${one(it,d.f)}<button class="ed" data-act="studio" data-k="${k}" aria-label="Editar foto ${k+1}">${ic('edit')}</button>${d.m.length>1?`<button data-act="rmframe" data-k="${k}" aria-label="Quitar">${ic('x')}</button>`:''}</span>`).join('')}</div>`;
     return head + `<div class="create"><div>${prev}</div>
       <div>
-        <div class="drop">${t==='reel' ? `<label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Otra foto de ejemplo</button>`
-          : `<label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Añadir foto de ejemplo</button><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
+        <div class="drop">${t==='reel' ? `<button class="btn cambtn" data-act="camopen" data-m="reel">${dirIco('cam')} Grabar</button><label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Otra foto de ejemplo</button>`
+          : `<button class="btn cambtn" data-act="camopen" data-m="post">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Añadir foto de ejemplo</button><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
         ${t==='post' ? `<p class="field"><span>Filtros</span></p><div class="filters">${PRESETS.map(([k,n]) => `<button class="fl ${(d.preset||'none')===k?'on':''}" data-act="preset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}${PRO_FX.has(k) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`
           : `<p class="field"><span>Filtro del video</span></p><div class="filters">${FILTERS.map(([n,f]) => `<button class="fl ${d.f===f?'on':''}" data-act="filter" data-f="${f}"><span class="thumb">${one(d.m[0], f)}</span>${n}${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`}
         <label class="field"><span>Descripción</span><textarea id="cap" maxlength="2200" placeholder="Cuenta la historia y suma #etiquetas o @menciones">${esc(d.cap)}</textarea></label>
@@ -3761,13 +3780,14 @@ function dirLensDraw(c, k, f, W, H, t){
 }
 /* elegir filtro, belleza o efecto */
 function dirFxSel(){ return DIR.fxSel || (DIR.fxSel = {c:0, b:0, l:'none'}); }
-function dirFxApply(i){ const st = dirFxSel(); st.c = Math.max(0, Math.min(FILTERS.length - 1, +i || 0)); DIR.fxI = st.c; if (DIR.fxp) DIR.fxp.color(FILTERS[st.c][1]); dirFxRedraw(); }
-function dirBeautyApply(i){ const st = dirFxSel(); st.b = Math.max(0, Math.min(BEAUTY.length - 1, +i || 0)); if (DIR.fxp) DIR.fxp.beauty = BEAUTY[st.b][1]; dirFxRedraw(); }
+const fxTargets = () => [DIR.fxp, CAM && CAM.fxp].filter(Boolean);
+function dirFxApply(i){ const st = dirFxSel(); st.c = Math.max(0, Math.min(FILTERS.length - 1, +i || 0)); DIR.fxI = st.c; fxTargets().forEach(p => p.color(FILTERS[st.c][1])); dirFxRedraw(); }
+function dirBeautyApply(i){ const st = dirFxSel(); st.b = Math.max(0, Math.min(BEAUTY.length - 1, +i || 0)); fxTargets().forEach(p => p.beauty = BEAUTY[st.b][1]); dirFxRedraw(); }
 function dirLensApply(k){
   const st = dirFxSel(); if (!LENS_ICO[k]) k = 'none'; st.l = k;
-  if (k === 'none') { if (DIR.fxp) { DIR.fxp.lens = 'none'; DIR.fxp.face = null; } return dirFxRedraw(); }
+  if (k === 'none') { fxTargets().forEach(p => { p.lens = 'none'; p.face = null; }); return dirFxRedraw(); }
   DIR.fmLoading = !FM; dirFxRedraw();
-  dirLensLoad().then(() => { DIR.fmLoading = false; if (dirFxSel().l === k && DIR.fxp) DIR.fxp.lens = k; dirFxRedraw(); },
+  dirLensLoad().then(() => { DIR.fmLoading = false; if (dirFxSel().l === k) fxTargets().forEach(p => p.lens = k); dirFxRedraw(); },
     () => { DIR.fmLoading = false; st.l = 'none'; dirFxRedraw(); toast('No se pudo cargar el efecto. Revisa tu conexión e inténtalo otra vez.'); });
 }
 /* arranca el procesador con la cámara y lo muestra en la vista indicada */
@@ -3777,6 +3797,88 @@ function dirFxMount(where){
   const box = $(where); if (!box) return;
   if (DIR.fxp) { const o = DIR.fxp.out; o.classList.toggle('mirror', DIR.facing === 'user'); box.appendChild(o); }
 }
+
+
+/* ---------- cámara de Serafine (historias, publicaciones y reels) con filtros, belleza y efectos de cara ---------- */
+let CAM = null;
+const CAM_RATIO = {historia:9/16, reel:9/16, post:4/5};
+async function camOpen(mode){
+  if (CAM) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('Tu navegador no permite usar la cámara.');
+  const r = document.createElement('div'); r.id = 'camroom'; r.className = 'cam-room';
+  r.innerHTML = `<div class="cam-shell"><div class="cam-stage r-${mode}" id="camstage"><p class="cam-msg">Pidiendo permiso para la cámara…</p></div>
+    <div class="cam-top"><button class="dir-x" data-act="camx" aria-label="Cerrar cámara">${ic('x')}</button><span class="cam-mode">${mode === 'historia' ? 'Historia' : mode === 'reel' ? 'Reel' : 'Publicación'}</span>
+      <button class="dir-x" data-act="camflip" aria-label="Cambiar de cámara">${dirIco('flip')}</button></div>
+    <div class="cam-rec" id="camrec" hidden><i></i><span>0:00</span></div>
+    <div class="cam-bottom"><div class="dir-fxbox">${dirFxStrip()}</div>
+      <div class="cam-shotrow"><button class="cam-shot${mode === 'reel' ? ' vid' : ''}" data-act="camshot" aria-label="${mode === 'reel' ? 'Grabar video' : 'Tomar foto'}"><i></i></button></div>
+      <p class="cam-hint">${mode === 'reel' ? 'Toca para grabar y otra vez para terminar (hasta 60 s)' : 'Toca para tomar la foto'}</p></div></div>`;
+  document.body.appendChild(r); document.body.style.overflow = 'hidden';
+  CAM = {mode, facing:'user'};
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}}, audio:mode === 'reel' ? {echoCancellation:true, noiseSuppression:true} : false});
+    if (!CAM || !$('#camroom')) { st.getTracks().forEach(t => t.stop()); return; }
+    CAM.stream = st; CAM.track = st.getVideoTracks()[0];
+    CAM.fxp = dirFxPipe(CAM.track);
+    const stage = $('#camstage'), m = stage.querySelector('.cam-msg'); if (m) m.remove();
+    if (CAM.fxp) { const sel = dirFxSel(); CAM.fxp.color(FILTERS[sel.c][1]); CAM.fxp.beauty = BEAUTY[sel.b][1]; CAM.fxp.out.classList.add('mirror'); stage.appendChild(CAM.fxp.out); if (sel.l !== 'none') dirLensApply(sel.l); }
+    else { const v = document.createElement('video'); v.className = 'dir-out mirror'; v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = st; stage.appendChild(v); CAM.plain = v; }
+  } catch (e) { const m = $('#camstage .cam-msg'); if (m) m.textContent = 'No pudimos usar la cámara. Revisa los permisos de cámara' + (mode === 'reel' ? ' y micrófono' : '') + ' del navegador.'; }
+}
+function camClose(){
+  if (!CAM) return; const c = CAM; CAM = null;
+  if (c.rec && c.rec.state !== 'inactive') { c.cancel = true; try { c.rec.stop(); } catch (e) {} }
+  clearInterval(c.recT); if (c.fxp) c.fxp.stop(); if (c.stream) c.stream.getTracks().forEach(t => t.stop());
+  const r = $('#camroom'); if (r) r.remove(); if (ov.hidden && !$('#dirroom')) document.body.style.overflow = '';
+}
+async function camFlip(){
+  if (!CAM || !CAM.track) return;
+  try { const face = CAM.facing === 'user' ? 'environment' : 'user';
+    const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false}), nt = ns.getVideoTracks()[0];
+    const old = CAM.track; CAM.track = nt; CAM.stream.removeTrack(old); CAM.stream.addTrack(nt); old.stop(); CAM.facing = face;
+    if (CAM.fxp) { CAM.fxp.source(nt); CAM.fxp.out.classList.toggle('mirror', face === 'user'); } else if (CAM.plain) { CAM.plain.srcObject = CAM.stream; CAM.plain.classList.toggle('mirror', face === 'user'); }
+  } catch (e) { toast('Este dispositivo no tiene otra cámara.'); }
+}
+/* foto: recorta al formato (9:16 historia, 4:5 publicación) y la guarda como se ve en pantalla */
+function camPhoto(){
+  const src = CAM.fxp ? CAM.fxp.out : CAM.plain; if (!src) return;
+  const W0 = src.width || src.videoWidth, H0 = src.height || src.videoHeight; if (!W0 || !H0) return toast('La cámara aún se está preparando.');
+  const ratio = CAM_RATIO[CAM.mode] || 1; let sw = W0, sh = W0 / ratio; if (sh > H0) { sh = H0; sw = H0 * ratio; }
+  const outW = Math.min(1080, Math.round(sw)), outH = Math.round(outW / ratio), c = document.createElement('canvas'); c.width = outW; c.height = outH;
+  const x = c.getContext('2d'); if (CAM.facing === 'user') { x.translate(outW, 0); x.scale(-1, 1); }
+  x.drawImage(src, (W0 - sw) / 2, (H0 - sh) / 2, sw, sh, 0, 0, outW, outH);
+  const url = c.toDataURL('image/jpeg', .9), d = S.draft, mode = CAM.mode;
+  const fl = document.createElement('div'); fl.className = 'cam-flash'; $('#camroom').appendChild(fl);
+  setTimeout(() => { camClose();
+    if (mode === 'historia') { d.st.img = url; d.st.orig = null; d.st.ed = null; }
+    else { if (d.m.length === 1 && /^img\//.test(d.m[0].img || '')) d.m = []; if (d.m.length >= 10) return toast('Máximo 10 fotos'); d.m.push({img:url}); }
+    render(); toast('Foto lista ✨'); }, 260);
+}
+/* video para reels: graba la imagen con filtros y el sonido */
+function camRecord(){
+  if (CAM.rec && CAM.rec.state === 'recording') { CAM.rec.stop(); return; }
+  if (!window.MediaRecorder) return toast('Tu navegador no permite grabar video.');
+  const vt = CAM.fxp ? CAM.fxp.track : CAM.track, st = new MediaStream([vt, ...CAM.stream.getAudioTracks()]);
+  const mime = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  let rec; try { rec = new MediaRecorder(st, mime ? {mimeType:mime, videoBitsPerSecond:2500000} : undefined); } catch (e) { return toast('No se pudo empezar a grabar.'); }
+  const parts = []; CAM.rec = rec; CAM.t0 = Date.now();
+  rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  rec.onstop = () => { const c = CAM; clearInterval(c && c.recT); if (!c || c.cancel) return; const sec = (Date.now() - c.t0) / 1000;
+    const type = (rec.mimeType || 'video/webm').split(';')[0], blob = new Blob(parts, {type});
+    camClose(); if (sec < 1 || !blob.size) return toast('El video es muy corto.');
+    const d = S.draft, f = new File([blob], 'reel.' + (type.includes('mp4') ? 'mp4' : 'webm'), {type});
+    if (d.vid && String(d.vid).startsWith('blob:')) URL.revokeObjectURL(d.vid); d.vid = URL.createObjectURL(blob); d.vidFile = f; render(); toast('Video listo ✨'); };
+  rec.start(500);
+  const sb = $('.cam-shot'), bar = $('#camrec'); if (sb) sb.classList.add('on'); if (bar) bar.hidden = false;
+  CAM.recT = setInterval(() => { if (!CAM) return; const s = (Date.now() - CAM.t0) / 1000, el = $('#camrec span'); if (el) el.textContent = fmtDur(s); if (s >= 60) CAM.rec.stop(); }, 250);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="camopen"],[data-act="camx"],[data-act="camflip"],[data-act="camshot"]'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation(); const a = b.dataset.act;
+  if (a === 'camopen') camOpen(b.dataset.m || 'historia'); else if (a === 'camx') camClose(); else if (a === 'camflip') camFlip();
+  else if (a === 'camshot' && CAM) { if (CAM.mode === 'reel') camRecord(); else camPhoto(); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && CAM) camClose(); });
 
 /* ---------- preparar el directo ---------- */
 async function dirSetup(){
