@@ -468,7 +468,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .phead .ring>.av{border-width:4px}
 .phead .id{flex:1;padding:68px 0 6px;min-width:200px}
 .phead h1{font-size:clamp(28px,4vw,38px);margin:0;display:flex;align-items:center;gap:8px}
-.phead h1 svg.ver{width:22px;height:22px}
+.phead h1 svg.ver{width:28px;height:28px}
 .phead .id small{color:var(--mute)}
 .pbtns{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:8px}
 .pinfo{padding:16px 22px 0;max-width:640px}
@@ -1662,6 +1662,9 @@ document.addEventListener('click', e => {
     case 'modver': { const k = uidOf(uid); if (U(uid).ver) { modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
       const want = VT_OLD[(U(uid).vr || {}).type] || (U(uid).vr || {}).type;
       sheet([...ALL_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + (VT_EMOJI[t] || '') + ' ' + (t === 'oficial' ? 'Sello negro: cuenta oficial de OPALO. INC' : t === 'icono' ? 'Sello nebulosa: ícono o megafamoso' : 'Verificar como ' + n.toLowerCase()), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
+    case 'modverpick': { const cur = U(uid).ver ? vtOf(U(uid)) : '';
+      sheet([...ALL_TYPES.map(([t, n]) => [(t === cur ? '✓ ' : '') + (VT_EMOJI[t] || '') + ' ' + (t === 'oficial' ? 'Estrella negra · cuenta oficial de OPALO. INC' : t === 'icono' ? 'Estrella nebulosa · ícono' : n), 'modverset', `data-u="${uid}" data-t="${t}"`]), ...(cur ? [['Quitar mi estrella de verificación','modverdel',`data-u="${uid}"`,'danger']] : [])]); break; }
+    case 'modverdel': { const k = uidOf(uid); modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
     case 'modverset': { const k = uidOf(uid), t = ALL_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
       modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); kawaiiBurst(); toast('✧ Cuenta verificada como ' + vtLabel(t).toLowerCase()); break; }
     case 'modmem': { const k = uidOf(uid), on = !U(uid).member; if (!on) { modWrite(m => { if (m.members) delete m.members[k]; }); hideOv(); toast('Membresía retirada'); break; }
@@ -2197,6 +2200,11 @@ function memberSection(){
     ${want.length ? `<p class="note" style="margin:12px 0 6px"><b>${want.length}</b> ${want.length === 1 ? 'persona espera' : 'personas esperan'} a que se abran los pagos: ${want.slice(0, 12).map(u => '@' + esc(u.h)).join(', ')}${want.length > 12 ? '…' : ''}</p>` : ''}</section>`;
 }
 /* equipo de Serafine (staff): solo administradores pueden dar o quitar la distinción */
+function selfSection(){
+  const me = ME();
+  return `<section><h2>Tu cuenta</h2><div class="modrow">${av(me, 46)}<div><b>${esc(me.h)}</b> ${ver(me)}<br><small>${me.ver ? 'Tu estrella: ' + esc(vtLabel(vtOf(me))) : 'Aún no tienes estrella de verificación'}${me.member ? ' · miembro' : ''}</small></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-act="modverpick" data-u="yo">${me.ver ? 'Cambiar mi estrella' : 'Ponerme una estrella'}</button><button class="btn sm line" data-act="modmem" data-u="yo">${me.member ? 'Quitarme la membresía' : 'Darme la membresía'}</button>${!me.staff ? '<button class="btn sm line" data-act="modstaff" data-u="yo">Darme STAFF</button>' : ''}</div></section>`;
+}
 function staffSection(){
   const list = Object.keys(R.mod.staff || {}).map(k => S.users[idOf(k)]).filter(Boolean);
   return `<section><h2>Equipo de Serafine · staff (${list.length})</h2><p class="note" style="margin:0 0 10px">La distinción <span class="staff"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span> aparece junto al nombre en todo Serafine. Solo las cuentas administradoras pueden darla o quitarla.</p>
@@ -2218,6 +2226,7 @@ function modView(){
   const bad = R.mod.bad || {}, hidden = S.posts.filter(p => (R.mod.hidden || {})[p.id] || p.m.some(it => bad[it.a] || bad[it.v]));
   const susp = Object.entries(R.mod.susp || {}).filter(([u]) => S.users[idOf(u)]);
   return `<div class="set"><h1>Moderación</h1><p class="lead">Objetivo: responder cada reporte y cada mensaje de soporte en menos de 24 horas. Los reportes son anónimos para la persona reportada.</p>
+    ${selfSection()}
     ${staffSection()}
     <div class="kpis modk"><div class="kpi"><small>Reportes pendientes</small><b>${reps.length}</b></div><div class="kpi"><small>Mensajes de soporte</small><b>${tickets.length}</b></div><div class="kpi"><small>Fuera de plazo</small><b class="${late ? 'warnc' : ''}">${late}</b></div><div class="kpi"><small>Cuentas suspendidas</small><b>${susp.length}</b></div></div>
     <section><h2>Reportes pendientes (${reps.length})</h2>${reps.length ? reps.map(x => { const p = x.p && P(x.p), tu = x.u ? U(idOf(x.u)) : p ? U(p.u) : null, au = p ? p.u : tu && tu.id;
