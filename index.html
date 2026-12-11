@@ -794,7 +794,33 @@ video.mirror{transform:scaleX(-1)}
 .dir-shell{position:relative;width:min(100%,520px);height:100%;overflow:hidden;color:#fff}
 .dir-stage{position:absolute;inset:0;background:#120e1c}
 .dir-stage::before{content:"";position:absolute;inset:-20px;background:var(--bgimg,none) center/cover;filter:blur(18px) saturate(1.2);opacity:.55}
-.dir-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir-tile{position:absolute;inset:0;overflow:hidden;transition:inset .35s cubic-bezier(.3,1.2,.5,1)}
+.dir-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir-stage.duo .dir-tile.main{bottom:50%}.dir-stage.duo .dir-tile.guest{top:50%;border-top:2px solid rgba(255,255,255,.75)}
+.dir-tile.guest{background:linear-gradient(160deg,#3a2457,#1c2f45)}
+.dir-gph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 26px;color:#efe8fb;font-size:13px}
+.dir-gname{position:absolute;left:12px;top:12px;z-index:1;padding:3px 10px;border-radius:999px;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);font:700 12px system-ui}
+.dir-gname::before{content:"✦ ";color:#ffcf6e}
+.dir-gx{position:absolute;right:12px;top:10px;z-index:1;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,95,143,.85);color:#fff;font:800 12px system-ui;cursor:pointer}
+.dir-stage.duo .dir-ph{bottom:50%}
+.dir-room.host .dir-tile.guest .dir-gx{top:auto;bottom:12px}
+.dir-ask{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);cursor:pointer;background:rgba(20,14,30,.45);backdrop-filter:blur(8px);font-size:20px;transition:transform .15s,background .2s}
+.dir-ask.on{background:linear-gradient(135deg,#ffcf6e,#ff8a5b);border-color:transparent;animation:kwBob 1.6s ease-in-out infinite}
+.dir-ask:active{transform:scale(.88)}
+.dir-inv{position:relative}
+.dir-rq{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#ff5f8f;color:#fff;font:800 11px/18px system-ui;font-style:normal;box-shadow:0 0 0 2px rgba(20,14,30,.6)}
+.dir-panel{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:58%;overflow-y:auto;padding:14px 14px 10px;border-radius:24px;background:rgba(24,17,38,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);animation:kwPop .3s cubic-bezier(.3,1.4,.5,1) both}
+.dir-phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dir-phead b{font-size:16px}
+.dir-x.sm{width:30px;height:30px}.dir-x.sm svg{width:15px;height:15px}
+.dir-plabel{margin:12px 0 6px;font:800 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d9c9ff}
+.dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
+.dir-prow{display:flex;align-items:center;gap:10px;padding:7px 0}
+.dir-prow .av{flex:none}.dir-prow .dir-pt{flex:1;min-width:0;line-height:1.25}.dir-prow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dir-prow small{color:rgba(255,255,255,.65);font-size:12px}
+.pill{border:0;border-radius:999px;padding:7px 13px;font:800 12.5px system-ui;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.pill.yes{background:linear-gradient(120deg,#ff5f8f,#c3a4ff)}.pill.no{background:rgba(255,255,255,.14)}.pill:disabled{opacity:.6;cursor:default}
+.dir-ask-card{position:absolute;z-index:6;left:14px;right:14px;top:34%;padding:18px;border-radius:24px;text-align:center;background:rgba(255,255,255,.96);color:#2b1830;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;animation:kwPop .35s cubic-bezier(.3,1.4,.5,1) both}
+.dir-ask-card b{font-size:16px}.dir-ask-card small{color:#6b5c75}
+.dir-ask-card div{display:flex;gap:8px;justify-content:center;margin-top:8px}.dir-ask-card .pill.no{background:#f1ecf6;color:#5b4a73}
 .dir-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 30px;color:#efe8fb;font-size:14.5px}
 .dir-ph .av{box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 .dir-ph:not(.demo) .av{animation:stFloat 2.4s ease-in-out infinite}
@@ -934,8 +960,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=df1c2281"></script>
-<script src="auth.js?v=df1c2281"></script>
+<script src="config.js?v=b02dd28f"></script>
+<script src="auth.js?v=b02dd28f"></script>
 <script>
 {
 /* =========================================================
@@ -3464,7 +3490,10 @@ function dirRoomOpen(u, title, host){
   dirRoomClose();
   const r = document.createElement('div'); r.id = 'dirroom'; r.className = 'dir-room' + (host ? ' host' : '');
   r.innerHTML = `<div class="dir-shell">
-    <div class="dir-stage"><video id="dirvid" playsinline autoplay></video><div class="dir-ph">${av(u, 96)}<p>${host ? 'Encendiendo tu cámara…' : 'Conectando con el directo…'}</p></div></div>
+    <div class="dir-stage"><div class="dir-tile main"><video id="dirvid" playsinline autoplay></video></div>
+      <div class="dir-tile guest" id="dirguest" hidden><video id="dirvid2" playsinline autoplay></video><div class="dir-gph" hidden></div><span class="dir-gname"></span>
+        <button class="dir-gx" data-act="dirguestx" hidden>${host ? 'Quitar' : 'Dejar de emitir'}</button></div>
+      <div class="dir-ph">${av(u, 96)}<p>${host ? 'Encendiendo tu cámara…' : 'Conectando con el directo…'}</p></div></div>
     <div class="dir-top">${av(u, 38)}<div class="dir-who"><b>${esc(u.n)}</b><small>@${esc(u.h)}</small></div>
       <span class="livepill">EN DIRECTO</span><span class="dir-count">${ic('user')} <b data-dircount>0</b></span>
       <button class="dir-x" data-act="dirclose" aria-label="${host ? 'Terminar directo' : 'Salir'}">${ic('x')}</button></div>
@@ -3472,9 +3501,12 @@ function dirRoomOpen(u, title, host){
     <div class="dir-chat" id="dirchat" aria-live="polite"></div>
     <div class="dir-hearts" id="dirhearts" aria-hidden="true"></div>
     <form class="dir-bar" id="dirform" autocomplete="off"><input name="t" maxlength="200" placeholder="Escribe un comentario…" aria-label="Comentario">
+      ${host ? '' : '<button class="dir-ask" type="button" data-act="dirreq" aria-label="Pedir unirme al directo" title="Pedir unirme al directo">🙋</button>'}
       <button class="dir-heart" type="button" data-act="dirheart" aria-label="Enviar corazón">${ic('heart')}</button></form>
-    ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono">🎙️</button><button data-act="dircam" aria-label="Cámara">📷</button><button data-act="dirflip" aria-label="Cambiar de cámara">🔄</button><button class="end" data-act="dirend">Terminar</button></div>`
+    ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono">🎙️</button><button data-act="dircam" aria-label="Cámara">📷</button><button data-act="dirflip" aria-label="Cambiar de cámara">🔄</button>
+      <button class="dir-inv" data-act="dirpanel" aria-label="Invitar y solicitudes">🙋<em class="dir-rq" hidden></em></button><button class="end" data-act="dirend">Terminar</button></div>`
       : (ADMIN || (ME() || {}).staff) && LIVE ? `<div class="dir-ctrl"><button class="end" data-act="dirban">Terminar este directo (STAFF)</button></div>` : ''}
+    <div class="dir-panel" id="dirpanel" hidden></div>
   </div>`;
   document.body.appendChild(r); document.body.style.overflow = 'hidden';
 }
@@ -3482,19 +3514,33 @@ function dirRoomClose(){ const r = $('#dirroom'); if (r) r.remove(); if (ov.hidd
 function dirShow(){ const r = $('#dirroom'); if (r) r.hidden = false; }
 function dirStageOn(){ const p = $('.dir-ph'); if (p) p.hidden = true; }
 function dirCount(n){ document.querySelectorAll('[data-dircount]').forEach(b => b.textContent = num(n || 0)); }
+const dirInfo = () => { const me = ME(); return {n:me.n, h:me.h, hue:me.hue, av:me.av || null}; };
+const dirSafeInfo = m => ({n:String(m.n || '').slice(0, 40), h:String(m.h || '').slice(0, 30), hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null});
+
+/* ---------- pantalla dividida: invitado ---------- */
+function dirGuestTile(info, stream, opts){
+  const g = $('#dirguest'); if (!g) return;
+  const st = $('.dir-stage'); if (st) st.classList.toggle('duo', !!info);
+  if (!info) { g.hidden = true; const v = $('#dirvid2'); if (v) v.srcObject = null; return; }
+  g.hidden = false; g.querySelector('.dir-gname').textContent = '@' + info.h;
+  const v = $('#dirvid2'), ph = g.querySelector('.dir-gph');
+  if (stream) { v.srcObject = stream; v.muted = !!(opts && opts.self); v.classList.toggle('mirror', !!(opts && opts.self)); v.play().catch(() => {}); ph.hidden = true; }
+  else { v.srcObject = null; ph.hidden = false; ph.innerHTML = av(info, 64) + '<small>Conectando su cámara…</small>'; }
+  const x = g.querySelector('.dir-gx'); x.hidden = !(DIR.host || (opts && opts.self));
+}
 
 /* ---------- emitir ---------- */
 function dirGoLive(title){
-  DIR.host = true; DIR.live = true; DIR.hostId = dirMe(); DIR.title = title; DIR.startTs = Date.now(); DIR.chat = []; DIR.peers = new Map();
+  Object.assign(DIR, {host:true, live:true, hostId:dirMe(), title, startTs:Date.now(), chat:[], peers:new Map(), vinfo:new Map(), reqs:new Map(), guest:null, gsend:new Map(), invited:new Set()});
   dirRoomOpen(ME(), title, true);
   const v = $('#dirvid'); v.srcObject = DIR.stream; v.muted = true; v.classList.toggle('mirror', DIR.facing === 'user'); v.play().catch(() => {}); dirStageOn();
   const api = dirApi();
   if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
   else dirDemoHost();
-  dirSys('Estás en directo ♡ Saluda a tu comunidad.');
+  dirSys('Estás en directo ♡ Saluda a tu comunidad. Con 🙋 puedes invitar a alguien a tu directo.');
 }
 function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
-  DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size}); }
+  DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size, guest:DIR.guest ? DIR.guest.info.h : null}); }
 function dirHostTick(){
   dirAnnounce(); if (DIR.room) DIR.room.send({t:'stats', v:DIR.peers.size}); dirCount(DIR.peers.size);
   const ban = ((R.mod || {}).liveban || {})[MEID]; if (ban && ban > DIR.startTs) { dirEnd(); toast('El equipo de Serafine terminó tu directo por no cumplir las normas.'); }
@@ -3503,28 +3549,95 @@ const dirIce = (pc, c) => { if (!c) return; if (pc._ready) pc.addIceCandidate(c)
 const dirFlush = pc => { pc._ready = true; (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {})); pc._q = []; };
 function dirOnHost(m){
   if (m.to && m.to !== DIR.hostId) return;
-  if (m.t === 'join') { if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from); }
+  const g = DIR.guest, fromGuest = g && g.id === m.from;
+  if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from); dirPanelDraw(); }
   else if (m.t === 'answer') { const pc = DIR.peers.get(m.from); if (pc) pc.setRemoteDescription(m.sdp).then(() => dirFlush(pc)).catch(() => {}); }
   else if (m.t === 'ice') { const pc = DIR.peers.get(m.from); if (pc) dirIce(pc, m.c); }
-  else if (m.t === 'leave') { dirDrop(m.from); dirCount(DIR.peers.size); }
+  else if (m.t === 'leave') { dirDrop(m.from); DIR.vinfo.delete(m.from); DIR.reqs.delete(m.from); if (fromGuest) dirGuestOff(false); dirCount(DIR.peers.size); dirPanelDraw(); }
+  else if (m.t === 'req') { if (g && g.id === m.from) return; DIR.reqs.set(m.from, dirSafeInfo(m)); dirPanelDraw(); toast('🙋 @' + dirSafeInfo(m).h + ' quiere unirse a tu directo'); }
+  else if (m.t === 'reqno') { DIR.reqs.delete(m.from); dirPanelDraw(); }
+  else if (m.t === 'invyes') { if (DIR.invited.has(m.from) && !DIR.guest) dirGuestStart(m.from, DIR.vinfo.get(m.from) || dirSafeInfo(m)); }
+  else if (m.t === 'invno') { DIR.invited.delete(m.from); toast('@' + ((DIR.vinfo.get(m.from) || {}).h || 'alguien') + ' no puede unirse ahora'); }
+  else if (m.t === 'gofer' && fromGuest) dirGuestAnswer(m);
+  else if (m.t === 'gice' && fromGuest && g.pc) dirIce(g.pc, m.c);
+  else if (m.t === 'gleave' && fromGuest) dirGuestOff(false);
   else if (m.t === 'chat') dirChatAdd(m);
   else if (m.t === 'heart') dirHeart();
+}
+async function dirOffer(id, pc, re){
+  try { const off = await pc.createOffer(); await pc.setLocalDescription(off);
+    DIR.room.send({t:'offer', to:id, re:!!re, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) {}
 }
 async function dirPeer(id){
   dirDrop(id);
   const pc = new RTCPeerConnection(DIR_ICE); DIR.peers.set(id, pc);
   DIR.stream.getTracks().forEach(t => pc.addTrack(t, DIR.stream));
+  const g = DIR.guest; if (g && g.stream && g.id !== id) DIR.gsend.set(id, g.stream.getTracks().map(t => pc.addTrack(t, g.stream)));
   pc.onicecandidate = e => { if (e.candidate) DIR.room.send({t:'ice', to:id, c:e.candidate.toJSON()}); };
   pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') dirDrop(id); dirCount(DIR.peers.size); };
-  try { const off = await pc.createOffer(); await pc.setLocalDescription(off);
-    DIR.room.send({t:'offer', to:id, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) { dirDrop(id); }
+  await dirOffer(id, pc, false);
+  if (g && g.stream && g.id !== id) DIR.room.send({t:'duo', to:id, g:g.info, gsid:g.stream.id});
   dirCount(DIR.peers.size);
 }
-function dirDrop(id){ const pc = DIR.peers.get(id); if (pc) { try { pc.close(); } catch (e) {} DIR.peers.delete(id); } }
+function dirDrop(id){ const pc = DIR.peers.get(id); if (pc) { try { pc.close(); } catch (e) {} DIR.peers.delete(id); } if (DIR.gsend) DIR.gsend.delete(id); }
+
+/* invitar, aceptar y quitar invitados (quien emite) */
+function dirInvite(id){
+  if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de invitar a otra persona.');
+  DIR.invited.add(id); DIR.room && DIR.room.send({t:'invite', to:id, ...dirInfo()});
+  toast('Invitación enviada a @' + ((DIR.vinfo.get(id) || {}).h || 'espectador')); dirPanelDraw();
+}
+function dirAccept(id){
+  if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de aceptar a otra persona.');
+  const info = DIR.reqs.get(id); if (!info) return; DIR.reqs.delete(id);
+  if (!dirApi()) return dirDemoGuest(info);
+  DIR.room.send({t:'accept', to:id}); dirGuestStart(id, info);
+}
+function dirDecline(id){ DIR.reqs.delete(id); if (DIR.room) DIR.room.send({t:'decline', to:id}); dirPanelDraw(); }
+function dirGuestStart(id, info){
+  DIR.guest = {id, info, pc:null, stream:null}; DIR.invited.delete(id);
+  dirGuestTile(info, null); dirPanelDraw(); dirSys('@' + info.h + ' se está uniendo a tu directo ✨');
+}
+async function dirGuestAnswer(m){
+  const g = DIR.guest; if (g.pc) try { g.pc.close(); } catch (e) {}
+  const pc = g.pc = new RTCPeerConnection(DIR_ICE);
+  pc.ontrack = e => { const s = e.streams[0]; if (!s) return; if (g.stream !== s) { g.stream = s; dirGuestTile(g.info, s); } dirGuestShare(); };
+  pc.onicecandidate = e => { if (e.candidate) DIR.room.send({t:'gice', to:g.id, c:e.candidate.toJSON()}); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') dirGuestOff(true); };
+  try { await pc.setRemoteDescription(m.sdp); dirFlush(pc); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    DIR.room.send({t:'ganswer', to:g.id, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) {}
+}
+let dirShareT = null;
+function dirGuestShare(){ clearTimeout(dirShareT); dirShareT = setTimeout(() => {   // espera a tener audio y video antes de repartirlo
+  const g = DIR.guest; if (!g || !g.stream) return;
+  DIR.peers.forEach((pc, id) => { if (id === g.id) return;
+    (DIR.gsend.get(id) || []).forEach(s => { try { pc.removeTrack(s); } catch (e) {} });
+    DIR.gsend.set(id, g.stream.getTracks().map(t => pc.addTrack(t, g.stream))); dirOffer(id, pc, true); });
+  DIR.room.send({t:'duo', g:g.info, gsid:g.stream.id}); dirSys('@' + g.info.h + ' está en tu directo ♡'); dirAnnounce(); }, 400); }
+function dirGuestOff(byHost){
+  const g = DIR.guest; if (!g) return; DIR.guest = null;
+  if (g.pc) try { g.pc.close(); } catch (e) {}
+  if (DIR.room) { if (byHost) DIR.room.send({t:'kick', to:g.id}); DIR.room.send({t:'duooff'}); }
+  DIR.peers.forEach((pc, id) => { const ss = DIR.gsend.get(id); if (!ss || !ss.length) return; ss.forEach(s => { try { pc.removeTrack(s); } catch (e) {} }); DIR.gsend.delete(id); dirOffer(id, pc, true); });
+  clearInterval(DIR.demoG); dirGuestTile(null); dirPanelDraw(); dirSys('@' + g.info.h + ' salió de tu directo'); dirAnnounce();
+}
+function dirPanelDraw(){
+  const rq = $('.dir-rq'); if (rq && DIR.reqs) { rq.textContent = DIR.reqs.size || ''; rq.hidden = !DIR.reqs.size; }
+  const p = $('#dirpanel'); if (!p || p.hidden || !DIR.host) return;
+  const row = (id, i, btns) => `<div class="dir-prow">${av(i, 34)}<span class="dir-pt"><b>${esc(i.n)}</b><small>@${esc(i.h)}</small></span>${btns}</div>`;
+  const g = DIR.guest, viewers = [...(DIR.vinfo || new Map())].filter(([id]) => DIR.peers.has(id) && !(g && g.id === id));
+  p.innerHTML = `<div class="dir-phead"><b>Invitados</b><button class="dir-x sm" data-act="dirpanel" aria-label="Cerrar">${ic('x')}</button></div>
+    ${g ? `<p class="dir-plabel">En tu directo</p>${row(g.id, g.info, `<button class="pill no" data-act="dirguestx">Quitar</button>`)}` : '<p class="dir-pnote">Puedes tener 1 invitado a la vez en pantalla dividida.</p>'}
+    <p class="dir-plabel">Solicitudes ${DIR.reqs.size ? '· ' + DIR.reqs.size : ''}</p>
+    ${DIR.reqs.size ? [...DIR.reqs].map(([id, i]) => row(id, i, `<button class="pill yes" data-act="diraccept" data-u="${esc(id)}">Aceptar</button><button class="pill no" data-act="dirdecline" data-u="${esc(id)}">✕</button>`)).join('') : '<p class="dir-pnote">Nadie ha pedido unirse todavía.</p>'}
+    <p class="dir-plabel">Viendo ahora · ${viewers.length}</p>
+    ${viewers.length ? viewers.map(([id, i]) => row(id, i, DIR.invited.has(id) ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvite" data-u="${esc(id)}">Invitar</button>`)).join('') : '<p class="dir-pnote">Cuando alguien vea tu directo, podrás invitarle desde aquí.</p>'}`;
+}
 function dirEnd(){
   const n = DIR.peers.size || DIR.demoViews || 0;
+  if (DIR.guest) dirGuestOff(true);
   if (DIR.room) { DIR.room.send({t:'end'}); const rm = DIR.room; setTimeout(() => rm.close(), 800); }
-  DIR.peers.forEach((pc, id) => dirDrop(id)); clearInterval(DIR.tick); clearInterval(DIR.demoT);
+  DIR.peers.forEach((pc, id) => dirDrop(id)); clearInterval(DIR.tick); clearInterval(DIR.demoT); clearInterval(DIR.demoG);
   if (DIR.lobby) DIR.lobby.announce({live:false});
   dirStopStream(); Object.assign(DIR, {room:null, host:false, live:false, hostId:null, demoViews:0});
   dirRoomClose(); toast(`Directo terminado ♡ ${num(n)} ${n === 1 ? 'persona te vio' : 'personas te vieron'} al mismo tiempo como máximo.`);
@@ -3533,7 +3646,7 @@ async function dirFlip(){
   try { const face = DIR.facing === 'user' ? 'environment' : 'user';
     const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false});
     const nt = ns.getVideoTracks()[0], old = DIR.stream.getVideoTracks()[0];
-    DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track && s.track.kind === 'video') s.replaceTrack(nt); }));
+    DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track === old) s.replaceTrack(nt); }));
     DIR.stream.removeTrack(old); old.stop(); DIR.stream.addTrack(nt); DIR.facing = face;
     const v = $('#dirvid'); v.srcObject = DIR.stream; v.classList.toggle('mirror', face === 'user');
   } catch (e) { toast('Este dispositivo no tiene otra cámara.'); }
@@ -3549,10 +3662,10 @@ function dirJoin(hostUid){
   if (DIR.live) return dirShow();
   const x = dirList().find(l => l.uid === hostUid); if (!x) { toast('Este directo ya terminó.'); return render(); }
   const u = dirUser(x), api = dirApi();
-  DIR.host = false; DIR.hostId = hostUid; DIR.chat = []; DIR.iceQ = [];
+  Object.assign(DIR, {host:false, hostId:hostUid, hostInfo:{n:u.n, h:u.h}, chat:[], iceQ:[], hostSid:null, gsid:null, asked:false, up:null, myCam:null, amGuest:false});
   dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
   if (!api) return dirDemoView(u, x);
-  DIR.room = api.room(hostUid, dirOnViewer); DIR.room.send({t:'join'});
+  DIR.room = api.room(hostUid, dirOnViewer); DIR.room.send({t:'join', ...dirInfo()});
   clearTimeout(DIR.joinT); DIR.joinT = setTimeout(() => { if (!DIR.pc || DIR.pc.connectionState !== 'connected') { const p = $('.dir-ph p'); if (p) p.textContent = 'Está tardando en conectar. Si no aparece la imagen, puede que tu red la bloquee: prueba con otra conexión.'; } }, 15000);
 }
 function dirOnViewer(m){
@@ -3563,28 +3676,86 @@ function dirOnViewer(m){
   else if (m.t === 'stats' && fromHost) dirCount(m.v);
   else if (m.t === 'end' && fromHost) dirEnded();
   else if (m.t === 'full' && fromHost) { const p = $('.dir-ph p'); if (p) p.textContent = 'Este directo está lleno ahora mismo. Inténtalo en un ratito ♡'; }
+  else if (m.t === 'duo' && fromHost) { if (DIR.amGuest) return; DIR.gsid = m.gsid; DIR.gInfo = dirSafeInfo(m.g || {}); dirGuestTile(DIR.gInfo, DIR.gStream || null); }
+  else if (m.t === 'duooff' && fromHost) { if (DIR.amGuest) return; DIR.gsid = null; DIR.gStream = null; dirGuestTile(null); }
+  else if (m.t === 'accept' && fromHost) dirAccepted();
+  else if (m.t === 'decline' && fromHost) { DIR.asked = false; dirAskBtn(); toast('Esta vez no pudo ser. ¡Puedes volver a pedirlo más tarde!'); }
+  else if (m.t === 'invite' && fromHost) dirInvited();
+  else if (m.t === 'ganswer' && fromHost && DIR.up) DIR.up.setRemoteDescription(m.sdp).then(() => dirFlush(DIR.up)).catch(() => {});
+  else if (m.t === 'gice' && fromHost && DIR.up) dirIce(DIR.up, m.c);
+  else if (m.t === 'kick' && fromHost) { dirStopGuest(false); toast('@' + (DIR.hostInfo || {}).h + ' terminó tu participación en el directo'); }
   else if (m.t === 'chat') dirChatAdd(m);
   else if (m.t === 'heart') dirHeart();
 }
 async function dirAnswer(m){
-  if (DIR.pc) try { DIR.pc.close(); } catch (e) {}
-  const pc = DIR.pc = new RTCPeerConnection(DIR_ICE);
-  pc.ontrack = e => { const v = $('#dirvid'); if (!v || v.srcObject === e.streams[0]) return; v.srcObject = e.streams[0]; v.muted = false;
-    v.play().then(dirStageOn).catch(() => { v.muted = true; v.play().catch(() => {}); dirStageOn(); dirSoundBtn(); }); };
-  pc.onicecandidate = e => { if (e.candidate && DIR.room) DIR.room.send({t:'ice', to:DIR.hostId, c:e.candidate.toJSON()}); };
+  let pc = DIR.pc;
+  if (!m.re || !pc || pc.connectionState === 'closed') {
+    if (pc) try { pc.close(); } catch (e) {}
+    pc = DIR.pc = new RTCPeerConnection(DIR_ICE); DIR.hostSid = null;
+    pc.ontrack = e => { const s = e.streams[0]; if (!s) return;
+      if (!DIR.hostSid || DIR.hostSid === s.id) { DIR.hostSid = s.id; const v = $('#dirvid'); if (!v || v.srcObject === s) return; v.srcObject = s; v.muted = false;
+        v.play().then(dirStageOn).catch(() => { v.muted = true; v.play().catch(() => {}); dirStageOn(); dirSoundBtn(); }); }
+      else { DIR.gStream = s; if (!DIR.amGuest) dirGuestTile(DIR.gInfo || {n:'Invitado', h:'invitado', hue:280}, s); } };
+    pc.onicecandidate = e => { if (e.candidate && DIR.room) DIR.room.send({t:'ice', to:DIR.hostId, c:e.candidate.toJSON()}); };
+  }
   try { await pc.setRemoteDescription(m.sdp); dirFlush(pc); DIR.iceQ.forEach(c => pc.addIceCandidate(c).catch(() => {})); DIR.iceQ = [];
     const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
     DIR.room.send({t:'answer', to:DIR.hostId, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) {}
 }
+
+/* pedir unirse, aceptar invitaciones y emitir como invitado (espectador) */
+function dirAskBtn(){ const b = $('.dir-ask'); if (!b) return; b.classList.toggle('on', !!DIR.asked || !!DIR.amGuest); b.title = DIR.amGuest ? 'Estás en el directo' : DIR.asked ? 'Solicitud enviada · toca para cancelarla' : 'Pedir unirme al directo'; }
+function dirRequest(){
+  if (DIR.amGuest) return toast('Ya estás en el directo ♡');
+  if (DIR.asked) { DIR.asked = false; DIR.room && DIR.room.send({t:'reqno'}); dirAskBtn(); return toast('Solicitud cancelada'); }
+  DIR.asked = true; dirAskBtn();
+  if (!dirApi()) { toast('Solicitud enviada ♡'); setTimeout(() => { if (DIR.asked && $('#dirroom')) dirAccepted(); }, 1800); return; }
+  DIR.room.send({t:'req', ...dirInfo()}); toast('Solicitud enviada a @' + (DIR.hostInfo || {}).h + ' ♡');
+}
+function dirInvited(){
+  const box = document.createElement('div'); box.className = 'dir-ask-card';
+  box.innerHTML = `<b>🙋 @${esc((DIR.hostInfo || {}).h)} te invita a su directo</b><small>Saldrás en pantalla dividida con tu cámara y tu micrófono.</small>
+    <div><button class="pill yes" data-act="dirinvyes">Unirme</button><button class="pill no" data-act="dirinvno">Ahora no</button></div>`;
+  const sh = $('.dir-shell'); if (sh) { const old = $('.dir-ask-card'); if (old) old.remove(); sh.appendChild(box); }
+}
+function dirAccepted(){
+  DIR.asked = false; const old = $('.dir-ask-card'); if (old) old.remove();
+  const box = document.createElement('div'); box.className = 'dir-ask-card';
+  box.innerHTML = `<b>✨ ¡@${esc((DIR.hostInfo || {}).h)} aceptó tu solicitud!</b><small>Activa tu cámara para salir en el directo.</small>
+    <div><button class="pill yes" data-act="dirgo">Activar cámara</button><button class="pill no" data-act="dirgono">Cancelar</button></div>`;
+  const sh = $('.dir-shell'); if (sh) sh.appendChild(box);
+}
+async function dirBeGuest(){
+  const card = $('.dir-ask-card'); if (card) card.remove();
+  try { DIR.myCam = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:960}, height:{ideal:540}}, audio:{echoCancellation:true, noiseSuppression:true}}); }
+  catch (e) { toast('No pudimos usar tu cámara. Revisa los permisos.'); if (DIR.room) DIR.room.send({t:'gleave'}); return; }
+  DIR.amGuest = true; dirAskBtn(); dirGuestTile(dirInfo(), DIR.myCam, {self:true});
+  if (!dirApi()) return dirSys('Estás en el directo ♡ (demostración)');
+  const pc = DIR.up = new RTCPeerConnection(DIR_ICE);
+  DIR.myCam.getTracks().forEach(t => pc.addTrack(t, DIR.myCam));
+  pc.onicecandidate = e => { if (e.candidate) DIR.room.send({t:'gice', to:DIR.hostId, c:e.candidate.toJSON()}); };
+  const off = await pc.createOffer(); await pc.setLocalDescription(off);
+  DIR.room.send({t:'gofer', to:DIR.hostId, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}});
+  dirSys('Estás en el directo de @' + (DIR.hostInfo || {}).h + ' ♡');
+}
+function dirStopGuest(tell){
+  if (tell && DIR.room) DIR.room.send({t:'gleave'});
+  if (DIR.up) try { DIR.up.close(); } catch (e) {} DIR.up = null;
+  if (DIR.myCam) DIR.myCam.getTracks().forEach(t => t.stop()); DIR.myCam = null;
+  DIR.amGuest = false; dirAskBtn(); dirGuestTile(null);
+}
 function dirSoundBtn(){ const s = $('.dir-stage'); if (!s || $('#dirsound')) return;
   const b = document.createElement('button'); b.id = 'dirsound'; b.className = 'dir-sound'; b.textContent = '🔈 Toca para activar el sonido';
-  b.onclick = () => { const v = $('#dirvid'); v.muted = false; v.play().catch(() => {}); b.remove(); }; s.appendChild(b); }
-function dirEnded(){ const ph = $('.dir-ph'); if (ph) { ph.hidden = false; ph.querySelector('p').textContent = 'El directo terminó ♡ Gracias por acompañar.'; }
+  b.onclick = () => { ['#dirvid', '#dirvid2'].forEach(q => { const v = $(q); if (v && !(DIR.amGuest && q === '#dirvid2')) { v.muted = false; v.play().catch(() => {}); } }); b.remove(); }; s.appendChild(b); }
+function dirEnded(){ if (DIR.amGuest) dirStopGuest(false); dirGuestTile(null);
+  const ph = $('.dir-ph'); if (ph) { ph.hidden = false; ph.querySelector('p').textContent = 'El directo terminó ♡ Gracias por acompañar.'; }
   const v = $('#dirvid'); if (v) v.srcObject = null; if (DIR.pc) try { DIR.pc.close(); } catch (e) {} DIR.pc = null; }
 function dirLeave(){
+  if (DIR.amGuest) dirStopGuest(true);
+  if (DIR.asked && DIR.room) DIR.room.send({t:'reqno'});
   if (DIR.room) { DIR.room.send({t:'leave'}); const rm = DIR.room; setTimeout(() => rm.close(), 400); }
   if (DIR.pc) try { DIR.pc.close(); } catch (e) {} clearTimeout(DIR.joinT); clearInterval(DIR.demoT);
-  Object.assign(DIR, {room:null, pc:null, hostId:null}); dirRoomClose();
+  Object.assign(DIR, {room:null, pc:null, hostId:null, asked:false}); dirRoomClose();
 }
 
 /* ---------- chat y corazones ---------- */
@@ -3615,7 +3786,14 @@ function dirSendHeart(){ if (Date.now() - DIR.lastHeart < 250) return; DIR.lastH
 const DIR_DEMO_MSGS = ['¡Hola! 💕', 'Qué bonito se ve todo ✨', 'Saludos desde México 🇲🇽', '¿Qué base de maquillaje usas?', 'Me encanta tu energía ♡', 'Primera vez aquí, ¡hola!', 'Jajaja te amo 😂', '¿Harás otro directo mañana?'];
 function dirDemoTalk(){ const pool = USERS.filter(u => u.id !== 'yo' && !u.brand), u = pool[Math.random() * pool.length | 0];
   dirChatAdd({n:u.n, h:u.h, hue:u.hue, av:u.av, text:DIR_DEMO_MSGS[Math.random() * DIR_DEMO_MSGS.length | 0]}); if (Math.random() < .7) dirHeart(); }
-function dirDemoHost(){ DIR.demoViews = 0; DIR.demoT = setInterval(() => { DIR.demoViews += Math.random() < .7 ? 1 + (Math.random() * 3 | 0) : 0; dirCount(DIR.demoViews); if (Math.random() < .55) dirDemoTalk(); }, 1800); }
+function dirDemoHost(){ DIR.demoViews = 0; let k = 0; const pool = USERS.filter(u => u.id !== 'yo' && !u.brand);
+  DIR.demoT = setInterval(() => { k++; DIR.demoViews += Math.random() < .7 ? 1 + (Math.random() * 3 | 0) : 0; dirCount(DIR.demoViews); if (Math.random() < .55) dirDemoTalk();
+    if (k <= 6) { const u = pool[k % pool.length]; DIR.vinfo.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); DIR.peers.set('demo-' + u.id, {close(){}, getSenders: () => []}); }
+    if (k === 3) { const u = pool[1 % pool.length]; DIR.reqs.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); toast('🙋 @' + u.h + ' quiere unirse a tu directo'); }
+    dirPanelDraw(); }, 1800); }
+function dirDemoGuest(info){ DIR.guest = {id:'demo', info, pc:null, stream:null, demo:true}; dirGuestTile(info, null);
+  const ph = $('#dirguest .dir-gph'); if (ph) ph.innerHTML = av(info, 64) + '<small>Invitado de demostración: en serafinesocial.com aquí se ve su cámara</small>';
+  dirPanelDraw(); dirSys('@' + info.h + ' está en tu directo ♡'); }
 function dirDemoView(u, x){
   const ph = $('.dir-ph'); if (ph) { ph.classList.add('demo'); ph.querySelector('p').textContent = 'Vista de demostración: en serafinesocial.com aquí se ve la cámara en vivo.'; }
   const st = $('.dir-stage'); if (st && u.av) st.style.setProperty('--bgimg', `url("${imgSrc(u.av)}")`);
@@ -3633,6 +3811,16 @@ document.addEventListener('click', e => {
   else if (a === 'dirclose') { if (DIR.host) { if (confirm('¿Terminar tu directo?')) dirEnd(); } else dirLeave(); }
   else if (a === 'dirend') { if (confirm('¿Terminar tu directo?')) dirEnd(); }
   else if (a === 'dirheart') dirSendHeart();
+  else if (a === 'dirreq') dirRequest();
+  else if (a === 'dirpanel') { const pn = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; dirPanelDraw(); } }
+  else if (a === 'dirinvite') dirInvite(b.dataset.u);
+  else if (a === 'diraccept') dirAccept(b.dataset.u);
+  else if (a === 'dirdecline') dirDecline(b.dataset.u);
+  else if (a === 'dirguestx') { if (DIR.host) dirGuestOff(true); else dirStopGuest(true); }
+  else if (a === 'dirinvyes') { if (DIR.room) DIR.room.send({t:'invyes', ...dirInfo()}); dirBeGuest(); }
+  else if (a === 'dirinvno') { if (DIR.room) DIR.room.send({t:'invno'}); const c = $('.dir-ask-card'); if (c) c.remove(); }
+  else if (a === 'dirgo') dirBeGuest();
+  else if (a === 'dirgono') { if (DIR.room) DIR.room.send({t:'gleave'}); const c = $('.dir-ask-card'); if (c) c.remove(); dirAskBtn(); }
   else if (a === 'dirmic') dirToggle('mic', b);
   else if (a === 'dircam') dirToggle('cam', b);
   else if (a === 'dirflip') dirFlip();
