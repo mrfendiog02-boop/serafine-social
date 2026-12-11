@@ -594,6 +594,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .drop{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .pfmedia{margin:4px 0 20px}.pfcov{position:relative;height:120px;border-radius:14px;overflow:hidden;background:var(--soft)}.pfcov>svg,.pfcov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(20,10,16,.62);color:#fff;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}.pfbtn svg{width:16px;height:16px}.pfav{position:relative;width:88px;margin:-44px 0 0 16px}.pfav>.av{border:4px solid var(--card)}.pfcam{position:absolute;right:-2px;bottom:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent,var(--rose));color:#fff;border:3px solid var(--card);cursor:pointer}.pfcam svg{width:15px;height:15px}.pfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pfacts label{cursor:pointer}
 .filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.fl .pro{font-style:normal;font:900 8.5px/1 system-ui;letter-spacing:.08em;padding:2px 5px;border-radius:6px;color:#fff;background:linear-gradient(120deg,#ffb8a6,#c3a4ff 55%,#8fd0ff);margin-top:-2px}
 .fl{flex:none;width:72px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .fl .thumb{width:64px;height:80px;border:2px solid transparent;border-radius:12px}
 .fl.on{color:var(--ink);font-weight:700}.fl.on .thumb{border-color:var(--rose)}
@@ -830,6 +831,8 @@ video.mirror{transform:scaleX(-1)}
 .dir-phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dir-phead b{font-size:16px}
 .dir-x.sm{width:30px;height:30px}.dir-x.sm svg{width:15px;height:15px}
 .dir-plabel{margin:12px 0 6px;font:800 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d9c9ff}
+.dir-inq{width:100%;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none;margin-bottom:4px}
+.dir-inq::placeholder{color:rgba(255,255,255,.6)}.dir-inq:focus{border-color:#ffb8d2}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
 .dir-prow{display:flex;align-items:center;gap:10px;padding:7px 0}
 .dir-prow .av{flex:none}.dir-prow .dir-pt{flex:1;min-width:0;line-height:1.25}.dir-prow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dir-prow small{color:rgba(255,255,255,.65);font-size:12px}
@@ -977,8 +980,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=92746814"></script>
-<script src="auth.js?v=92746814"></script>
+<script src="config.js?v=c8280940"></script>
+<script src="auth.js?v=c8280940"></script>
 <script>
 {
 /* =========================================================
@@ -1061,8 +1064,10 @@ const DEMO_STORY_PHOTOS = {'lunaferrer':'img/cielo-2.jpg', 'mateo_v':'img/cafe-h
 const HIGHLIGHTS = [['Viajes',300],['Looks',311],['Detrás',322],['Colabs',333],['Favoritos',344]];
 const FILTERS = [
   ['Natural','none'],['Rosé','sepia(.18) saturate(1.2) hue-rotate(-12deg) brightness(1.03)'],['Seda','contrast(.92) brightness(1.07) saturate(.9)'],
-  ['Vainilla','sepia(.35) brightness(1.06) contrast(.95)'],['Noir','grayscale(1) contrast(1.12)'],['Vívido','saturate(1.5) contrast(1.08)']
+  ['Vainilla','sepia(.35) brightness(1.06) contrast(.95)'],['Noir','grayscale(1) contrast(1.12)'],['Vívido','saturate(1.5) contrast(1.08)'],
+  ['Clean Girl','brightness(1.06) contrast(.96) saturate(.94) sepia(.06)'],['Golden Hour','sepia(.28) saturate(1.25) contrast(1.06) brightness(1.03) hue-rotate(-8deg)'],['Editorial','contrast(1.2) saturate(.75) brightness(.98)'],['Film 35 mm','sepia(.22) contrast(.94) saturate(.9) brightness(1.04)'],['Hollywood','contrast(1.16) saturate(1.12) sepia(.12) hue-rotate(-6deg)'],['Glam','brightness(1.08) contrast(1.04) saturate(1.06) sepia(.08)'],['Pasarela','grayscale(1) contrast(1.3) brightness(1.02)'],['Miami','brightness(1.08) saturate(1.25) hue-rotate(-10deg)'],['París','saturate(.82) sepia(.14) contrast(.9) brightness(1.04)'],['Luxe Noche','contrast(1.14) saturate(1.08) brightness(.94)'],['Tokio Neón','saturate(1.25) hue-rotate(12deg) contrast(1.1)'],['Velvet Rosé','sepia(.12) saturate(1.05) hue-rotate(-18deg) brightness(1.03)']
 ];
+const PRO_VFX = new Set(['Clean Girl','Golden Hour','Editorial','Film 35 mm','Hollywood','Glam','Pasarela','Miami','París','Luxe Noche','Tokio Neón','Velvet Rosé']);
 const MAKER = 'OPALO. INC';
 const credit = () => `<p class="credit">Serafine Social · Creado por <b>${MAKER}</b></p>`;
 const REPORTS = ['Es spam','Desnudos o contenido sexual','Acoso o bullying','Discurso de odio','Violencia o amenazas','Información falsa','Estafa o fraude','Infringe derechos de autor','Otro motivo'];
@@ -1379,8 +1384,8 @@ const VIEWS = {
       <div>
         <div class="drop">${t==='reel' ? `<label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Otra foto de ejemplo</button>`
           : `<label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Añadir foto de ejemplo</button><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
-        ${t==='post' ? `<p class="field"><span>Filtros</span></p><div class="filters">${PRESETS.map(([k,n]) => `<button class="fl ${(d.preset||'none')===k?'on':''}" data-act="preset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}</button>`).join('')}</div>`
-          : `<p class="field"><span>Filtro del video</span></p><div class="filters">${FILTERS.map(([n,f]) => `<button class="fl ${d.f===f?'on':''}" data-act="filter" data-f="${f}"><span class="thumb">${one(d.m[0], f)}</span>${n}</button>`).join('')}</div>`}
+        ${t==='post' ? `<p class="field"><span>Filtros</span></p><div class="filters">${PRESETS.map(([k,n]) => `<button class="fl ${(d.preset||'none')===k?'on':''}" data-act="preset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}${PRO_FX.has(k) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`
+          : `<p class="field"><span>Filtro del video</span></p><div class="filters">${FILTERS.map(([n,f]) => `<button class="fl ${d.f===f?'on':''}" data-act="filter" data-f="${f}"><span class="thumb">${one(d.m[0], f)}</span>${n}${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`}
         <label class="field"><span>Descripción</span><textarea id="cap" maxlength="2200" placeholder="Cuenta la historia y suma #etiquetas o @menciones">${esc(d.cap)}</textarea></label>
         <div class="chips" style="margin:-6px 0 4px"><button class="chip" data-act="tagtool"># Hashtags</button><button class="chip" data-act="tpltool">Plantillas</button></div>
         <p class="counter"><span id="cc">${d.cap.length}</span>/2200</p>
@@ -2528,10 +2533,11 @@ async function boot(){
 /* =========================================================
    12. ESTUDIO DE FOTOS: filtros y ajustes que se graban en la imagen
    ========================================================= */
-const PRESETS = [['none','Original'],['rose','Rosé'],['seda','Seda'],['vainilla','Vainilla'],['durazno','Durazno'],['lavanda','Lavanda'],['bruma','Bruma'],['dorado','Dorado'],['menta','Menta'],['cine','Cine'],['vivido','Vívido'],['noir','Noir']];
+const PRESETS = [['none','Original'],['rose','Rosé'],['seda','Seda'],['vainilla','Vainilla'],['durazno','Durazno'],['lavanda','Lavanda'],['bruma','Bruma'],['dorado','Dorado'],['menta','Menta'],['cine','Cine'],['vivido','Vívido'],['noir','Noir'],['clean','Clean Girl'],['golden','Golden Hour'],['editorial','Editorial'],['film','Film 35 mm'],['hollywood','Hollywood'],['glam','Glam'],['pasarela','Pasarela'],['miami','Miami'],['paris','París'],['luxe','Luxe Noche'],['tokio','Tokio Neón'],['velvet','Velvet Rosé']];
+const PRO_FX = new Set(['clean','golden','editorial','film','hollywood','glam','pasarela','miami','paris','luxe','tokio','velvet']);
 const PRESET_P = {none:{}, rose:{warm:10, tint:14, sat:8, fade:8, br:3}, seda:{ct:-14, br:7, sat:-10, fade:12, hi:-8}, vainilla:{warm:22, sat:-12, fade:14, ct:-6, br:4},
   durazno:{warm:28, tint:8, br:5, sh:12, sat:6}, lavanda:{tint:20, warm:-12, fade:10, sat:-6}, bruma:{fade:26, ct:-16, br:8, sat:-18}, dorado:{warm:34, sat:14, hi:-10, vig:22, ct:6},
-  menta:{warm:-18, tint:-12, sat:6, br:4, fade:6}, cine:{ct:22, sat:-14, warm:8, vig:36, fade:8, sh:-6}, vivido:{sat:36, ct:12, vig:8}, noir:{sat:-100, ct:20, vig:18, grain:14}};
+  menta:{warm:-18, tint:-12, sat:6, br:4, fade:6}, cine:{ct:22, sat:-14, warm:8, vig:36, fade:8, sh:-6}, vivido:{sat:36, ct:12, vig:8}, noir:{sat:-100, ct:20, vig:18, grain:14}, clean:{br:6, ct:-4, sat:-6, warm:6, fade:6, hi:-6}, golden:{warm:30, sat:12, ct:8, hi:-12, sh:8, vig:14}, editorial:{ct:18, sat:-22, warm:-4, sh:-6, grain:8, vig:12}, film:{warm:14, tint:6, fade:16, sat:-6, grain:22, ct:-4}, hollywood:{warm:18, tint:-10, ct:16, sat:10, vig:24, sh:-4}, glam:{br:8, ct:4, sat:6, warm:10, tint:6, hi:-14, fade:4}, pasarela:{sat:-100, ct:30, br:2, sharp:20, vig:10}, miami:{br:8, sat:18, tint:12, warm:4, fade:10}, paris:{sat:-16, warm:8, fade:18, ct:-10, br:4}, luxe:{ct:14, sat:8, warm:-6, tint:8, sh:-10, vig:30}, tokio:{tint:18, warm:-16, sat:20, ct:10, vig:16}, velvet:{warm:8, tint:18, fade:10, sat:4, hi:-6}};
 const ADJ = [['br','Brillo'],['ct','Contraste'],['sat','Saturación'],['warm','Calidez'],['tint','Tono'],['hi','Luces'],['sh','Sombras'],['fade','Desvanecido'],['vig','Viñeta'],['grain','Grano'],['sharp','Nitidez']];
 const POS_ONLY = new Set(['fade','vig','grain','sharp']);
 const ASPECTS = [['4:5','Retrato 4:5',4/5],['1:1','Cuadrado',1],['9:16','Historia 9:16',9/16],['16:9','Horizontal 16:9',16/9]];
@@ -2618,7 +2624,7 @@ function studioHtml(){
 const slider = (k, n, min, max, v, unit='') => `<label class="sl"><span>${n}<b id="sv-${k}">${Math.round(v)}${unit}</b></span><input type="range" min="${min}" max="${max}" value="${v}" data-sp="${k}" aria-label="${n}"></label>`;
 function studioPanel(){
   const p = SD.p;
-  if (SD.tab === 'filtros') return `<div class="pgrid">${PRESETS.map(([k, n]) => `<button class="fl ${p.preset === k ? 'on' : ''}" data-act="spreset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}</button>`).join('')}</div>
+  if (SD.tab === 'filtros') return `<div class="pgrid">${PRESETS.map(([k, n]) => `<button class="fl ${p.preset === k ? 'on' : ''}" data-act="spreset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}${PRO_FX.has(k) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>
     ${p.preset !== 'none' ? slider('amt', 'Intensidad', 0, 100, p.amt, ' %') : ''}`;
   if (SD.tab === 'ajustes') return `<div class="sls">${ADJ.map(([k, n]) => slider(k, n, POS_ONLY.has(k) ? 0 : -100, 100, p[k])).join('')}</div><button class="link" data-act="sreset">Restablecer ajustes</button>`;
   if (SD.tab === 'recorte') return `<p class="field"><span>Formato</span></p><div class="chips" style="flex-wrap:wrap">${ASPECTS.map(([k, n]) => `<button class="chip ${p.aspect === k ? 'on' : ''}" data-act="saspect" data-a="${k}">${n}</button>`).join('')}</div>
@@ -3571,7 +3577,8 @@ const dirFlush = pc => { pc._ready = true; (pc._q || []).forEach(c => pc.addIceC
 function dirOnHost(m){
   if (m.to && m.to !== DIR.hostId) return;
   const g = DIR.guest, fromGuest = g && g.id === m.from;
-  if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from); dirPanelDraw(); }
+  if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from);
+    if (DIR.invited.has(m.from) && !DIR.guest) setTimeout(() => DIR.room && DIR.room.send({t:'invite', to:m.from, ...dirInfo()}), 1200); dirPanelDraw(); }
   else if (m.t === 'answer') { const pc = DIR.peers.get(m.from); if (pc) pc.setRemoteDescription(m.sdp).then(() => dirFlush(pc)).catch(() => {}); }
   else if (m.t === 'ice') { const pc = DIR.peers.get(m.from); if (pc) dirIce(pc, m.c); }
   else if (m.t === 'leave') { dirDrop(m.from); DIR.vinfo.delete(m.from); DIR.reqs.delete(m.from); if (fromGuest) dirGuestOff(false); dirCount(DIR.peers.size); dirPanelDraw(); }
@@ -3607,6 +3614,30 @@ function dirInvite(id){
   if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de invitar a otra persona.');
   DIR.invited.add(id); DIR.room && DIR.room.send({t:'invite', to:id, ...dirInfo()});
   toast('Invitación enviada a @' + ((DIR.vinfo.get(id) || {}).h || 'espectador')); dirPanelDraw();
+  if (!dirApi()) setTimeout(() => { if (DIR.live && !DIR.guest && DIR.invited.has(id)) { const i = DIR.vinfo.get(id) || dirSafeInfo(U(id)); DIR.invited.delete(id); dirDemoGuest(i); } }, 2200);
+}
+function dirInviteAny(appId){
+  if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de invitar a otra persona.');
+  const uid = LIVE ? uidOf(appId) : appId, u = U(appId);
+  if (DIR.peers.has(uid) && DIR.vinfo.has(uid)) return dirInvite(uid);
+  DIR.invited.add(uid);
+  if (LIVE && typeof DMON === 'function' && DMON()) dmSend(appId, {t:`🎥 ¡Te invito a mi directo «${DIR.title}»! Entra en Serafine → En directo y únete conmigo en pantalla dividida ♡`}, true);
+  else if (LIVE) pushNotify(uid, 'dm');
+  toast('Invitación enviada a @' + u.h + ' ♡ Cuando entre a tu directo le aparecerá para unirse.');
+  if (!dirApi()) setTimeout(() => { if (DIR.live && !DIR.guest && DIR.invited.has(uid)) { DIR.invited.delete(uid); dirDemoGuest(dirSafeInfo(u)); } }, 2600);
+  dirInvRes();
+}
+function dirInvRes(){
+  const box = $('#dirinvres'); if (!box) return;
+  const q = (DIR.invq || '').trim().toLowerCase().replace(/^@/, ''), g = DIR.guest;
+  const meId = LIVE ? 'yo' : 'yo';
+  let list = Object.values(S.users).filter(u => u && u.id !== meId && !u.brand && !(g && (LIVE ? uidOf(u.id) : u.id) === g.id) && !S.blocked.has(u.id));
+  if (q) list = list.filter(u => (u.h || '').toLowerCase().includes(q) || (u.n || '').toLowerCase().includes(q));
+  list.sort((a, b) => (S.fol.has(b.id) - S.fol.has(a.id)) || ((b.fol || 0) - (a.fol || 0)));
+  list = list.slice(0, 6);
+  box.innerHTML = list.length ? list.map(u => { const uid = LIVE ? uidOf(u.id) : u.id, sent = DIR.invited.has(uid), watching = DIR.peers.has(uid);
+    return `<div class="dir-prow">${av(u, 34)}<span class="dir-pt"><b>${esc(u.n)}</b><small>@${esc(u.h)}${watching ? ' · viendo tu directo' : S.fol.has(u.id) ? ' · le sigues' : ''}</small></span>${sent ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvany" data-u="${esc(u.id)}">Invitar</button>`}</div>`; }).join('')
+    : `<p class="dir-pnote">${q ? 'No encontramos a nadie con ese nombre.' : 'Aún no hay más personas en la comunidad.'}</p>`;
 }
 function dirAccept(id){
   if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de aceptar a otra persona.');
@@ -3645,14 +3676,20 @@ function dirGuestOff(byHost){
 function dirPanelDraw(){
   const rq = $('.dir-rq'); if (rq && DIR.reqs) { rq.textContent = DIR.reqs.size || ''; rq.hidden = !DIR.reqs.size; }
   const p = $('#dirpanel'); if (!p || p.hidden || !DIR.host) return;
+  const hadFocus = document.activeElement && document.activeElement.id === 'dirinvq';
   const row = (id, i, btns) => `<div class="dir-prow">${av(i, 34)}<span class="dir-pt"><b>${esc(i.n)}</b><small>@${esc(i.h)}</small></span>${btns}</div>`;
   const g = DIR.guest, viewers = [...(DIR.vinfo || new Map())].filter(([id]) => DIR.peers.has(id) && !(g && g.id === id));
   p.innerHTML = `<div class="dir-phead"><b>Invitados</b><button class="dir-x sm" data-act="dirpanel" aria-label="Cerrar">${ic('x')}</button></div>
     ${g ? `<p class="dir-plabel">En tu directo</p>${row(g.id, g.info, `<button class="pill no" data-act="dirguestx">Quitar</button>`)}` : '<p class="dir-pnote">Puedes tener 1 invitado a la vez en pantalla dividida.</p>'}
     <p class="dir-plabel">Solicitudes ${DIR.reqs.size ? '· ' + DIR.reqs.size : ''}</p>
     ${DIR.reqs.size ? [...DIR.reqs].map(([id, i]) => row(id, i, `<button class="pill yes" data-act="diraccept" data-u="${esc(id)}">Aceptar</button><button class="pill no" data-act="dirdecline" data-u="${esc(id)}">✕</button>`)).join('') : '<p class="dir-pnote">Nadie ha pedido unirse todavía.</p>'}
+    <p class="dir-plabel">Invitar a alguien</p>
+    <input class="dir-inq" id="dirinvq" type="search" placeholder="Busca por nombre o @usuario" value="${esc(DIR.invq || '')}" autocomplete="off" aria-label="Buscar a quién invitar">
+    <div id="dirinvres"></div>
     <p class="dir-plabel">Viendo ahora · ${viewers.length}</p>
-    ${viewers.length ? viewers.map(([id, i]) => row(id, i, DIR.invited.has(id) ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvite" data-u="${esc(id)}">Invitar</button>`)).join('') : '<p class="dir-pnote">Cuando alguien vea tu directo, podrás invitarle desde aquí.</p>'}`;
+    ${viewers.length ? viewers.map(([id, i]) => row(id, i, DIR.invited.has(id) ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvite" data-u="${esc(id)}">Invitar</button>`)).join('') : '<p class="dir-pnote">Aquí verás a quien esté mirando tu directo.</p>'}`;
+  dirInvRes();
+  if (hadFocus) { const q = $('#dirinvq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
 }
 function dirEnd(){
   const n = DIR.peers.size || DIR.demoViews || 0;
@@ -3835,6 +3872,7 @@ document.addEventListener('click', e => {
   else if (a === 'dirreq') dirRequest();
   else if (a === 'dirpanel') { const pn = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; dirPanelDraw(); } }
   else if (a === 'dirinvite') dirInvite(b.dataset.u);
+  else if (a === 'dirinvany') dirInviteAny(b.dataset.u);
   else if (a === 'diraccept') dirAccept(b.dataset.u);
   else if (a === 'dirdecline') dirDecline(b.dataset.u);
   else if (a === 'dirguestx') { if (DIR.host) dirGuestOff(true); else dirStopGuest(true); }
@@ -3853,6 +3891,7 @@ document.addEventListener('submit', e => {
   else if (e.target.id === 'dirform') { e.preventDefault(); e.stopImmediatePropagation(); dirSend(e.target); }
 }, true);
 document.addEventListener('dblclick', e => { if (e.target.closest('.dir-stage')) dirSendHeart(); });
+document.addEventListener('input', e => { if (e.target.id === 'dirinvq') { DIR.invq = e.target.value; dirInvRes(); } });
 window.addEventListener('pagehide', () => { if (DIR.host && DIR.live) { if (DIR.room) DIR.room.send({t:'end'}); if (DIR.lobby) DIR.lobby.announce({live:false}); } else if (DIR.room) DIR.room.send({t:'leave'}); });
 
 /* =========================================================
