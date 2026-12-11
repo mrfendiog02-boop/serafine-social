@@ -14,7 +14,7 @@ window.SERAFINE_CONFIG = {
   // Membresía «Serafine Verificado»: precio que se muestra y enlace de pago de Stripe (Payment Link, empieza por https://buy.stripe.com/).
   // Mientras memberLink esté vacío, la app ofrece «Avísame cuando se abra».
   memberPrice: '7,99 $ al mes',
-  memberLink: '',
+  memberLink: 'https://buy.stripe.com/test_6oU4gA8JGf8A3AAfl1frW00',
   // Países que aparecen al entrar con número (nombre, prefijo)
   phoneCountries: [['México','+52'],['Estados Unidos','+1'],['España','+34'],['Argentina','+54'],['Colombia','+57'],['Chile','+56'],['Perú','+51'],['Venezuela','+58'],['Ecuador','+593'],['Guatemala','+502'],['República Dominicana','+1'],['Uruguay','+598']]
 };
