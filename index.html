@@ -22,9 +22,10 @@
 <meta name="twitter:title" content="Serafine Social · Comparte tu mundo con estilo">
 <meta name="twitter:description" content="La red social para creadores, marcas y su comunidad.">
 <meta name="twitter:image" content="https://serafinesocial.com/img/og.jpg">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -659,6 +660,21 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 @keyframes mdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.more span{animation:none}}
 /* ===== Logo 3D de Serafine ===== */
+.sl{--s:120px;display:inline-block;width:var(--s);height:var(--s);flex:none;line-height:0;vertical-align:middle}
+.sl svg{width:100%;height:100%;overflow:visible}
+.sl-halo{transform-box:fill-box;transform-origin:center;animation:slHalo 3.2s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(255,200,90,.55))}
+.sl-body{transform-box:fill-box;transform-origin:center;animation:slBob 4.2s ease-in-out infinite}
+.sl-sp{transform-box:fill-box;transform-origin:center;animation:slTw 2.4s ease-in-out infinite}
+.sl-sp2{animation-delay:-1.2s}
+.sl.draw .sl-s{stroke-dasharray:150;stroke-dashoffset:150;animation:slDraw 1.3s .15s cubic-bezier(.6,0,.2,1) forwards}
+.sl.draw .sl-shine{opacity:0;animation:slIn .5s 1.3s ease forwards}
+a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
+@keyframes slHalo{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes slBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.2px) rotate(-3deg)}}
+@keyframes slTw{0%,100%{opacity:.3;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes slDraw{to{stroke-dashoffset:0}}
+@keyframes slIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sl *{animation:none!important}.sl.draw .sl-s{stroke-dashoffset:0}.sl.draw .sl-shine{opacity:1}}
 .l3{--s:200px;position:relative;display:inline-block;width:var(--s);height:var(--s);perspective:calc(var(--s)*4);flex:none;vertical-align:middle}
 .l3 *{transform-style:preserve-3d}
 .l3-float,.l3-tilt,.l3-spin{position:absolute;inset:0}
@@ -823,8 +839,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=9d4ca16d"></script>
-<script src="auth.js?v=9d4ca16d"></script>
+<script src="config.js?v=eed98dbc"></script>
+<script src="auth.js?v=eed98dbc"></script>
 <script>
 {
 /* =========================================================
@@ -3272,14 +3288,19 @@ function thumbBlob(src){
     } catch (e) { ok(null); } }; im.onerror = () => ok(null); im.src = src; });
 }
 
-/* Logo 3D de Serafine: logo3d(tamaño en px, 'mini' para tamaños pequeños) devuelve el HTML. */
+/* Logo de Serafine: la «S con halo» animada y sin fondo. logo3d(tamaño en px, 'mini' para tamaños pequeños) devuelve el HTML. */
+let LOGO_N = 0;
 function logo3d(size, mode){
-  const petal = '<path d="M13 46C3 38 0 18 13 0c13 18 10 38 0 46z"/>';
-  const front = '<svg viewBox="0 0 26 46" aria-hidden="true"><path fill="url(#l3g)" d="M13 46C3 38 0 18 13 0c13 18 10 38 0 46z"/><path fill="#fff" opacity=".24" d="M13 39C9.5 32 8.5 21 13 9c4.5 12 3.5 23 0 30z"/></svg>';
-  const back = c => `<svg viewBox="0 0 26 46" aria-hidden="true"><g fill="${c}">${petal}</g></svg>`;
-  let pts = '';
-  for (let i = 0; i < 6; i++) pts += `<span class="l3-pt" style="transform:rotateZ(${30 + i*60}deg)"><span class="l3-in" style="animation-delay:${-i*0.66}s">${back('#6d1a43')}${back('#8e2456')}${back('#a92c63')}${front}</span></span>`;
-  return `<span class="l3 ${mode||''}" style="--s:${size}px" role="img" aria-label="Logo de Serafine"><span class="l3-shadow"></span><span class="l3-float"><span class="l3-tilt"><span class="l3-spin">${pts}<span class="l3-core"></span></span><span class="l3-halo"></span></span></span></span>`;
+  const n = ++LOGO_N, still = matchMedia('(prefers-reduced-motion: reduce)').matches, big = size >= 90;
+  const spin = still ? '' : '<animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="indefinite"/>';
+  return `<span class="sl ${mode === 'mini' ? 'sl-mini' : ''} ${big ? 'draw' : ''}" style="--s:${size}px" role="img" aria-label="Logo de Serafine"><svg viewBox="0 0 100 100" aria-hidden="true">
+<defs><linearGradient id="slA${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb8a6"/><stop offset=".5" stop-color="#c3a4ff"/><stop offset="1" stop-color="#8fd0ff"/>${spin}</linearGradient>
+<linearGradient id="slG${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf6e"/><stop offset=".5" stop-color="#fff0bd"/><stop offset="1" stop-color="#ffbf55"/></linearGradient></defs>
+<g class="sl-halo"><ellipse cx="50" cy="13" rx="13" ry="3.9" fill="none" stroke="url(#slG${n})" stroke-width="3.1"/></g>
+<g class="sl-body"><path class="sl-s" d="M64 33A15 15 0 1 0 50 52A15 15 0 1 1 36 71" fill="none" stroke="url(#slA${n})" stroke-width="16" stroke-linecap="round"/>
+${mode === 'mini' ? '' : '<path class="sl-shine" d="M64 33A15 15 0 1 0 50 52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" transform="translate(-2 -3)"/>'}</g>
+<path class="sl-sp" fill="#ffcf6e" d="M78 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+<path class="sl-sp sl-sp2" fill="#c3a4ff" d="M23 34l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z"/></svg></span>`;
 }
 
 /* =========================================================
