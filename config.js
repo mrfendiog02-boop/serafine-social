@@ -6,9 +6,9 @@ window.SERAFINE_CONFIG = {
   supabaseUrl: 'https://apkzpcxvsrdknlbflcdy.supabase.co',
   supabaseAnonKey: 'sb_publishable_fJMcSVtvPBIwLvS5uQX2lQ_JVel0oPK',
   // Correo de soporte que se muestra en Ajustes → Ayuda y seguridad (lo exigen la App Store y Google Play).
-  support: 'cruxiardev@www.opaloinc.com',
+  support: 'cruxiardev@opaloinc.com',
   // Correo de pagos y facturación (se muestra en la membresía y es el de la cuenta de Stripe de OPALO. INC).
-  billing: 'cruxiardev@www.opaloinc.com',
+  billing: 'cruxiardev@opaloinc.com',
   // Notificaciones en el navegador: clave PÚBLICA VAPID (ver LEEME.md → Notificaciones push). Déjala vacía si no las usas.
   vapidPublicKey: '',
   // Membresía «Serafine Verificado»: precio que se muestra y enlace de pago de Stripe (Payment Link, empieza por https://buy.stripe.com/).
