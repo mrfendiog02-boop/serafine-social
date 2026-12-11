@@ -877,8 +877,20 @@ video.mirror{transform:scaleX(-1)}
 .dir-heart{width:48px;height:48px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff5f8f,#c3a4ff);box-shadow:0 6px 18px rgba(255,95,143,.4);transition:transform .15s}
 .dir-heart:active{transform:scale(.88)}.dir-heart svg{width:22px;height:22px;fill:currentColor}
 .dir-ctrl{position:absolute;z-index:3;right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 54px);display:flex;flex-direction:column;gap:9px;align-items:flex-end}
-.dir-ctrl button{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);font-size:18px;color:#fff}
-.dir-ctrl button.off{background:rgba(255,95,143,.7);text-decoration:line-through}
+.dir-ctrl button{width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;color:#fff;border:1.5px solid rgba(255,190,225,.55);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(40,20,50,.45) 70%);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(255,120,190,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,background .2s,box-shadow .2s}
+.dir-ctrl button:active{transform:scale(.88)}.dir-ctrl button:hover{box-shadow:0 6px 20px rgba(255,120,190,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.dir-ctrl button.off{background:linear-gradient(135deg,#ff6f9f,#ff9a7a);border-color:rgba(255,255,255,.7)}
+.dir-ctrl button.on{background:linear-gradient(135deg,#ff8fc0,#b59bff);border-color:rgba(255,255,255,.7)}
+.dic{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.dic .dk{fill:#ffd6ea;stroke:none}.dic .sl{display:none;stroke-width:2.2}
+.off .dic .sl{display:inline}.off .dic .dk{fill:#fff}
+.dir-fxp{position:absolute;z-index:5;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 10px 10px;border-radius:24px;background:rgba(24,14,32,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,190,225,.3);box-shadow:0 14px 34px rgba(0,0,0,.35);animation:kwPop .3s cubic-bezier(.3,1.4,.5,1) both}
+.dir-fxh{display:flex;align-items:baseline;gap:10px;padding:0 6px 8px;color:#fff}.dir-fxh b{display:flex;align-items:center;gap:6px;font-size:14px}.dir-fxh .dic{width:18px;height:18px}.dir-fxh small{opacity:.7;font-size:12px}
+.dir-fx{display:flex;gap:10px;overflow-x:auto;padding:2px 6px 4px;scrollbar-width:none}.dir-fx::-webkit-scrollbar{display:none}
+.dir-fxc{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;color:rgba(255,255,255,.85);font:700 11.5px system-ui;position:relative}
+.dir-fxs{width:58px;height:58px;border-radius:50%;background:url(img/av-camila.jpg) center/cover,linear-gradient(135deg,#f6c6b0,#c58fa8);border:2px solid rgba(255,255,255,.25);transition:transform .15s,border-color .2s,box-shadow .2s}
+.dir-fxc.on .dir-fxs{border-color:#fff;box-shadow:0 0 0 3px #ff8fc0,0 6px 16px rgba(255,120,190,.5);transform:scale(1.05)}.dir-fxc.on{color:#fff}
+.dir-fxc .pro{position:absolute;top:-3px;right:0;font-style:normal;font:900 8px/1 system-ui;letter-spacing:.08em;padding:2px 5px;border-radius:6px;color:#fff;background:linear-gradient(120deg,#ffb8a6,#c3a4ff 55%,#8fd0ff)}
+.dir-setup .dir-fx{padding:10px 2px 2px}.dir-setup .dir-fxc{color:var(--mute)}.dir-setup .dir-fxc.on{color:var(--ink,inherit)}.dir-setup .dir-fxs{border-color:var(--line,rgba(0,0,0,.08))}
 .dir-ctrl button.end{width:auto;height:auto;padding:8px 14px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);font:800 12.5px system-ui;letter-spacing:.02em}
 .dir-room:not(.host) .dir-ctrl{top:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
 .dir-sound{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;padding:12px 18px;background:rgba(255,255,255,.92);color:#2b1830;font:700 14px system-ui;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
@@ -989,8 +1001,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=9b681a60"></script>
-<script src="auth.js?v=9b681a60"></script>
+<script src="config.js?v=253545b0"></script>
+<script src="auth.js?v=253545b0"></script>
 <script>
 {
 /* =========================================================
@@ -3513,11 +3525,82 @@ VIEWS.directo = function(){
   </div></div>`;
 };
 
+/* ---------- filtros del directo ----------
+   Cada filtro CSS (brillo, contraste, saturación, sepia, tono, blanco y negro) se convierte en una matriz de color
+   y se aplica con WebGL a la imagen que se envía: así todos ven el filtro, también en iPhone. */
+function fxMatrix(str){
+  let M = [1,0,0, 0,1,0, 0,0,1], O = [0,0,0];
+  const step = (A, o) => { O = [0,1,2].map(i => A[i*3]*O[0] + A[i*3+1]*O[1] + A[i*3+2]*O[2] + (o ? o[i] : 0));
+    const r = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i*3+j] = A[i*3]*M[j] + A[i*3+1]*M[3+j] + A[i*3+2]*M[6+j]; M = r; };
+  String(str || '').replace(/([a-z-]+)\(([-\d.]+)(deg)?\)/g, (_, f, v) => { v = +v;
+    if (f === 'brightness') step([v,0,0, 0,v,0, 0,0,v]);
+    else if (f === 'contrast') step([v,0,0, 0,v,0, 0,0,v], [.5-.5*v, .5-.5*v, .5-.5*v]);
+    else if (f === 'saturate') step([.213+.787*v,.715-.715*v,.072-.072*v, .213-.213*v,.715+.285*v,.072-.072*v, .213-.213*v,.715-.715*v,.072+.928*v]);
+    else if (f === 'grayscale') { const a = 1 - Math.min(1, v); step([.2126+.7874*a,.7152-.7152*a,.0722-.0722*a, .2126-.2126*a,.7152+.2848*a,.0722-.0722*a, .2126-.2126*a,.7152-.7152*a,.0722+.9278*a]); }
+    else if (f === 'sepia') { const a = 1 - Math.min(1, v); step([.393+.607*a,.769-.769*a,.189-.189*a, .349-.349*a,.686+.314*a,.168-.168*a, .272-.272*a,.534-.534*a,.131+.869*a]); }
+    else if (f === 'hue-rotate') { const r = v * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      step([.213+c*.787-s*.213, .715-c*.715-s*.715, .072-c*.072+s*.928, .213-c*.213+s*.143, .715+c*.285+s*.140, .072-c*.072-s*.283, .213-c*.213-s*.787, .715-c*.715+s*.715, .072+c*.928+s*.072]); }
+    return ''; });
+  return {M, O};
+}
+function dirFxStrip(){
+  return `<div class="dir-fx" role="group" aria-label="Filtros del directo">${FILTERS.map(([n, f], i) => `<button type="button" class="dir-fxc${i === (DIR.fxI || 0) ? ' on' : ''}" data-act="dirfx" data-i="${i}" aria-pressed="${i === (DIR.fxI || 0)}"><span class="dir-fxs" style="filter:${f === 'none' ? 'none' : f}"></span><span>${esc(n)}</span>${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`;
+}
+function dirFxStart(src){
+  const c = document.createElement('canvas'); let gl = null;
+  try { gl = c.getContext('webgl', {preserveDrawingBuffer:true, alpha:false, antialias:false}); } catch (e) {}
+  if (!gl || !c.captureStream) return null;
+  const sh = (t, code) => { const x = gl.createShader(t); gl.shaderSource(x, code); gl.compileShader(x); return x; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform mat3 m;uniform vec3 o;void main(){vec3 c=texture2D(t,v).rgb;gl_FragColor=vec4(clamp(m*c+o,0.,1.),1.);}'));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
+  const uM = gl.getUniformLocation(pr, 'm'), uO = gl.getUniformLocation(pr, 'o');
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.className = 'dir-fxsrc';
+  v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none'; document.body.appendChild(v);
+  const st = src.getSettings ? src.getSettings() : {}; c.width = st.width || 1280; c.height = st.height || 720; gl.viewport(0, 0, c.width, c.height);
+  const fx = {v, source(t){ v.srcObject = new MediaStream([t]); v.play().catch(() => {}); },
+    set(f){ const {M, O} = fxMatrix(f); gl.uniformMatrix3fv(uM, false, [M[0],M[3],M[6], M[1],M[4],M[7], M[2],M[5],M[8]]); gl.uniform3fv(uO, O); }};
+  fx.source(src);
+  const draw = () => { if (v.readyState < 2 || !v.videoWidth) return;
+    if (c.width !== v.videoWidth || c.height !== v.videoHeight) { c.width = v.videoWidth; c.height = v.videoHeight; gl.viewport(0, 0, c.width, c.height); }
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } catch (e) {} };
+  fx.timer = setInterval(draw, 1000 / 30);
+  fx.track = c.captureStream(30).getVideoTracks()[0];
+  fx.stop = () => { clearInterval(fx.timer); try { fx.track.stop(); } catch (e) {} v.srcObject = null; v.remove(); };
+  return fx;
+}
+/* cambia la imagen que se envía a todos sin cortar el directo */
+function dirSwapVideo(nt){
+  const old = DIR.stream && DIR.stream.getVideoTracks()[0]; if (!old || old === nt) return;
+  nt.enabled = old.enabled;
+  DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track === old) s.replaceTrack(nt).catch(() => {}); }));
+  DIR.stream.removeTrack(old); DIR.stream.addTrack(nt);
+  const v = $('#dirvid'); if (v && DIR.host) { v.srcObject = DIR.stream; v.play().catch(() => {}); }
+}
+function dirFxApply(i){
+  i = Math.max(0, Math.min(FILTERS.length - 1, +i || 0)); const f = FILTERS[i]; DIR.fxI = i;
+  const pv = $('#dirprev'); if (pv) pv.style.filter = f[1] === 'none' ? '' : f[1];
+  document.querySelectorAll('.dir-fxc').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const fb = $('[data-act=dirfxbtn]'); if (fb) fb.classList.toggle('on', i > 0);
+  if (!DIR.live || !DIR.host || !DIR.stream) return;
+  if (!DIR.camTrack) DIR.camTrack = DIR.stream.getVideoTracks()[0];
+  if (f[1] === 'none') { if (DIR.fx) { dirSwapVideo(DIR.camTrack); DIR.fx.stop(); DIR.fx = null; } return; }
+  if (!DIR.fx) { const fx = dirFxStart(DIR.camTrack); if (!fx) { DIR.fxI = 0; dirFxApply(0); return toast('Este navegador no permite filtros en directo.'); }
+    DIR.fx = fx; fx.set(f[1]); setTimeout(() => { if (DIR.fx === fx) dirSwapVideo(fx.track); }, 120); }
+  else DIR.fx.set(f[1]);
+}
+
 /* ---------- preparar el directo ---------- */
 async function dirSetup(){
   if (DIR.live) return dirShow();
   openOv(`<div class="modal kw dir-setup"><div class="in"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>
     <div class="dir-prev"><video id="dirprev" playsinline autoplay muted class="mirror"></video><span class="livepill soft">VISTA PREVIA</span><p class="dir-prev-msg">Pidiendo permiso para la cámara y el micrófono…</p></div>
+    <div class="dir-fxwrap"><p class="dir-plabel" style="margin:12px 2px 0">Filtro</p>${dirFxStrip()}</div>
     <form id="dirsetf" novalidate><label class="field"><span>Título del directo</span><input name="title" maxlength="80" placeholder="Ej.: Get ready with me ✨" autocomplete="off"></label>
     <p class="err" id="direrr" hidden></p>
     <p class="note">Tu directo es público para la comunidad. Nada de violencia, contenido sexual, acoso ni datos personales: el equipo de Serafine puede terminarlo.</p>
@@ -3526,10 +3609,10 @@ async function dirSetup(){
     const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}}, audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
     if (!$('#dirprev')) { st.getTracks().forEach(t => t.stop()); return; }
     DIR.stream = st; DIR.facing = 'user';
-    const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove();
+    const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove(); dirFxApply(DIR.fxI || 0);
   } catch (e) { const m = $('.dir-prev-msg'); if (m) m.textContent = 'No pudimos usar la cámara. Revisa los permisos de cámara y micrófono del navegador.'; }
 }
-function dirStopStream(){ if (DIR.stream) DIR.stream.getTracks().forEach(t => t.stop()); DIR.stream = null; }
+function dirStopStream(){ if (DIR.fx) { DIR.fx.stop(); DIR.fx = null; } if (DIR.camTrack) DIR.camTrack.stop(); DIR.camTrack = null; if (DIR.stream) DIR.stream.getTracks().forEach(t => t.stop()); DIR.stream = null; }
 function dirSetupSubmit(f){
   const err = $('#direrr'), fail = m => { err.textContent = m; err.hidden = false; };
   const title = f.title.value.trim() || 'En directo con ' + ME().n.split(' ')[0];
@@ -3556,10 +3639,11 @@ function dirRoomOpen(u, title, host){
     <form class="dir-bar" id="dirform" autocomplete="off"><input name="t" maxlength="200" placeholder="Escribe un comentario…" aria-label="Comentario">
       ${host ? '' : '<button class="dir-ask" type="button" data-act="dirreq" aria-label="Pedir unirme al directo" title="Pedir unirme al directo">' + joinIco(30) + '</button>'}
       <button class="dir-heart" type="button" data-act="dirheart" aria-label="Enviar corazón">${ic('heart')}</button></form>
-    ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono">🎙️</button><button data-act="dircam" aria-label="Cámara">📷</button><button data-act="dirflip" aria-label="Cambiar de cámara">🔄</button>
+    ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono" title="Micrófono">${dirIco('mic', 1)}</button><button data-act="dircam" aria-label="Cámara" title="Cámara">${dirIco('cam', 1)}</button><button data-act="dirflip" aria-label="Cambiar de cámara" title="Cambiar de cámara">${dirIco('flip')}</button><button data-act="dirfxbtn" aria-label="Filtros" title="Filtros">${dirIco('fx')}</button>
       <button class="dir-inv" data-act="dirpanel" aria-label="Invitar y solicitudes">${joinIco(28)}<em class="dir-rq" hidden></em></button><button class="end" data-act="dirend">Terminar</button></div>`
       : (ADMIN || (ME() || {}).staff) && LIVE ? `<div class="dir-ctrl"><button class="end" data-act="dirban">Terminar este directo (STAFF)</button></div>` : ''}
     <div class="dir-panel" id="dirpanel" hidden></div>
+    ${host ? `<div class="dir-fxp" id="dirfxp" hidden><div class="dir-fxh"><b>${dirIco('fx')} Filtros</b><small>Todos te ven con el filtro que elijas</small></div>${dirFxStrip()}</div>` : ''}
   </div>`;
   document.body.appendChild(r); document.body.style.overflow = 'hidden';
 }
@@ -3574,6 +3658,14 @@ const joinIco = (sz = 26) => `<svg class="ji" width="${sz}" height="${sz}" viewB
   <path class="ji-plus" d="M23.6 7.1v5.8M20.7 10h5.8" stroke="#fff" stroke-width="2.1" stroke-linecap="round" fill="none"/>
   <path class="ji-ok" d="M21 10.1l1.8 1.8 3.4-3.6" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path class="ji-sp" d="M27.6 18.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#ffd6ea"/></svg>`;
+/* iconos kawaii de los controles del directo (sustituyen a los emojis) */
+const DIRICO = {
+  mic:'<rect x="9" y="2.8" width="6" height="11.4" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8v3.2M9.2 21h5.6"/><circle class="dk" cx="11" cy="6.2" r=".9"/>',
+  cam:'<rect x="2.8" y="6.6" width="13.2" height="10.8" rx="3.4"/><path d="M16 10.6l4.1-2.3c.5-.3 1.1.1 1.1.7v6c0 .6-.6 1-1.1.7L16 13.4z"/><circle class="dk" cx="6.6" cy="10" r=".9"/>',
+  flip:'<path d="M4.6 10.4A7.6 7.6 0 0 1 17.9 6.6"/><path d="M18.4 3.2v3.6h-3.6"/><path d="M19.4 13.6a7.6 7.6 0 0 1-13.3 3.8"/><path d="M5.6 20.8v-3.6h3.6"/><circle class="dk" cx="12" cy="12" r="1.7"/>',
+  fx:'<path d="M4.6 19.4L14.8 9.2"/><path d="M13.2 7.6l3.2 3.2"/><path class="dk" d="M17.6 2.6l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8zM8.4 3.6l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5zM19.6 12.6l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/>'
+};
+const dirIco = (k, slash) => `<svg class="dic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${DIRICO[k]}${slash ? '<path class="sl" d="M4 3.6l16.4 16.8"/>' : ''}</svg>`;
 const dirInfo = () => { const me = ME(); return {n:me.n, h:me.h, hue:me.hue, av:me.av || null}; };
 const dirSafeInfo = m => ({n:String(m.n || '').slice(0, 40), h:String(m.h || '').slice(0, 30), hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null});
 
@@ -3597,6 +3689,7 @@ function dirGoLive(title){
   const api = dirApi();
   if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
   else dirDemoHost();
+  DIR.camTrack = DIR.stream.getVideoTracks()[0]; DIR.fx = null; if (DIR.fxI) dirFxApply(DIR.fxI);
   dirSys('Estás en directo ♡ Saluda a tu comunidad. Con el botón de invitar puedes sumar a alguien a tu directo ✨');
 }
 function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
@@ -3737,10 +3830,10 @@ function dirEnd(){
 async function dirFlip(){
   try { const face = DIR.facing === 'user' ? 'environment' : 'user';
     const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false});
-    const nt = ns.getVideoTracks()[0], old = DIR.stream.getVideoTracks()[0];
-    DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track === old) s.replaceTrack(nt); }));
-    DIR.stream.removeTrack(old); old.stop(); DIR.stream.addTrack(nt); DIR.facing = face;
-    const v = $('#dirvid'); v.srcObject = DIR.stream; v.classList.toggle('mirror', face === 'user');
+    const nt = ns.getVideoTracks()[0], oldCam = DIR.camTrack || DIR.stream.getVideoTracks()[0]; DIR.camTrack = nt;
+    if (DIR.fx) DIR.fx.source(nt); else dirSwapVideo(nt);
+    oldCam.stop(); DIR.facing = face;
+    const v = $('#dirvid'); v.classList.toggle('mirror', face === 'user');
   } catch (e) { toast('Este dispositivo no tiene otra cámara.'); }
 }
 function dirToggle(kind, btn){
@@ -3921,6 +4014,8 @@ document.addEventListener('click', e => {
   else if (a === 'dirmic') dirToggle('mic', b);
   else if (a === 'dircam') dirToggle('cam', b);
   else if (a === 'dirflip') dirFlip();
+  else if (a === 'dirfx') dirFxApply(b.dataset.i);
+  else if (a === 'dirfxbtn') { const pn = $('#dirfxp'), pp = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; if (!pn.hidden && pp) pp.hidden = true; } }
   else if (a === 'dirban') { if (!confirm('¿Terminar este directo por no cumplir las normas?')) return;
     modWrite(m => { (m.liveban = m.liveban || {})[DIR.hostId] = Date.now(); }); toast('Directo terminado por el equipo de Serafine'); dirLeave(); }
 }, true);
