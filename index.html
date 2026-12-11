@@ -347,6 +347,43 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .bub.me{align-self:flex-end;background:var(--rose);color:#fff;border-bottom-right-radius:6px}
 .bub:not(.me){border-bottom-left-radius:6px}
 .bub small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.bub{position:relative}
+.bub .tx a{text-decoration:underline;overflow-wrap:anywhere}
+.bub.media{padding:4px;background:transparent}.bub.media small{padding:2px 8px 0;color:var(--mute);opacity:1}
+.bub.me.media{background:transparent;color:var(--ink)}
+.dmimg{display:block;border-radius:16px;overflow:hidden;width:min(260px,62vw);cursor:zoom-in;margin:2px 0;padding:0}
+.dmimg img{display:block;width:100%;max-height:340px;object-fit:cover}
+.vn{display:flex;align-items:center;gap:8px;min-width:220px}.vn audio{height:36px;max-width:240px}
+.rq{font-size:13px;line-height:1.35;padding:6px 10px;margin:-2px -4px 6px;border-radius:12px;background:rgba(0,0,0,.08);border-left:3px solid currentColor;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.bub.me .rq{background:rgba(255,255,255,.2)}
+.rxs{position:absolute;bottom:-12px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 6px;font-size:13px;line-height:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.bub.me .rxs{right:auto;left:10px}
+.bub.hasrx{margin-bottom:14px}
+.bm{position:absolute;top:50%;transform:translateY(-50%);right:-34px;width:28px;height:28px;border-radius:50%;opacity:0;color:var(--mute);font-weight:700;letter-spacing:1px;transition:opacity .15s}
+.bub.me .bm{right:auto;left:-34px}
+.bub:hover .bm,.bm:focus-visible{opacity:1}
+@media (hover:none){.bm{opacity:.55}}
+.dday{align-self:center;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 12px;border-radius:999px;margin:8px 0}
+.seen{align-self:flex-end;font-size:12px;color:var(--mute)}
+.dm .seg button{padding-left:6px;padding-right:6px;font-size:14px;white-space:nowrap}
+.typing{align-self:flex-start;background:var(--soft);border-radius:20px;padding:12px 16px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:tdot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.rxbar{display:flex;justify-content:space-around;padding:14px 10px;border-bottom:1px solid var(--line)}
+.sheet .rxbar button{font-size:28px;width:48px;height:48px;border-radius:50%;line-height:48px;border:0;min-height:0}
+.sheet .rxbar button.on{background:var(--soft)}
+.replybar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--line);background:var(--soft);font-size:14px}
+.replybar div{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.replybar b{color:var(--rose)}
+.chat form{align-items:center}
+.chat form .ibtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none;cursor:pointer}
+.chat form .ibtn:hover{background:var(--soft);color:var(--rose)}.chat form .ibtn svg{width:22px;height:22px}
+.chat form input[name=t]{flex:1}
+.recbar{display:flex;align-items:center;gap:12px;flex:1;color:var(--warn);font-weight:600}
+.recbar i{width:10px;height:10px;border-radius:50%;background:var(--warn);animation:tdot 1s infinite}
+.reqbox{margin:12px 16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--soft);font-size:14px}
+.reqbox div{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.imgview{max-width:min(92vw,900px);max-height:88vh;border-radius:16px;display:block}
 .chat form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .chat form input{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-size:16px;min-height:46px}
 .chat .blank{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px}
@@ -1038,20 +1075,35 @@ const VIEWS = {
   },
   mensajes(){
     if (LIVE && !DMON()) return `<div class="set"><h1>Mensajes</h1><p class="lead">Los mensajes privados se activan cuando Serafine tenga su propio servidor, porque solo así pueden ser realmente privados entre dos personas.</p><section><h2>Mientras tanto</h2><p style="margin:0 0 12px">Menciona a alguien con <b>@usuario</b> en un comentario o etiquétalo al publicar: le llegará un aviso.</p><a class="btn" href="#inicio">Ir al inicio</a></section></div>`;
-    const list = S.convos.map((c, i) => ({...c, i})).filter(c => c.box === S.box && !S.blocked.has(c.u)).sort((a,b) => b.m[b.m.length-1].ts - a.m[a.m.length-1].ts);
-    const unreadM = S.convos.filter(c => c.box === 'marcas' && !c.read).length;
+    dmKeys();
+    const list = S.convos.map((c, i) => ({...c, i})).filter(c => c.box === S.box && !S.blocked.has(c.u) && c.m.length).sort((a,b) => b.m[b.m.length-1].ts - a.m[a.m.length-1].ts);
+    const cnt = box => S.convos.filter(c => c.box === box && !c.read && !S.blocked.has(c.u)).length;
+    const unreadM = cnt('marcas'), nReq = S.convos.filter(c => c.box === 'solicitudes' && !S.blocked.has(c.u)).length;
     const c = S.chat !== null ? S.convos[S.chat] : null, u = c && U(c.u);
+    const prev = m => m.v ? '🎤 Nota de voz' : m.a && !m.t ? '📷 Foto' : (m.a ? '📷 ' : '') + m.t;
+    const typ = x => x && x.typing && Date.now() - x.typing < 5000;
+    const tabs = [['principal','Principal',0],['marcas','Marcas',unreadM],['solicitudes','Solicitudes',nReq]];
+    let body = '';
+    if (c) { let day = '';
+      c.m.forEach(m => { const d = dmDay(m.ts); if (d !== day && !m.hint) { day = d; body += `<div class="dday">${d}</div>`; } body += bubble(c, m); });
+      const last = c.m[c.m.length-1];
+      if (last && last.me && !last.hint && c.seen && c.seen >= last.ts) body += `<div class="seen">Visto</div>`;
+      if (typ(c)) body += `<div class="typing" aria-label="Escribiendo"><i></i><i></i><i></i></div>`; }
+    const rp = S.dmReply && c && S.dmReply.conv === (c.conv || c.u) ? S.dmReply : null;
     return `<div class="dm ${c?'open':''}">
       <div class="list"><h1>Mensajes</h1>
-        <div class="seg"><button class="${S.box==='principal'?'on':''}" data-act="box" data-b="principal">Principal</button><button class="${S.box==='marcas'?'on':''}" data-act="box" data-b="marcas">Marcas${unreadM ? ' ('+unreadM+')' : ''}</button></div>
+        <div class="seg">${tabs.map(([k, n, x]) => `<button class="${S.box===k?'on':''}" data-act="box" data-b="${k}">${n}${x ? ' ('+x+')' : ''}</button>`).join('')}</div>
         ${list.length ? list.map(x => { const lu = U(x.u), last = x.m[x.m.length-1];
-          return `<button class="conv ${S.chat===x.i?'on':''} ${x.read?'':'unread'}" data-act="chat" data-i="${x.i}">${av(lu,50)}<div><b>${esc(lu.h)}</b> ${ver(lu)}<small>${last.me?'Tú: ':''}${esc(last.t)} · ${ago(last.ts).replace('hace ','')}</small></div>${x.read?'':'<span class="dot"></span>'}</button>`; }).join('') : '<p class="empty">No hay conversaciones aquí.</p>'}
-        <p class="note" style="padding:12px 10px">Las propuestas de marcas llegan a su propia bandeja para que no se pierdan entre mensajes de amigos.</p>
+          return `<button class="conv ${S.chat===x.i?'on':''} ${x.read?'':'unread'}" data-act="chat" data-i="${x.i}">${av(lu,50)}<div><b>${esc(lu.h)}</b> ${ver(lu)}<small>${typ(x) ? 'escribiendo…' : (last.me?'Tú: ':'') + esc(prev(last)) + ' · ' + ago(last.ts).replace('hace ','')}</small></div>${x.read?'':'<span class="dot"></span>'}</button>`; }).join('') : `<p class="empty">${S.box === 'solicitudes' ? 'No tienes solicitudes de mensajes.' : 'No hay conversaciones aquí.'}</p>`}
+        <p class="note" style="padding:12px 10px">${S.box === 'solicitudes' ? 'Aquí llegan los mensajes de personas que no sigues. Nadie sabe que los viste hasta que respondes.' : 'Las propuestas de marcas llegan a su propia bandeja para que no se pierdan entre mensajes de amigos.'}</p>
       </div>
-      <div class="chat">${c ? `<header><button class="dots3" data-act="unchat" aria-label="Volver">${ic('l')}</button>${av(u,40)}<div>${uname(u)} ${ver(u)}<small>${esc(u.cat)}</small></div></header>
-        <div class="msgs" id="msgs">${c.m.map(m => `<div class="bub ${m.me?'me':''}">${esc(m.t)}<small>${ago(m.ts)}</small></div>`).join('')}</div>
+      <div class="chat">${c ? `<header><button class="dots3" data-act="unchat" aria-label="Volver">${ic('l')}</button>${av(u,40)}<div>${uname(u)} ${ver(u)}<small>${typ(c) ? 'escribiendo…' : esc(u.cat)}</small></div><button class="dots3" data-act="umenu" data-u="${c.u}" aria-label="Opciones">${ic('more')}</button></header>
+        ${c.box === 'solicitudes' ? `<div class="reqbox"><b>${esc(u.n)}</b> quiere enviarte un mensaje. Aún no sigues a esta cuenta.<div><button class="btn sm" data-act="dmacc">Aceptar</button><button class="btn sm line" data-act="dmhide">Eliminar</button><button class="btn sm ghost" data-act="block" data-u="${c.u}" style="color:var(--warn)">Bloquear</button></div></div>` : ''}
+        <div class="msgs" id="msgs">${body}</div>
         ${c.box === 'marcas' ? `<div class="quick"><button class="btn sm ghost" data-act="qr" data-t="¡Gracias por escribir! Te comparto mi media kit.">Enviar media kit</button><button class="btn sm ghost" data-act="qr" data-t="¿Podrían compartirme el brief y el presupuesto?">Pedir brief</button></div>` : ''}
-        <form id="dmf"><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button class="btn">Enviar</button></form>`
+        ${rp ? `<div class="replybar"><div>Respondiendo a <b>${rp.me ? 'ti' : esc(u.h)}</b>: ${esc(rp.t || '📷 Foto')}</div><button class="dots3" data-act="dmnoreply" aria-label="Cancelar respuesta">${ic('x')}</button></div>` : ''}
+        <form id="dmf">${REC ? `<button type="button" class="ibtn" data-act="dmrecx" aria-label="Cancelar grabación">${ic('x')}</button><div class="recbar"><i></i>Grabando <span id="rect">0:00</span></div><button type="button" class="btn" data-act="dmrec">Enviar</button>`
+          : `<label class="ibtn" title="Enviar foto" aria-label="Enviar foto">${ic('img')}<input type="file" accept="image/*" id="dmphoto" hidden></label><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button type="button" class="ibtn" data-act="dmrec" title="Grabar nota de voz" aria-label="Grabar nota de voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn">Enviar</button>`}</form>`
         : `<div class="blank"><div>${ic('chat')}<p>Elige una conversación para empezar.</p></div></div>`}</div></div>`;
   },
   crear(){
@@ -1545,8 +1597,21 @@ document.addEventListener('click', e => {
     case 'pfrm': setPhoto(b.dataset.k === 'av' ? 'av' : 'covA', null); toast(b.dataset.k === 'av' ? 'Foto de perfil quitada' : 'Portada quitada'); break;
     case 'colab': S.colab = b.dataset.v; save(); render(); toast('Propuesta ' + S.colab); break;
     case 'box': S.box = b.dataset.b; S.chat = null; render(); break;
-    case 'chat': S.chat = +b.dataset.i; S.convos[S.chat].read = true; if (LIVE && S.convos[S.chat].conv) { (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Date.now(); } save(); render(); break;
-    case 'unchat': S.chat = null; render(); break;
+    case 'chat': S.chat = +b.dataset.i; S.dmReply = null; S.convos[S.chat].read = true; if (LIVE && S.convos[S.chat].conv) { (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Date.now(); } if (DMON()) buildConvos(); save(); render(); break;
+    case 'unchat': S.chat = null; S.dmReply = null; render(); break;
+    case 'dmmenu': { const m = dmMsg(b.dataset.k); if (!m) break; const mine = m.rx && m.rx.me;
+      openOv(`<div class="sheet" role="menu"><div class="rxbar">${RX.map(e => `<button class="${mine === e ? 'on' : ''}" data-act="dmrx" data-k="${esc(m.k)}" data-e="${e}" aria-label="Reaccionar ${e}">${e}</button>`).join('')}</div>
+        <button data-act="dmreply" data-k="${esc(m.k)}">Responder</button>${m.t ? `<button data-act="dmcopy" data-k="${esc(m.k)}">Copiar texto</button>` : ''}${m.me ? `<button class="danger" data-act="dmdel" data-k="${esc(m.k)}">Eliminar para todos</button>` : ''}<button data-act="close">Cancelar</button></div>`); break; }
+    case 'dmrx': dmReact(b.dataset.k, b.dataset.e); break;
+    case 'dmreply': { const c = curChat(), m = dmMsg(b.dataset.k); if (c && m) S.dmReply = {conv:c.conv || c.u, k:m.k, me:m.me, w:m.who || '', t:(m.v ? '🎤 Nota de voz' : m.t || '📷 Foto').slice(0, 80)}; hideOv(); render(); $('#dmf input[name=t]')?.focus(); break; }
+    case 'dmnoreply': S.dmReply = null; render(); break;
+    case 'dmcopy': { const m = dmMsg(b.dataset.k); if (m && navigator.clipboard) navigator.clipboard.writeText(m.t).then(() => toast('Texto copiado'), () => {}); hideOv(); break; }
+    case 'dmdel': dmDelete(b.dataset.k); break;
+    case 'dmimg': openOv(`<div style="position:relative"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button><img class="imgview" src="${esc(b.dataset.src)}" alt="Foto"></div>`); break;
+    case 'dmrec': if (REC) dmRecStop(true); else dmRecStart(); break;
+    case 'dmrecx': dmRecStop(false); break;
+    case 'dmacc': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); } c.box = 'principal'; S.box = 'principal'; if (DMON()) buildConvos(); save(); toast('Solicitud aceptada'); render(); break; }
+    case 'dmhide': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmHid = S.set.dmHid || {})[c.conv] = Date.now(); savePrivate(); } else S.convos.splice(S.chat, 1); S.chat = null; if (DMON()) buildConvos(); save(); toast('Solicitud eliminada'); render(); break; }
     case 'dm': if (LIVE && DMON()) { S.dmDraft = uid; buildConvos(); S.chat = S.convos.findIndex(c => c.u === uid); S.box = S.convos[S.chat].box; location.hash = 'mensajes'; break; }
       { let i = S.convos.findIndex(c => c.u === uid); if (i < 0) { S.convos.push({u:uid, box:U(uid).brand?'marcas':'principal', read:true, m:[{me:true, t:'¡Hola!', ts:Date.now()}]}); i = S.convos.length-1; save(); }
       S.chat = i; S.box = S.convos[i].box; location.hash = 'mensajes'; break; }
@@ -1626,6 +1691,7 @@ document.addEventListener('scroll', e => {
 }, true);
 
 document.addEventListener('input', e => {
+  if (e.target.name === 't' && e.target.closest('#dmf') && DMON()) { const c = curChat(); if (c && c.box !== 'solicitudes') window.SERAFINE_DM.typing(uidOf(c.u)); }
   if (e.target.id === 'acccol' && okHex(e.target.value)) { S.set.acc = 'propio'; S.set.accC = e.target.value; applyTheme(); const own = e.target.closest('.own'); if (own) { own.style.setProperty('--c', e.target.value); own.querySelector('input[type=radio]').checked = true; } }
   const t = e.target, d = S.draft;
   if (t.matches && t.matches('[data-handle]')) { const v = normHandle(t.value), fm = t.closest('form'), hint = fm.querySelector('[data-hint]');
@@ -1652,6 +1718,10 @@ document.addEventListener('change', e => {
   else if (t.id === 'dexcl') d.excl = t.checked;
   else if (t.id === 'dwhen') { d.when = t.value; render(); }
   else if (t.id === 'spoll') { d.st.poll = t.checked; render(); }
+  else if (t.id === 'dmphoto' && t.files[0]) { const f = t.files[0]; t.value = ''; if (!/^image\//.test(f.type)) return toast('Elige una imagen.');
+    readImage(f, LIVE ? 1440 : 900, async url => { if (!url) return toast('No se pudo leer la imagen.'); const chk = await screenMedia([url]); if (!chk) return;
+      if (!LIVE) return dmSendMsg({a:url});
+      toast('Enviando foto…'); const id = await upload(blobFromDataURL(url)); if (id) dmSendMsg({a:id}); }); }
   else if (t.name === 'theme') { S.set.theme = t.value; save(); applyTheme(); }
   else if (t.name === 'acc') { if (t.value === 'propio') { $('#acccol') && $('#acccol').click(); } S.set.acc = t.value; save(); applyTheme(); }
   else if (t.id === 'acccol' && okHex(t.value)) { S.set.acc = 'propio'; S.set.accC = t.value; save(); applyTheme(); const own = t.closest('.own'); if (own) { own.style.setProperty('--c', t.value); own.querySelector('input[type=radio]').checked = true; } }
@@ -1738,8 +1808,7 @@ document.addEventListener('submit', e => {
     if (f.dataset.id) S.hidden.add(f.dataset.id); save(); closeOv(); toast('Gracias. Revisaremos el reporte y ocultamos esto para ti.'); return; }
   if (f.id === 'dmf') { const t = f.t.value.trim(); if (!t) return; const cv = S.convos[S.chat];
     const tg = textGuard(t); if (tg.block) return toast('No se envió: parece ' + tg.block.toLowerCase() + '. Revisa las normas de la comunidad.');
-    if (LIVE && DMON()) { dmSend(cv.u, t); return; }
-    cv.m.push({me:true, t, ts:Date.now()}); save(); render(); $('#dmf input')?.focus(); return; }
+    if (!cv) return; f.t.value = ''; dmSendMsg({t}); return; }
   const form = f.closest('.cform'); if (!form) return;
   const t = form.t.value.trim(); if (!t) return;
   const p = P(form.dataset.id); if (!p) return;
@@ -1861,28 +1930,95 @@ function rebuild(quiet){
   if (DMON()) buildConvos();
   if (!quiet) scheduleRender();
 }
+/* --- mensajes: fotos, notas de voz, reacciones, respuestas, visto y «escribiendo…» --- */
+const RX = ['❤️','😂','😮','😢','🔥','👍'];
+const mediaSrc = x => { x = String(x || ''); return /^(img\/|data:(image|audio)\/)/.test(x) ? x : blobUrl(x); };
+const hhmm = ts => new Date(ts).toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
+function dmDay(ts){ const d = new Date(ts), t = new Date(), y = new Date(Date.now() - 864e5);
+  if (d.toDateString() === t.toDateString()) return 'Hoy'; if (d.toDateString() === y.toDateString()) return 'Ayer';
+  return d.toLocaleDateString('es', d.getFullYear() === t.getFullYear() ? {day:'numeric', month:'long'} : {day:'numeric', month:'long', year:'numeric'}); }
+const linkify = t => esc(t).replace(/\bhttps?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+const fmtDur = d => Math.floor(d / 60) + ':' + String(Math.floor(d % 60)).padStart(2, '0');
+function dmKeys(){ S.convos.forEach(c => (c.m || []).forEach((m, i) => { if (!m.k) m.k = 'd' + (+m.ts || 0).toString(36) + i; })); }
+function bubble(c, m){
+  if (m.hint) return `<div class="bub me" style="opacity:.6">${esc(m.t)}</div>`;
+  const rx = m.rx ? [m.rx.them, m.rx.me].filter(Boolean) : [], onlyImg = m.a && !m.t && !m.r;
+  const inner = (m.r ? `<div class="rq"><b>${m.r.me ? 'Tú' : esc(U(c.u).h)}</b> · ${esc(m.r.t || '📷 Foto')}</div>` : '')
+    + (m.a ? `<button type="button" class="dmimg" data-act="dmimg" data-src="${esc(mediaSrc(m.a))}" aria-label="Ver foto"><img src="${esc(mediaSrc(m.a))}" alt="Foto" loading="lazy"></button>` : '')
+    + (m.v ? `<div class="vn"><audio controls preload="none" src="${esc(mediaSrc(m.v))}"></audio>${m.d ? `<small>${fmtDur(m.d)}</small>` : ''}</div>` : '')
+    + (m.t ? `<span class="tx">${linkify(m.t)}</span>` : '');
+  return `<div class="bub ${m.me?'me':''} ${onlyImg?'media':''} ${rx.length?'hasrx':''}" data-k="${esc(m.k)}">${inner}<small>${hhmm(m.ts)}</small>${rx.length ? `<span class="rxs">${rx.join('')}</span>` : ''}<button type="button" class="bm" data-act="dmmenu" data-k="${esc(m.k)}" aria-label="Opciones del mensaje">···</button></div>`;
+}
+const curChat = () => S.chat !== null ? S.convos[S.chat] : null;
+const dmMsg = k => { const c = curChat(); return c && c.m.find(m => m.k === k); };
+function dmReact(k, e){ const c = curChat(), m = dmMsg(k); if (!c || !m || m.hint) return; const cur = m.rx && m.rx.me, val = cur === e ? null : e;
+  m.rx = {...(m.rx || {}), me:val};
+  if (LIVE && DMON()) window.SERAFINE_DM.react(uidOf(c.u), (m.who || (m.me ? MEID : uidOf(c.u))) + ':' + m.k, val).catch(() => toast('No se pudo reaccionar.'));
+  else save();
+  hideOv(); render(); }
+function dmDelete(k){ const c = curChat(), m = dmMsg(k); if (!c || !m || !m.me) return;
+  c.m = c.m.filter(x => x !== m);
+  if (LIVE && DMON()) window.SERAFINE_DM.del(uidOf(c.u), m.k).catch(() => toast('No se pudo eliminar.')); else save();
+  hideOv(); toast('Mensaje eliminado'); render(); }
+function dmSendMsg(msg){ const c = curChat(); if (!c) return;
+  const rp = S.dmReply && S.dmReply.conv === (c.conv || c.u) ? S.dmReply : null;
+  if (rp) msg.r = {k:rp.k, me:rp.me, w:rp.w, t:rp.t}; S.dmReply = null;
+  if (LIVE && DMON()) return dmSend(c.u, msg);
+  c.m = c.m.filter(x => !x.hint); c.m.push({me:true, ...msg, r:rp ? {me:rp.me, t:rp.t} : null, ts:Date.now(), k:'d' + Date.now().toString(36)}); if (c.box === 'solicitudes') c.box = 'principal'; save(); render(); const i = $('#dmf input[name=t]'); if (i) i.focus(); }
+/* notas de voz (máximo 60 s; 30 s en la demo) */
+let REC = null;
+async function dmRecStart(){
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Tu navegador no permite grabar audio.');
+  let st; try { st = await navigator.mediaDevices.getUserMedia({audio:true}); } catch (e) { return toast('Permite el micrófono para grabar notas de voz.'); }
+  const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const r = new MediaRecorder(st, mime ? {mimeType:mime, audioBitsPerSecond:32000} : undefined), parts = [];
+  REC = {r, st, parts, t0:Date.now(), send:false, timer:setInterval(() => { if (!REC) return; const el = $('#rect'), sec = (Date.now() - REC.t0) / 1000; if (el) el.textContent = fmtDur(sec); if (sec >= (LIVE ? 60 : 30)) dmRecStop(true); }, 250)};
+  r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+  r.onstop = () => { const rec = REC; REC = null; if (!rec) return; clearInterval(rec.timer); rec.st.getTracks().forEach(t => t.stop()); render();
+    if (!rec.send || !parts.length) return; const d = Math.round((Date.now() - rec.t0) / 1000); if (d < 1) return toast('La nota de voz es muy corta.');
+    const blob = new Blob(parts, {type:(r.mimeType || 'audio/webm').split(';')[0]});
+    if (LIVE) { toast('Enviando nota de voz…'); upload(blob).then(id => { if (id) dmSendMsg({v:id, d}); }); }
+    else { const fr = new FileReader(); fr.onload = () => dmSendMsg({v:fr.result, d}); fr.readAsDataURL(blob); } };
+  r.start(); render();
+}
+function dmRecStop(send){ if (!REC) return; REC.send = send; try { REC.r.stop(); } catch (e) { clearInterval(REC.timer); REC = null; render(); } }
+/* «escribiendo…» de la otra persona */
+const DMTYP = {};
+function onTyping(f){ if (!f) return; DMTYP[f] = Date.now(); if (DMON()) buildConvos(); scheduleRender(); setTimeout(() => { if (DMON()) buildConvos(); scheduleRender(); }, 5200); }
+
 /* mensajes privados (solo en la versión propia: Supabase garantiza que solo los leen las dos personas) */
 const DMON = () => !!(LIVE && window.SERAFINE_DM);
 let DMROWS = {};
 function buildConvos(){
-  const by = {};
-  Object.entries(DMROWS).forEach(([path, d]) => { const [, conv, , who] = path.split('/'); if (!conv || !who) return;
-    Object.values((d && d.items) || {}).forEach(x => { if (x && x.t) (by[conv] = by[conv] || []).push({me:who === MEID, t:str(x.t, 1000), ts:+x.ts || 0}); }); });
+  const by = {}, meta = {};
+  Object.entries(DMROWS).forEach(([path, d]) => { const [, conv, , who] = path.split('/'); if (!conv || !who || !d) return;
+    const mm = meta[conv] = meta[conv] || {rx:{}, seen:{}}; mm.seen[who] = +d.seen || 0;
+    Object.entries(d.rx || {}).forEach(([key, e]) => { if (RX.includes(e)) mm.rx[key] = {...(mm.rx[key] || {}), [who === MEID ? 'me' : 'them']:e}; });
+    Object.entries(d.items || {}).forEach(([k, x]) => { if (!x || !(x.t || x.a || x.v)) return;
+      (by[conv] = by[conv] || []).push({me:who === MEID, who, k, t:str(x.t, 1000), a:okId(x.a) || null, v:okId(x.v) || null, d:Math.min(600, +x.d || 0),
+        r:x.r && typeof x.r === 'object' && x.r.k ? {k:str(x.r.k, 40), me:x.r.w === MEID, w:str(x.r.w, 40), t:str(x.r.t, 80)} : null, ts:+x.ts || 0}); }); });
   const list = Object.entries(by).map(([conv, m]) => { const other = conv.split('_').find(x => x !== MEID), u = idOf(other);
     if (!S.users[u] || S.blocked.has(u)) return null; m.sort((a, b) => a.ts - b.ts);
-    const lastIn = Math.max(0, ...m.filter(x => !x.me).map(x => x.ts));
-    return {u, conv, box:accType(U(u)) === 'marca' ? 'marcas' : 'principal', m, read:lastIn <= ((S.dmRead || {})[conv] || 0)}; }).filter(Boolean);
+    const mm = meta[conv] || {rx:{}, seen:{}}; m.forEach(x => { x.rx = mm.rx[x.who + ':' + x.k] || null; });
+    const hid = ((S.set.dmHid || {})[conv]) || 0; if (hid && m[m.length-1].ts <= hid) return null;
+    const lastIn = Math.max(0, ...m.filter(x => !x.me).map(x => x.ts)), iSent = m.some(x => x.me);
+    const box = accType(U(u)) === 'marca' ? 'marcas' : (!iSent && !S.fol.has(u) && !((S.set.dmOk || {})[conv])) ? 'solicitudes' : 'principal';
+    return {u, conv, box, m, read:lastIn <= ((S.dmRead || {})[conv] || 0), seen:mm.seen[other] || 0, mySeen:mm.seen[MEID] || 0, lastIn, typing:DMTYP[other] || 0}; }).filter(Boolean);
   if (S.dmDraft && !list.some(c => c.u === S.dmDraft) && S.users[S.dmDraft]) { const o = uidOf(S.dmDraft);
-    list.push({u:S.dmDraft, conv:[MEID, o].sort().join('_'), box:accType(U(S.dmDraft)) === 'marca' ? 'marcas' : 'principal', m:[], read:true}); }
+    list.push({u:S.dmDraft, conv:[MEID, o].sort().join('_'), box:accType(U(S.dmDraft)) === 'marca' ? 'marcas' : 'principal', m:[], read:true, seen:0, typing:DMTYP[o] || 0}); }
   const cur = S.chat !== null && S.convos[S.chat] ? S.convos[S.chat].u : null;
-  S.convos = list.map(c => c.m.length ? c : {...c, m:[{me:true, t:'Escribe tu primer mensaje 👇', ts:Date.now(), hint:true}]});
+  S.convos = list.map(c => c.m.length ? c : {...c, m:[{me:true, t:'Escribe tu primer mensaje 👇', ts:Date.now(), hint:true, k:'hint'}]});
   S.chat = cur ? Math.max(-1, S.convos.findIndex(c => c.u === cur)) : S.chat; if (S.chat === -1) S.chat = null;
-  if (S.chat !== null && S.convos[S.chat] && location.hash === '#mensajes') { S.convos[S.chat].read = true; (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Date.now(); }
+  const oc = S.chat !== null ? S.convos[S.chat] : null;
+  if (oc && location.hash === '#mensajes' && document.visibilityState === 'visible') { oc.read = true; (S.dmRead = S.dmRead || {})[oc.conv] = Date.now();
+    if (oc.box !== 'solicitudes' && oc.lastIn && oc.lastIn > (oc.mySeen || 0) && SEENSENT[oc.conv] !== oc.lastIn) { SEENSENT[oc.conv] = oc.lastIn; window.SERAFINE_DM.seen(uidOf(oc.u)).catch(() => {}); } }
 }
+const SEENSENT = {};
 function dmSend(uid, t, silent){
+  const msg = typeof t === 'string' ? {t} : t;
   pushNotify(uidOf(uid), 'dm');
-  window.SERAFINE_DM.send(uidOf(uid), t).then(() => { if (!silent) { const i = $('#dmf input'); if (i) { i.value = ''; i.focus(); } } }, () => toast('No se pudo enviar el mensaje.'));
-  const c = S.convos.find(x => x.u === uid); if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, t, ts:Date.now()}); }
+  window.SERAFINE_DM.send(uidOf(uid), msg).then(() => { if (!silent) { const i = $('#dmf input[name=t]'); if (i) { i.value = ''; i.focus(); } } }, () => toast('No se pudo enviar el mensaje.'));
+  const c = S.convos.find(x => x.u === uid); if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, who:MEID, k:'tmp' + Date.now(), ...msg, r:msg.r ? {me:msg.r.me, t:msg.r.t} : null, ts:Date.now()}); if (c.box === 'solicitudes' && c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); c.box = 'principal'; } }
   if (S.dmDraft === uid) S.dmDraft = null;
   if (!silent) render();
 }
@@ -2096,7 +2232,7 @@ async function boot(){
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
     if (my && !snap.metadata.fromCache) loaded.add(my);
     if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || '');
-      if (DMON()) window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); return; }
+      if (DMON()) { window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); if (window.SERAFINE_DM.onTyping) window.SERAFINE_DM.onTyping(onTyping); } return; }
     rebuild();
   }, err => { console.warn(col, err); if (key === 'profiles' && !ready) { clearTimeout(slow); bootScreen('No pudimos abrir la comunidad en este momento.', true); } }));
   DB.doc('mod/state').onSnapshot(s => { R.mod = s.exists ? clone(s.data()) : {}; rebuild(); }, e => console.warn('mod', e));
@@ -2471,6 +2607,7 @@ document.addEventListener('click', e => {
   if (a === 'modrejask') sheet(VER_REJECT.map((r, i) => [r, 'modrej', `data-u="${b.dataset.u}" data-r="${i}"`]));
   if (a === 'ptype') { S.ptype = b.dataset.t; const r = $('#res'); if (r) r.innerHTML = results(); }
 }, true);
+document.addEventListener('dblclick', e => { const bb = e.target.closest('.bub[data-k]'); if (bb && !e.target.closest('a,audio,button')) dmReact(bb.dataset.k, '❤️'); });
 document.addEventListener('submit', e => { if (e.target.id === 'verf') { e.preventDefault(); e.stopImmediatePropagation(); verSubmit(e.target); } }, true);
 
 /* =========================================================
