@@ -134,6 +134,9 @@
   window.SERAFINE_RT = {use: async name => { await ready; return ({db, user, assets})[name] || null; }};
 
   /* ---------- directos: avisos en tiempo real (la imagen va directa entre navegadores) ---------- */
+  const ROOM_CLOSING = {};
+  async function closeRoomCh(c){ let st; try { st = await sb.removeChannel(c); } catch (e) {} if (st !== 'ok') { try { c.teardown(); } catch (e) {} }
+    try { sb.realtime.channels = sb.realtime.channels.filter(x => x !== c); } catch (e) {} }
   window.SERAFINE_LIVEAPI = {
     me: () => uid(),
     /* sala común: quién está en directo ahora */
@@ -144,12 +147,22 @@
       return {announce: info => ch.track(info || {live:false}), close: () => sb.removeChannel(ch)};
     },
     /* sala de un directo: señales para conectar la imagen, chat y corazones */
+    /* La librería reutiliza un canal con el mismo nombre: si alguien sale y vuelve a entrar al mismo directo,
+       primero se cierra del todo el canal anterior y luego se abre uno nuevo (si no, se quedaba «conectando» para siempre). */
     room(hostId, onMsg){
-      const ch = sb.channel('serafine-directo-' + hostId, {config:{broadcast:{self:false}}});
-      let ok; const joined = new Promise(r => ok = r);
-      ch.on('broadcast', {event:'m'}, ({payload}) => { if (payload && payload.from !== uid()) onMsg(payload); })
-        .subscribe(st => { if (st === 'SUBSCRIBED') ok(); });
-      return {send: async m => { await joined; return ch.send({type:'broadcast', event:'m', payload:{...m, from: uid()}}); }, close: () => sb.removeChannel(ch)};
+      const topic = 'serafine-directo-' + hostId; let ch = null, dead = false, ok; const joined = new Promise(r => ok = r);
+      const ready = (async () => {
+        await ROOM_CLOSING[topic];
+        const old = sb.getChannels().find(c => c.topic === 'realtime:' + topic); if (old) await closeRoomCh(old);
+        if (dead) return;
+        ch = sb.channel(topic, {config:{broadcast:{self:false}}});
+        ch.on('broadcast', {event:'m'}, ({payload}) => { if (payload && payload.from !== uid()) onMsg(payload); })
+          .subscribe(st => { if (st === 'SUBSCRIBED') ok(); });
+      })();
+      return {
+        send: async m => { await ready; if (!ch) return; await joined; return ch.send({type:'broadcast', event:'m', payload:{...m, from: uid()}}); },
+        close: () => { dead = true; const p = ROOM_CLOSING[topic] = ready.then(() => ch && closeRoomCh(ch)).catch(() => {}).then(() => { if (ROOM_CLOSING[topic] === p) delete ROOM_CLOSING[topic]; }); return p; }
+      };
     }
   };
 
