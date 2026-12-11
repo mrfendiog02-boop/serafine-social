@@ -1021,8 +1021,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=a03279a0"></script>
-<script src="auth.js?v=a03279a0"></script>
+<script src="config.js?v=4d2700c0"></script>
+<script src="auth.js?v=4d2700c0"></script>
 <script>
 {
 /* =========================================================
@@ -3651,9 +3651,12 @@ gl_FragColor=vec4(clamp(c,0.,1.),1.);}`));
 let FM = null, FMP = null;
 function dirLensLoad(){
   if (FMP) return FMP;
-  FMP = new Promise((ok, no) => { if (window.FaceMesh) return ok();
-    const sc = document.createElement('script'); sc.src = 'lib/facemesh/face_mesh.js'; sc.onload = ok; sc.onerror = () => { FMP = null; no(new Error('carga')); }; document.head.appendChild(sc); })
-  .then(() => { FM = new window.FaceMesh({locateFile: f => 'lib/facemesh/' + f});
+  /* primero la copia propia de Serafine; si no está (versión de prueba), la del CDN oficial del paquete */
+  const bases = ['lib/facemesh/', 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/']; let base = bases[0];
+  const load = i => new Promise((ok, no) => { if (window.FaceMesh) return ok(); base = bases[i];
+    const sc = document.createElement('script'); sc.src = base + 'face_mesh.js'; sc.onload = ok; sc.onerror = () => { sc.remove(); i + 1 < bases.length ? load(i + 1).then(ok, no) : no(new Error('carga')); }; document.head.appendChild(sc); });
+  FMP = load(0)
+  .then(() => { FM = new window.FaceMesh({locateFile: f => base + f});
     FM.setOptions({maxNumFaces:1, refineLandmarks:false, minDetectionConfidence:.5, minTrackingConfidence:.5});
     FM.onResults(r => { const p = FM._p; if (!p) return; const lm = r.multiFaceLandmarks && r.multiFaceLandmarks[0];
       if (!lm) { p.face = null; return; } const prev = p.face, k = .55;
