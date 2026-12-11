@@ -404,6 +404,14 @@
     resolveReady();
     resumePush();
   }
-  sb.auth.onAuthStateChange((ev, s) => { if (ev === 'PASSWORD_RECOVERY') recovering = true; if (s) onSession(s); });
-  sb.auth.getSession().then(({data}) => { if (data && data.session) onSession(data.session); else if (!cur || cur === 'prov') view('start'); });
+  /* Si en otra pestaña se cierra sesión o se entra con otra cuenta, esta pestaña se recarga
+     para no seguir mostrando un perfil mientras usa la sesión de otra persona. */
+  const switched = (ev, s) => session && (ev === 'SIGNED_OUT' || !s || !s.user || s.user.id !== session.user.id);
+  sb.auth.onAuthStateChange((ev, s) => {
+    if (ev === 'PASSWORD_RECOVERY') recovering = true;
+    if (switched(ev, s)) { session = null; try { sessionStorage.setItem('serafine-switched', '1'); } catch (e) {} location.replace(location.pathname); return; }
+    if (s) onSession(s);
+  });
+  sb.auth.getSession().then(({data}) => { let sw = ''; try { if (sessionStorage.getItem('serafine-switched')) { sessionStorage.removeItem('serafine-switched'); sw = 'Se cerró la sesión o se entró con otra cuenta en otra pestaña. Entra de nuevo con tu cuenta.'; } } catch (e) {}
+    if (data && data.session) onSession(data.session); else if (!cur || cur === 'prov') view('start', sw || undefined); });
 })();
