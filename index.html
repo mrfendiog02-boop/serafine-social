@@ -720,6 +720,9 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.pop.go,.kb{animation:none}*{scroll-behavior:auto!important}}
+/* protección de fotos y videos: sin menú de «Guardar», copiar ni arrastrar */
+img,video,canvas,.av,.media,.imgview{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+img{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1156,7 +1159,7 @@ const VIEWS = {
   reels(){
     const rs = S.posts.filter(p => p.type === 'reel' && visible(p)).sort((a,b) => b.likes - a.likes);
     return `<div class="reels" id="reels">${rs.map(p => { const u = U(p.u), saved = isSaved(p.id), vid = S.blobs[p.id] || (p.m[0].v ? esc(blobUrl(p.m[0].v)) : null);
-      return `<section class="reel" data-id="${p.id}">${vid ? `<video src="${vid}" loop playsinline muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
+      return `<section class="reel" data-id="${p.id}">${vid ? `<video src="${vid}" loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
         ${vid ? `<button class="snd" data-act="mute" aria-label="Sonido">${ic(S.muted?'mute':'vol')}</button>` : ''}
         <div class="info"><div class="ph">${av(u,36)}<div class="who" style="color:#fff">${uname(u)} ${ver(u)}</div>${p.u!=='yo' && !S.fol.has(p.u) ? `<button class="btn sm line" style="color:#fff;border-color:rgb(255 255 255/.6)" data-act="follow" data-u="${p.u}">Seguir</button>` : ''}</div>
           <p>${rich(p.cap)}</p><span class="aud">${ic('music')} ${esc(p.audio || 'Audio original')}</span></div>
@@ -1215,7 +1218,7 @@ const VIEWS = {
           ${s.poll ? `<label class="field"><span>Pregunta</span><input id="sq" maxlength="60" value="${esc(s.q)}" placeholder="¿Qué look prefieres?"></label><div class="row2"><label class="field"><span>Opción 1</span><input id="sa" maxlength="20" value="${esc(s.a)}"></label><label class="field"><span>Opción 2</span><input id="sb" maxlength="20" value="${esc(s.b)}"></label></div>` : ''}
           <button class="btn block" data-act="pubstory">Compartir historia</button></div></div>`;
     }
-    const prev = t === 'reel' ? `<div class="media tall">${d.vid ? `<div class="slide" style="position:absolute;inset:0"><video src="${d.vid}" autoplay muted loop playsinline></video></div>` : `<div class="slide" style="position:absolute;inset:0">${reelStill(d.m[0], d.f)}</div>`}</div>`
+    const prev = t === 'reel' ? `<div class="media tall">${d.vid ? `<div class="slide" style="position:absolute;inset:0"><video src="${d.vid}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback"></video></div>` : `<div class="slide" style="position:absolute;inset:0">${reelStill(d.m[0], d.f)}</div>`}</div>`
       : `<div class="media">${media({m:d.m, f:d.f, u:'yo'})}</div><div class="frames">${d.m.map((it,k) => `<span class="thumb">${one(it,d.f)}<button class="ed" data-act="studio" data-k="${k}" aria-label="Editar foto ${k+1}">${ic('edit')}</button>${d.m.length>1?`<button data-act="rmframe" data-k="${k}" aria-label="Quitar">${ic('x')}</button>`:''}</span>`).join('')}</div>`;
     return head + `<div class="create"><div>${prev}</div>
       <div>
@@ -2324,6 +2327,10 @@ function bootScreen(msg, demoBtn){
   b.innerHTML = `<div>${logo3d(120)}<p>${esc(msg)}</p>${demoBtn ? '<button class="btn line" data-act="demo">Ver la demostración</button>' : ''}</div>`;
 }
 const hideBoot = () => { const b = $('#boot'); if (b) b.remove(); };
+/* protección de fotos y videos: bloquea el menú al mantener pulsado o con clic derecho, y arrastrarlos fuera */
+const isMedia = t => t && t.closest && (t.closest('img,video,canvas,picture,.av,.media,.imgview') || (t.style && /url\(/.test(t.style.backgroundImage || '')));
+['contextmenu','dragstart'].forEach(ev => document.addEventListener(ev, e => { if (isMedia(e.target)) e.preventDefault(); }, {capture:true}));
+document.addEventListener('copy', e => { const sel = getSelection && getSelection(); if (sel && sel.rangeCount && [...sel.getRangeAt(0).cloneContents().querySelectorAll('img,video')].length) e.preventDefault(); }, {capture:true});
 document.addEventListener('click', e => { if (e.target.closest('[data-act=demo]')) { hideBoot(); render(); if (!S.reg) showGate(); } });
 async function boot(){
   bootScreen('Conectando con tu comunidad…');
