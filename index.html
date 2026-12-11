@@ -181,7 +181,13 @@ svg.ver{width:16px;height:16px;color:var(--rose);flex:none;vertical-align:-2px}
 @keyframes stBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(.95)}45%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.staff,.staff::after,.staff::before,.staff .sk,.staff .hk{animation:none}}
 .phead h1 .staff{font-size:11px;padding:2px 10px 2px 8px;vertical-align:4px}
-svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.18) rotate(-8deg)}svg.ver.gold{color:#c9962b;filter:drop-shadow(0 0 2px rgba(233,184,78,.6))}svg.ver.nota{filter:drop-shadow(0 0 2px rgba(185,140,255,.6))}svg.ver.mem{color:var(--rose);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--rose) 45%,transparent))}
+svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.18) rotate(-8deg)}svg.ver.gold{color:#c9962b;filter:drop-shadow(0 0 2px rgba(233,184,78,.6))}svg.ver.nota{filter:drop-shadow(0 0 2px rgba(185,140,255,.6))}svg.ver.mem{color:var(--rose);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--rose) 45%,transparent))}svg.ver.black{filter:drop-shadow(0 0 2px rgba(150,150,170,.7))}svg.ver.neb{filter:drop-shadow(0 0 3px rgba(160,90,255,.75))}
+.kw-hero.blk{background:radial-gradient(90% 70% at 50% 0%,#3a3a46 0,transparent 70%),linear-gradient(160deg,#0c0c10,#1b1b22 55%,#09090c);color:#f2f2f6}
+.kw-hero.blk .kw-sp{color:#d7d9e3}.kw-hero.blk .kw-pill{background:#1e1e26;color:#e6e7ee;box-shadow:0 0 0 1px #4a4a58,0 4px 14px rgba(0,0,0,.4)}
+.kw-hero.neb{background:radial-gradient(60% 60% at 25% 30%,rgba(255,95,176,.55) 0,transparent 70%),radial-gradient(55% 55% at 78% 40%,rgba(64,224,255,.4) 0,transparent 70%),radial-gradient(70% 70% at 50% 90%,rgba(122,60,255,.6) 0,transparent 70%),#0b0f2e;color:#f6efff}
+.kw-hero.neb::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 70%,#fff,transparent),radial-gradient(1px 1px at 64% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 86% 58%,#fff,transparent),radial-gradient(1px 1px at 22% 84%,#fff,transparent),radial-gradient(1px 1px at 72% 88%,#fff,transparent),radial-gradient(1px 1px at 52% 42%,#fff,transparent);animation:kwTw 3s ease-in-out infinite}
+.kw-hero.neb .kw-sp{color:#fff}.kw-hero.neb .kw-pill{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 4px 16px rgba(122,60,255,.5)}
+.kw-hero.blk p,.kw-hero.neb p{opacity:.85}
 /* --- flujo de verificación kawaii --- */
 .kw{position:relative;overflow:hidden}
 .kw .x{z-index:3}
@@ -791,6 +797,12 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
   <linearGradient id="vgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".45" stop-color="#c9962b"/><stop offset=".6" stop-color="#fff0c2"/><stop offset="1" stop-color="#d9a23e"/><animateTransform class="vanim" attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
   <symbol id="i-vnot" viewBox="0 0 24 24"><path fill="url(#vgOpal)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-vgold" viewBox="0 0 24 24"><path fill="url(#vgGold)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <linearGradient id="vgBlack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".42" stop-color="#2b2b33"/><stop offset=".52" stop-color="#6b6b78"/><stop offset=".62" stop-color="#2b2b33"/><stop offset="1" stop-color="#050507"/><animateTransform class="vanim" attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="5s" repeatCount="indefinite"/></linearGradient>
+  <linearGradient id="vgSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9bcc8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <radialGradient id="vgNeb1" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#ff5fb0"/><stop offset=".45" stop-color="#7a3cff"/><stop offset="1" stop-color="#0b1440"/><animate class="vanim" attributeName="cx" values=".3;.7;.3" dur="7s" repeatCount="indefinite"/><animate class="vanim" attributeName="cy" values=".3;.6;.3" dur="9s" repeatCount="indefinite"/></radialGradient>
+  <radialGradient id="vgNeb2" cx=".75" cy=".7" r=".55"><stop offset="0" stop-color="#40e0ff" stop-opacity=".9"/><stop offset="1" stop-color="#40e0ff" stop-opacity="0"/><animate class="vanim" attributeName="cx" values=".75;.35;.75" dur="8s" repeatCount="indefinite"/></radialGradient>
+  <symbol id="i-vblack" viewBox="0 0 24 24"><path fill="url(#vgBlack)" stroke="url(#vgSilver)" stroke-width=".9" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="url(#vgSilver)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vneb" viewBox="0 0 24 24"><path fill="url(#vgNeb1)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path fill="url(#vgNeb2)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><g fill="#fff"><circle cx="6.5" cy="9" r=".45"><animate class="vanim" attributeName="opacity" values="1;.1;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="17.2" cy="7.4" r=".55"><animate class="vanim" attributeName="opacity" values=".2;1;.2" dur="2.3s" repeatCount="indefinite"/></circle><circle cx="16.4" cy="16.6" r=".4"><animate class="vanim" attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="7.6" cy="16.2" r=".35"><animate class="vanim" attributeName="opacity" values=".3;1;.3" dur="2s" repeatCount="indefinite"/></circle><circle cx="12" cy="5" r=".35"><animate class="vanim" attributeName="opacity" values="1;.3;1" dur="2.6s" repeatCount="indefinite"/></circle></g><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-vmem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ver" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7z"/></symbol>
@@ -813,13 +825,14 @@ const USERS = [
   {id:'yo', h:'tu_usuario', n:'Tu nombre', type:'creador', hue:330, cat:'Creador de contenido', fol:12480, cov:907, links:[{t:'Mi tienda',u:'https://serafine.social'}], bio:'Este es tu perfil de creador.\nToca «Editar perfil» para personalizarlo.'},
   {id:'valeria.mar', h:'valeria.mar', av:'img/av-valeria.jpg', n:'Valeria Marín', hue:340, cat:'Viajes', fol:248000, ver:1, bio:'Hoteles bonitos y rincones con luz', price:3.99},
   {id:'camila.qz', h:'camila.qz', av:'img/av-camila.jpg', n:'Camila Quiroz', hue:20, cat:'Moda', fol:690000, ver:1, bio:'Lino, dorado y cero prisa', price:4.99},
-  {id:'sofi.art', h:'sofi.art', av:'img/av-sofi.jpg', n:'Sofía Arteaga', hue:300, cat:'Belleza', fol:1200000, ver:1, bio:'Maquillaje suave y skincare honesto', price:5.99},
+  {id:'sofi.art', h:'sofi.art', av:'img/av-sofi.jpg', n:'Sofía Arteaga', hue:300, cat:'Belleza', fol:1200000, ver:1, vtype:'icono', bio:'Maquillaje suave y skincare honesto', price:5.99},
   {id:'lunaferrer', h:'lunaferrer', av:'img/av-luna.jpg', n:'Luna Ferrer', hue:260, cat:'Arte', fol:412000, ver:1, bio:'Pinto ventanas que no existen', price:2.99},
   {id:'nico.trail', h:'nico.trail', n:'Nico Herrera', hue:140, cat:'Aventura', fol:120000, member:1, bio:'Trekking de altura'},
   {id:'diego.rx', h:'diego.rx', av:'img/av-diego.jpg', n:'Diego Rojas', hue:200, cat:'Fitness', fol:86000, bio:'Fuerza, constancia y buen café'},
   {id:'andres.cmp', h:'andres.cmp', av:'img/av-andres.jpg', n:'Andrés Campos', hue:220, cat:'Fotografía', fol:57000, bio:'La ciudad antes de despertar'},
   {id:'mateo_v', h:'mateo_v', n:'Mateo Vidal', hue:40, cat:'Comida', fol:31000, member:1, bio:'Brunch serio'},
   {id:'lumen.studio', h:'lumen.studio', n:'Lumen Studio', hue:350, cat:'Marca · Belleza', fol:330000, ver:1, brand:1, bio:'Cosmética suave'},
+  {id:'serafine', h:'serafine', av:'icon-192.png', n:'Serafine Social', hue:340, cat:'Cuenta oficial', fol:1000000, ver:1, vtype:'oficial', brand:1, bio:'La cuenta oficial de Serafine Social · creada por OPALO. INC'},
   {id:'aurea.joyas', h:'aurea.joyas', n:'Áurea Joyas', hue:45, cat:'Marca · Joyería', fol:96000, ver:1, brand:1, bio:'Piezas finas para todos los días'},
   {id:'brisa.travel', h:'brisa.travel', n:'Brisa Travel', hue:190, cat:'Marca · Viajes', fol:210000, ver:1, brand:1, bio:'Escapadas con calma'},
   {id:'nube.athletics', h:'nube.athletics', n:'Nube Athletics', hue:210, cat:'Marca · Deporte', fol:150000, ver:1, brand:1, bio:'Ropa para moverte'},
@@ -956,12 +969,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const rich = s => esc(s).replace(/#([\wáéíóúñü]+)/gi, '<a href="#descubrir" class="tag" data-act="tag" data-tag="$1">#$1</a>').replace(/@([a-z0-9._]+)/gi, (m, h) => { const u = Object.values(S.users).find(x => x.h === h.toLowerCase()); return u ? `<a href="#perfil" class="tag" data-act="prof" data-u="${u.id}">@${esc(h)}</a>` : m; });
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const blobUrl = id => typeof window.SERAFINE_BLOB === 'function' ? window.SERAFINE_BLOB(id) : '/_blob/' + id;
-const imgSrc = x => { x = String(x || ''); return /^(img\/|data:image\/)/.test(x) ? x : blobUrl(x); };
+const imgSrc = x => { x = String(x || ''); return /^(img\/|icon-\d+\.png$|data:image\/)/.test(x) ? x : blobUrl(x); };
 const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta de Claude';
 /* usuario: acepta mayúsculas, espacios, tildes y @, y lo deja en formato válido */
 const normHandle = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@+/, '').trim().replace(/\s+/g, '.').replace(/[^a-z0-9._]/g, '').replace(/\.{2,}/g, '.').slice(0, 30);
 const verMark = u => { if (!u) return ''; const d = `data-act="verinfo" data-u="${esc(u.id || '')}" role="img"`;
-  if (u.ver) { const t = vtOf(u), gold = t === 'marca' || t === 'organizacion'; return `<svg class="ver ${gold ? 'gold' : 'nota'}" ${d} aria-label="Verificado: ${esc(vtLabel(t))}"><title>Verificado · ${esc(vtLabel(t))}</title><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg>`; }
+  if (u.ver) { const t = vtOf(u), [c, i] = sealOf(t); return `<svg class="ver ${c}" ${d} aria-label="Verificado: ${esc(vtLabel(t))}"><title>Verificado · ${esc(vtLabel(t))}</title><use href="#${i}"/></svg>`; }
   if (u.member) return `<svg class="ver mem" ${d} aria-label="Verificado: miembro de Serafine"><title>Verificado · Miembro de Serafine</title><use href="#i-vmem"/></svg>`;
   return ''; };
 const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span>` : '';
@@ -1648,8 +1661,8 @@ document.addEventListener('click', e => {
     case 'modunhide': { const pp = P(id); modWrite(m => { delete (m.hidden||{})[id]; if (pp && m.bad) pp.m.forEach(it => { delete m.bad[it.a]; delete m.bad[it.v]; }); }); toast('Publicación restaurada'); break; }
     case 'modver': { const k = uidOf(uid); if (U(uid).ver) { modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
       const want = VT_OLD[(U(uid).vr || {}).type] || (U(uid).vr || {}).type;
-      sheet([...VER_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + 'Verificar como ' + n.toLowerCase(), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
-    case 'modverset': { const k = uidOf(uid), t = VER_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
+      sheet([...ALL_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + (VT_EMOJI[t] || '') + ' ' + (t === 'oficial' ? 'Sello negro: cuenta oficial de OPALO. INC' : t === 'icono' ? 'Sello nebulosa: ícono o megafamoso' : 'Verificar como ' + n.toLowerCase()), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
+    case 'modverset': { const k = uidOf(uid), t = ALL_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
       modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); kawaiiBurst(); toast('✧ Cuenta verificada como ' + vtLabel(t).toLowerCase()); break; }
     case 'modmem': { const k = uidOf(uid), on = !U(uid).member; if (!on) { modWrite(m => { if (m.members) delete m.members[k]; }); hideOv(); toast('Membresía retirada'); break; }
       sheet([['Dar 1 mes de membresía','modmemset',`data-u="${uid}" data-d="31"`],['Dar 1 año de membresía','modmemset',`data-u="${uid}" data-d="366"`],['Dar membresía sin fecha de fin','modmemset',`data-u="${uid}" data-d="0"`]]); break; }
@@ -2625,10 +2638,14 @@ document.addEventListener('pointermove', e => { if (!drag || !SD) return; SD.p.o
    ========================================================= */
 const ACC_TYPES = [['personal','Personal','Para compartir tu día a día.'],['creador','Creador o influencer','Para crear contenido y colaborar con marcas.'],['marca','Marca o empresa','Para negocios, tiendas y organizaciones.']];
 const VER_TYPES = [['influencer','Influencer o creador'],['socialite','Socialité'],['periodista','Periodista o medio'],['deportista','Deportista'],['famoso','Artista o famoso'],['politico','Político o cargo público'],['marca','Marca o empresa'],['organizacion','Organización']];
+const VER_ELITE = [['icono','Ícono · megafamoso'],['oficial','Cuenta oficial de OPALO. INC']];
+const ALL_TYPES = [...VER_TYPES, ...VER_ELITE];
 const VT_OLD = {creador:'influencer', publica:'famoso'};
-const vtOf = u => { const t = VT_OLD[u && u.vtype] || (u && u.vtype); return VER_TYPES.some(v => v[0] === t) ? t : (accType(u) === 'marca' ? 'marca' : 'influencer'); };
-const vtLabel = k => (VER_TYPES.find(v => v[0] === (VT_OLD[k] || k)) || VER_TYPES[0])[1];
-const VT_EMOJI = {influencer:'✨', socialite:'🥂', periodista:'📰', deportista:'🏅', famoso:'🎤', politico:'🏛️', marca:'🛍️', organizacion:'🤝'};
+const vtOf = u => { const t = VT_OLD[u && u.vtype] || (u && u.vtype); return ALL_TYPES.some(v => v[0] === t) ? t : (accType(u) === 'marca' ? 'marca' : 'influencer'); };
+const vtLabel = k => (ALL_TYPES.find(v => v[0] === (VT_OLD[k] || k)) || VER_TYPES[0])[1];
+const SEALS = {oficial:['black','i-vblack'], icono:['neb','i-vneb'], marca:['gold','i-vgold'], organizacion:['gold','i-vgold']};
+const sealOf = t => SEALS[t] || ['nota','i-vnot'];
+const VT_EMOJI = {influencer:'✨', socialite:'🥂', periodista:'📰', deportista:'🏅', famoso:'🎤', politico:'🏛️', marca:'🛍️', organizacion:'🤝', icono:'🌌', oficial:'🖤'};
 const kwSparks = () => `<span class="kw-sp" style="top:16px;left:22px">✦</span><span class="kw-sp b" style="top:30px;right:70px">✧</span><span class="kw-sp c" style="bottom:20px;left:46px">♡</span><span class="kw-sp d" style="bottom:28px;right:30px">✦</span><span class="kw-sp b" style="top:64px;left:30%">✧</span>`;
 function kawaiiBurst(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const fx = document.createElement('div'); fx.className = 'kw-fx'; const ch = ['♡','✦','✧','💖','🌸','⭐'];
@@ -2685,7 +2702,7 @@ function verForm(mode){
       <button class="kw-card mem" data-act="verify" data-m="miembro"><span class="kw-tag">Para todos ♡</span><svg class="ver mem"><use href="#i-vmem"/></svg><span><b>Serafine Verificado</b><small>Tu insignia, protección contra suplantación y soporte prioritario. Para cualquier persona o negocio.</small><span class="price">${esc(MEMBER_PRICE())}</span></span></button>
       <button class="kw-card nota" data-act="verify" data-m="nota"><span class="kw-tag">Gratis ✦</span><svg class="ver nota"><use href="#i-vnot"/></svg><span><b>Verificación por notoriedad</b><small>Para influencers, socialités, periodistas, deportistas, artistas, políticos y marcas. La revisa el equipo con cariño.</small></span></button>
     </div>
-    <p class="kw-note">✧ El sello de ópalo y el dorado no se pueden comprar ✧</p></div></div>`);
+    <p class="kw-note">✧ Los sellos de ópalo, dorado, nebulosa y negro no se pueden comprar ✧</p></div></div>`);
   if (mode === 'miembro') { const m = memberState(), link = MEMBER_LINK(), ok = !!(me.n && (LIVE ? me.av : true));
     const perks = [['💖','Insignia de verificado junto a tu nombre'],['🛡️','Protección contra cuentas que se hagan pasar por ti'],['🌸','Soporte prioritario del equipo'],['⭐','Tu @usuario reservado para ti']];
     return openOv(`<div class="modal kw"><div class="in">${close}
@@ -2724,10 +2741,14 @@ function verSubmit(f){
 }
 function verInfo(uid){
   const u = U(uid), me = ME(), close = `<button class="x" data-act="close" aria-label="Cerrar" style="background:rgba(255,255,255,.75);color:#3a1830">${ic('x')}</button>`;
-  if (u.ver) { const t = vtOf(u), gold = t === 'marca' || t === 'organizacion';
+  if (u.ver) { const t = vtOf(u), [c, i] = sealOf(t);
+    const title = t === 'oficial' ? 'Cuenta oficial de OPALO. INC' : t === 'icono' ? 'Ícono de Serafine' : 'Verificado por notoriedad';
+    const txt = t === 'oficial' ? `<b>@${esc(u.h)}</b> pertenece a OPALO. INC, la empresa creadora de Serafine Social. Solo las cuentas de la empresa llevan el sello negro.`
+      : t === 'icono' ? `<b>@${esc(u.h)}</b> es una de las figuras más reconocidas del mundo. El sello nebulosa es la distinción más alta de notoriedad en Serafine.`
+      : `El equipo de Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} y que es de interés público.`;
     return openOv(`<div class="modal kw"><div class="in" style="text-align:center">${close}
-      <div class="kw-hero">${kwSparks()}<svg class="ver ${gold ? 'gold' : 'nota'}"><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg><h2>Verificado por notoriedad</h2><span class="kw-pill">${VT_EMOJI[t] || '✦'} ${esc(vtLabel(t))}</span></div>
-      <p class="lead">El equipo de Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} y que es de interés público.</p>
+      <div class="kw-hero ${c === 'black' ? 'blk' : c === 'neb' ? 'neb' : ''}">${kwSparks()}<svg class="ver ${c}"><use href="#${i}"/></svg><h2>${title}</h2><span class="kw-pill">${VT_EMOJI[t] || '✦'} ${esc(vtLabel(t))}</span></div>
+      <p class="lead">${txt}</p>
       <p class="kw-note">✧ Esta insignia no se puede comprar · no significa que Serafine respalde lo que publica ✧</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.ver && !me.member ? '<button class="btn" data-act="verify">Verificar mi cuenta ✧</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`); }
   openOv(`<div class="modal kw"><div class="in" style="text-align:center">${close}
