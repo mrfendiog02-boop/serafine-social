@@ -822,15 +822,24 @@ video.mirror{transform:scaleX(-1)}
 .dir-gx{position:absolute;right:12px;top:10px;z-index:1;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,95,143,.85);color:#fff;font:800 12px system-ui;cursor:pointer}
 .dir-stage.duo .dir-ph{bottom:50%}
 .dir-room.host .dir-tile.guest .dir-gx{top:auto;bottom:12px}
-.dir-ask{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.3);cursor:pointer;background:rgba(20,14,30,.45);backdrop-filter:blur(8px);font-size:20px;transition:transform .15s,background .2s}
-.dir-ask.on{background:linear-gradient(135deg,#ffcf6e,#ff8a5b);border-color:transparent;animation:kwBob 1.6s ease-in-out infinite}
+.dir-ask{width:48px;height:48px;flex:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;border:1.5px solid rgba(255,190,225,.55);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(40,20,50,.45) 70%);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(255,120,190,.25),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,background .2s,box-shadow .2s}
+.dir-ask:hover{box-shadow:0 8px 22px rgba(255,120,190,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.dir-ask.on{background:linear-gradient(135deg,#ff8fc0,#b59bff);border-color:rgba(255,255,255,.7);animation:kwBob 1.6s ease-in-out infinite}
+.ji{display:block;overflow:visible}.ji .ji-ok{display:none}.dir-ask.on .ji-plus{display:none}.dir-ask.on .ji-ok{display:inline}
+.ji .ji-sp{transform-origin:28px 20px;animation:jiTw 2.4s ease-in-out infinite}@keyframes jiTw{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.dir-inv .ji{margin:auto}.dir-ask-ic{display:grid;place-items:center;width:62px;height:62px;margin:-46px auto 2px;border-radius:50%;background:linear-gradient(135deg,#ff8fc0,#b59bff);box-shadow:0 8px 20px rgba(255,120,190,.45);border:3px solid #fff}
+@media (prefers-reduced-motion:reduce){.ji .ji-sp{animation:none}}
 .dir-ask:active{transform:scale(.88)}
-.dir-inv{position:relative}
+.dir-inv{position:relative}.dir-ctrl .dir-inv{display:grid;place-items:center;padding:0;border:1.5px solid rgba(255,190,225,.55);box-shadow:0 4px 14px rgba(255,120,190,.3)}
 .dir-rq{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:#ff5f8f;color:#fff;font:800 11px/18px system-ui;font-style:normal;box-shadow:0 0 0 2px rgba(20,14,30,.6)}
 .dir-panel{position:absolute;z-index:5;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:58%;overflow-y:auto;padding:14px 14px 10px;border-radius:24px;background:rgba(24,17,38,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);animation:kwPop .3s cubic-bezier(.3,1.4,.5,1) both}
 .dir-phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dir-phead b{font-size:16px}
 .dir-x.sm{width:30px;height:30px}.dir-x.sm svg{width:15px;height:15px}
 .dir-plabel{margin:12px 0 6px;font:800 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d9c9ff}
+.dir-invpop{position:fixed;z-index:60;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:24px;background:light-dark(rgba(255,255,255,.97),rgba(40,24,46,.97));color:inherit;box-shadow:0 18px 44px rgba(120,40,110,.3);border:1px solid color-mix(in srgb,#ff7eb6 35%,transparent);animation:kwPop .4s cubic-bezier(.3,1.4,.5,1) both;flex-wrap:wrap}
+.dir-invpop .liveRing{flex:none}.dir-ip-t{flex:1;min-width:150px;display:flex;flex-direction:column;gap:2px}.dir-ip-t small{opacity:.7}.dir-ip-b{display:flex;gap:8px;margin-left:auto}
+.bub.dir-dm{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:220px;max-width:300px;background:linear-gradient(135deg,color-mix(in srgb,#ff7eb6 22%,transparent),color-mix(in srgb,#a98bff 22%,transparent));border:1px solid color-mix(in srgb,#ff7eb6 40%,transparent)}
+.bub.dir-dm .pill{margin-top:2px}.dir-invpop .pill.no{background:var(--soft);color:var(--rose)}.bub.dir-dm .pill.yes,.dir-invpop .pill.yes{color:#fff}.dir-dm-off{opacity:.7;font-style:italic}
 .dir-inq{width:100%;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none;margin-bottom:4px}
 .dir-inq::placeholder{color:rgba(255,255,255,.6)}.dir-inq:focus{border-color:#ffb8d2}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
@@ -980,8 +989,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=c8280940"></script>
-<script src="auth.js?v=c8280940"></script>
+<script src="config.js?v=9b681a60"></script>
+<script src="auth.js?v=9b681a60"></script>
 <script>
 {
 /* =========================================================
@@ -2214,6 +2223,10 @@ function dmKeys(){ S.convos.forEach(c => (c.m || []).forEach((m, i) => { if (!m.
 function bubble(c, m){
   if (m.hint) return `<div class="bub me" style="opacity:.6">${esc(m.t)}</div>`;
   const rx = m.rx ? [m.rx.them, m.rx.me].filter(Boolean) : [], onlyImg = m.a && !m.t && !m.r;
+  if (m.r && m.r.k === 'live' && m.r.w === 'directo') {
+    const host = uidOf(c.u), on = !m.me && dirList().some(l => l.uid === host);
+    return `<div class="bub ${m.me?'me':''} dir-dm" data-k="${esc(m.k)}"><span class="dir-dm-h"><span class="livepill">EN DIRECTO</span></span><b>${m.me ? 'Invitaste a ' + esc(U(c.u).h) + ' a tu directo' : '🎥 ' + esc(U(c.u).h) + ' te invita a su directo'}</b><span class="tx">«${esc(m.r.t || 'En directo')}»</span>
+      ${m.me ? '' : on ? `<button class="pill yes" data-act="dirjoin" data-u="${esc(host)}">Ver directo</button>` : '<small class="dir-dm-off">Este directo ya terminó</small>'}<small>${hhmm(m.ts)}</small></div>`; }
   const inner = (m.r ? `<div class="rq"><b>${m.r.me ? 'Tú' : esc(U(c.u).h)}</b> · ${esc(m.r.t || '📷 Foto')}</div>` : '')
     + (m.a ? `<button type="button" class="dmimg" data-act="dmimg" data-src="${esc(mediaSrc(m.a))}" aria-label="Ver foto"><img src="${esc(mediaSrc(m.a))}" alt="Foto" loading="lazy"></button>` : '')
     + (m.v ? `<div class="vn"><audio controls preload="none" src="${esc(mediaSrc(m.v))}"></audio>${m.d ? `<small>${fmtDur(m.d)}</small>` : ''}</div>` : '')
@@ -2289,7 +2302,7 @@ function dmSend(uid, t, silent){
   const msg = typeof t === 'string' ? {t} : t;
   pushNotify(uidOf(uid), 'dm');
   window.SERAFINE_DM.send(uidOf(uid), msg).then(() => { if (!silent) { const i = $('#dmf input[name=t]'); if (i) { i.value = ''; i.focus(); } } }, () => toast('No se pudo enviar el mensaje.'));
-  const c = S.convos.find(x => x.u === uid); if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, who:MEID, k:'tmp' + Date.now(), ...msg, r:msg.r ? {me:msg.r.me, t:msg.r.t} : null, ts:Date.now()}); if (c.box === 'solicitudes' && c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); c.box = 'principal'; } }
+  const c = S.convos.find(x => x.u === uid); if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, who:MEID, k:'tmp' + Date.now(), ...msg, r:msg.r ? {me:msg.r.me, t:msg.r.t, k:msg.r.k, w:msg.r.w} : null, ts:Date.now()}); if (c.box === 'solicitudes' && c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); c.box = 'principal'; } }
   if (S.dmDraft === uid) S.dmDraft = null;
   if (!silent) render();
 }
@@ -3454,6 +3467,19 @@ function dirDemoList(){
   const titles = ['Get ready with me ✨', 'Pintando en directo 🎨', 'Charla y preguntas ♡'];
   return pool.map((u, i) => ({uid:u.id, demo:true, title:titles[i], viewers:[248, 91, 37][i], ts:Date.now() - (i + 1) * 9e5}));
 }
+function dirInvKey(host, u){ let h = 5381; const t = host + ':' + u; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+const dirInvitesMe = x => LIVE && Array.isArray(x.inv) && x.inv.includes(dirInvKey(x.uid, MEID));
+function dirInvPop(){
+  if (!LIVE || DIR.live || DIR.hostId) { const o = $('#dirinvpop'); if (o && (DIR.live || DIR.hostId)) o.remove(); return; }
+  DIR.invSeen = DIR.invSeen || new Set();
+  const x = dirList().find(l => dirInvitesMe(l) && !DIR.invSeen.has(l.uid + ':' + l.ts));
+  const old = $('#dirinvpop'); if (!x) { if (old) old.remove(); return; }
+  if (old && old.dataset.k === x.uid + ':' + x.ts) return; if (old) old.remove();
+  const u = dirUser(x), d = document.createElement('div'); d.id = 'dirinvpop'; d.className = 'dir-invpop'; d.dataset.k = x.uid + ':' + x.ts;
+  d.innerHTML = `<span class="liveRing">${av(u, 48)}</span><span class="dir-ip-t"><b>🎥 @${esc(u.h)} te invita a su directo</b><small>${esc(x.title || 'En directo')}</small></span>
+    <span class="dir-ip-b"><button class="pill yes" data-act="dirjoin" data-u="${esc(x.uid)}">Ver directo</button><button class="pill no" data-act="dirinvdismiss" data-k="${esc(d.dataset.k)}">Ahora no</button></span>`;
+  document.body.appendChild(d);
+}
 function dirList(){ return (dirApi() ? DIR.list : dirDemoList()).filter(x => x.uid !== dirMe() && !S.blocked.has(LIVE ? idOf(x.uid) : x.uid) && !dirBanned(x)); }
 function dirBadges(){
   const n = dirList().length;
@@ -3462,7 +3488,7 @@ function dirBadges(){
 }
 function dirInit(){
   const api = dirApi(); if (!api || DIR.lobby) return;
-  DIR.lobby = api.lobby(list => { DIR.list = list; dirBadges(); if (['directo', 'inicio'].includes(currentView()) && ov.hidden) scheduleRender(); });
+  DIR.lobby = api.lobby(list => { DIR.list = list; dirBadges(); dirInvPop(); if (['directo', 'inicio'].includes(currentView()) && ov.hidden) scheduleRender(); });
 }
 function dirStoryBubbles(){
   return dirList().map(x => { const u = dirUser(x);
@@ -3528,10 +3554,10 @@ function dirRoomOpen(u, title, host){
     <div class="dir-chat" id="dirchat" aria-live="polite"></div>
     <div class="dir-hearts" id="dirhearts" aria-hidden="true"></div>
     <form class="dir-bar" id="dirform" autocomplete="off"><input name="t" maxlength="200" placeholder="Escribe un comentario…" aria-label="Comentario">
-      ${host ? '' : '<button class="dir-ask" type="button" data-act="dirreq" aria-label="Pedir unirme al directo" title="Pedir unirme al directo">🙋</button>'}
+      ${host ? '' : '<button class="dir-ask" type="button" data-act="dirreq" aria-label="Pedir unirme al directo" title="Pedir unirme al directo">' + joinIco(30) + '</button>'}
       <button class="dir-heart" type="button" data-act="dirheart" aria-label="Enviar corazón">${ic('heart')}</button></form>
     ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono">🎙️</button><button data-act="dircam" aria-label="Cámara">📷</button><button data-act="dirflip" aria-label="Cambiar de cámara">🔄</button>
-      <button class="dir-inv" data-act="dirpanel" aria-label="Invitar y solicitudes">🙋<em class="dir-rq" hidden></em></button><button class="end" data-act="dirend">Terminar</button></div>`
+      <button class="dir-inv" data-act="dirpanel" aria-label="Invitar y solicitudes">${joinIco(28)}<em class="dir-rq" hidden></em></button><button class="end" data-act="dirend">Terminar</button></div>`
       : (ADMIN || (ME() || {}).staff) && LIVE ? `<div class="dir-ctrl"><button class="end" data-act="dirban">Terminar este directo (STAFF)</button></div>` : ''}
     <div class="dir-panel" id="dirpanel" hidden></div>
   </div>`;
@@ -3541,6 +3567,13 @@ function dirRoomClose(){ const r = $('#dirroom'); if (r) r.remove(); if (ov.hidd
 function dirShow(){ const r = $('#dirroom'); if (r) r.hidden = false; }
 function dirStageOn(){ const p = $('.dir-ph'); if (p) p.hidden = true; }
 function dirCount(n){ document.querySelectorAll('[data-dircount]').forEach(b => b.textContent = num(n || 0)); }
+/* icono kawaii para unirse al directo: persona + insignia con brillo (sustituye al emoji) */
+const joinIco = (sz = 26) => `<svg class="ji" width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="jig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc0"/><stop offset="1" stop-color="#b59bff"/></linearGradient></defs>
+  <circle cx="13" cy="11.2" r="4.7" fill="#fff"/><path d="M4.6 25.4c0-4.7 3.8-7.9 8.4-7.9s8.4 3.2 8.4 7.9c0 .8-.6 1.4-1.4 1.4H6c-.8 0-1.4-.6-1.4-1.4z" fill="#fff"/>
+  <circle cx="23.6" cy="10" r="6.2" fill="url(#jig)" stroke="#fff" stroke-width="1.6"/>
+  <path class="ji-plus" d="M23.6 7.1v5.8M20.7 10h5.8" stroke="#fff" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+  <path class="ji-ok" d="M21 10.1l1.8 1.8 3.4-3.6" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path class="ji-sp" d="M27.6 18.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="#ffd6ea"/></svg>`;
 const dirInfo = () => { const me = ME(); return {n:me.n, h:me.h, hue:me.hue, av:me.av || null}; };
 const dirSafeInfo = m => ({n:String(m.n || '').slice(0, 40), h:String(m.h || '').slice(0, 30), hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null});
 
@@ -3564,10 +3597,10 @@ function dirGoLive(title){
   const api = dirApi();
   if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
   else dirDemoHost();
-  dirSys('Estás en directo ♡ Saluda a tu comunidad. Con 🙋 puedes invitar a alguien a tu directo.');
+  dirSys('Estás en directo ♡ Saluda a tu comunidad. Con el botón de invitar puedes sumar a alguien a tu directo ✨');
 }
 function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
-  DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size, guest:DIR.guest ? DIR.guest.info.h : null}); }
+  DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size, guest:DIR.guest ? DIR.guest.info.h : null, inv:[...(DIR.invited || [])].slice(-20).map(u => dirInvKey(MEID, u))}); }
 function dirHostTick(){
   dirAnnounce(); if (DIR.room) DIR.room.send({t:'stats', v:DIR.peers.size}); dirCount(DIR.peers.size);
   const ban = ((R.mod || {}).liveban || {})[MEID]; if (ban && ban > DIR.startTs) { dirEnd(); toast('El equipo de Serafine terminó tu directo por no cumplir las normas.'); }
@@ -3582,7 +3615,7 @@ function dirOnHost(m){
   else if (m.t === 'answer') { const pc = DIR.peers.get(m.from); if (pc) pc.setRemoteDescription(m.sdp).then(() => dirFlush(pc)).catch(() => {}); }
   else if (m.t === 'ice') { const pc = DIR.peers.get(m.from); if (pc) dirIce(pc, m.c); }
   else if (m.t === 'leave') { dirDrop(m.from); DIR.vinfo.delete(m.from); DIR.reqs.delete(m.from); if (fromGuest) dirGuestOff(false); dirCount(DIR.peers.size); dirPanelDraw(); }
-  else if (m.t === 'req') { if (g && g.id === m.from) return; DIR.reqs.set(m.from, dirSafeInfo(m)); dirPanelDraw(); toast('🙋 @' + dirSafeInfo(m).h + ' quiere unirse a tu directo'); }
+  else if (m.t === 'req') { if (g && g.id === m.from) return; DIR.reqs.set(m.from, dirSafeInfo(m)); dirPanelDraw(); toast('✨ @' + dirSafeInfo(m).h + ' quiere unirse a tu directo'); }
   else if (m.t === 'reqno') { DIR.reqs.delete(m.from); dirPanelDraw(); }
   else if (m.t === 'invyes') { if (DIR.invited.has(m.from) && !DIR.guest) dirGuestStart(m.from, DIR.vinfo.get(m.from) || dirSafeInfo(m)); }
   else if (m.t === 'invno') { DIR.invited.delete(m.from); toast('@' + ((DIR.vinfo.get(m.from) || {}).h || 'alguien') + ' no puede unirse ahora'); }
@@ -3612,7 +3645,7 @@ function dirDrop(id){ const pc = DIR.peers.get(id); if (pc) { try { pc.close(); 
 /* invitar, aceptar y quitar invitados (quien emite) */
 function dirInvite(id){
   if (DIR.guest) return toast('Ya tienes un invitado. Quítalo antes de invitar a otra persona.');
-  DIR.invited.add(id); DIR.room && DIR.room.send({t:'invite', to:id, ...dirInfo()});
+  DIR.invited.add(id); DIR.room && DIR.room.send({t:'invite', to:id, ...dirInfo()}); if (dirApi()) dirAnnounce();
   toast('Invitación enviada a @' + ((DIR.vinfo.get(id) || {}).h || 'espectador')); dirPanelDraw();
   if (!dirApi()) setTimeout(() => { if (DIR.live && !DIR.guest && DIR.invited.has(id)) { const i = DIR.vinfo.get(id) || dirSafeInfo(U(id)); DIR.invited.delete(id); dirDemoGuest(i); } }, 2200);
 }
@@ -3621,7 +3654,8 @@ function dirInviteAny(appId){
   const uid = LIVE ? uidOf(appId) : appId, u = U(appId);
   if (DIR.peers.has(uid) && DIR.vinfo.has(uid)) return dirInvite(uid);
   DIR.invited.add(uid);
-  if (LIVE && typeof DMON === 'function' && DMON()) dmSend(appId, {t:`🎥 ¡Te invito a mi directo «${DIR.title}»! Entra en Serafine → En directo y únete conmigo en pantalla dividida ♡`}, true);
+  if (LIVE) dirAnnounce();
+  if (LIVE && typeof DMON === 'function' && DMON()) dmSend(appId, {t:`🎥 ¡Te invito a mi directo «${DIR.title}»! Toca «Ver directo» para entrar y unirte conmigo en pantalla dividida ♡`, r:{w:'directo', k:'live', t:String(DIR.title).slice(0, 80)}}, true);
   else if (LIVE) pushNotify(uid, 'dm');
   toast('Invitación enviada a @' + u.h + ' ♡ Cuando entre a tu directo le aparecerá para unirse.');
   if (!dirApi()) setTimeout(() => { if (DIR.live && !DIR.guest && DIR.invited.has(uid)) { DIR.invited.delete(uid); dirDemoGuest(dirSafeInfo(u)); } }, 2600);
@@ -3647,7 +3681,7 @@ function dirAccept(id){
 }
 function dirDecline(id){ DIR.reqs.delete(id); if (DIR.room) DIR.room.send({t:'decline', to:id}); dirPanelDraw(); }
 function dirGuestStart(id, info){
-  DIR.guest = {id, info, pc:null, stream:null}; DIR.invited.delete(id);
+  DIR.guest = {id, info, pc:null, stream:null}; DIR.invited.delete(id); if (dirApi()) dirAnnounce();
   dirGuestTile(info, null); dirPanelDraw(); dirSys('@' + info.h + ' se está uniendo a tu directo ✨');
 }
 async function dirGuestAnswer(m){
@@ -3724,6 +3758,8 @@ function dirJoin(hostUid){
   dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
   if (!api) return dirDemoView(u, x);
   DIR.room = api.room(hostUid, dirOnViewer); DIR.room.send({t:'join', ...dirInfo()});
+  const pop = $('#dirinvpop'); if (pop) pop.remove();
+  if (dirInvitesMe(x)) { DIR.invSeen = DIR.invSeen || new Set(); DIR.invSeen.add(x.uid + ':' + x.ts); setTimeout(() => { if (DIR.hostId === hostUid && !DIR.amGuest && !$('.dir-ask-card')) dirInvited(); }, 1500); }
   clearTimeout(DIR.joinT); DIR.joinT = setTimeout(() => { if (!DIR.pc || DIR.pc.connectionState !== 'connected') { const p = $('.dir-ph p'); if (p) p.textContent = 'Está tardando en conectar. Si no aparece la imagen, puede que tu red la bloquee: prueba con otra conexión.'; } }, 15000);
 }
 function dirOnViewer(m){
@@ -3772,7 +3808,7 @@ function dirRequest(){
 }
 function dirInvited(){
   const box = document.createElement('div'); box.className = 'dir-ask-card';
-  box.innerHTML = `<b>🙋 @${esc((DIR.hostInfo || {}).h)} te invita a su directo</b><small>Saldrás en pantalla dividida con tu cámara y tu micrófono.</small>
+  box.innerHTML = `<span class="dir-ask-ic">${joinIco(44)}</span><b>@${esc((DIR.hostInfo || {}).h)} te invita a su directo</b><small>Saldrás en pantalla dividida con tu cámara y tu micrófono.</small>
     <div><button class="pill yes" data-act="dirinvyes">Unirme</button><button class="pill no" data-act="dirinvno">Ahora no</button></div>`;
   const sh = $('.dir-shell'); if (sh) { const old = $('.dir-ask-card'); if (old) old.remove(); sh.appendChild(box); }
 }
@@ -3814,6 +3850,7 @@ function dirLeave(){
   if (DIR.room) { DIR.room.send({t:'leave'}); const rm = DIR.room; setTimeout(() => rm.close(), 400); }
   if (DIR.pc) try { DIR.pc.close(); } catch (e) {} clearTimeout(DIR.joinT); clearInterval(DIR.demoT);
   Object.assign(DIR, {room:null, pc:null, hostId:null, asked:false}); dirRoomClose();
+  if (['directo', 'inicio'].includes(currentView()) && ov.hidden) scheduleRender(); setTimeout(dirInvPop, 600);
 }
 
 /* ---------- chat y corazones ---------- */
@@ -3847,7 +3884,7 @@ function dirDemoTalk(){ const pool = USERS.filter(u => u.id !== 'yo' && !u.brand
 function dirDemoHost(){ DIR.demoViews = 0; let k = 0; const pool = USERS.filter(u => u.id !== 'yo' && !u.brand);
   DIR.demoT = setInterval(() => { k++; DIR.demoViews += Math.random() < .7 ? 1 + (Math.random() * 3 | 0) : 0; dirCount(DIR.demoViews); if (Math.random() < .55) dirDemoTalk();
     if (k <= 6) { const u = pool[k % pool.length]; DIR.vinfo.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); DIR.peers.set('demo-' + u.id, {close(){}, getSenders: () => []}); }
-    if (k === 3) { const u = pool[1 % pool.length]; DIR.reqs.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); toast('🙋 @' + u.h + ' quiere unirse a tu directo'); }
+    if (k === 3) { const u = pool[1 % pool.length]; DIR.reqs.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); toast('✨ @' + u.h + ' quiere unirse a tu directo'); }
     dirPanelDraw(); }, 1800); }
 function dirDemoGuest(info){ DIR.guest = {id:'demo', info, pc:null, stream:null, demo:true}; dirGuestTile(info, null);
   const ph = $('#dirguest .dir-gph'); if (ph) ph.innerHTML = av(info, 64) + '<small>Invitado de demostración: en serafinesocial.com aquí se ve su cámara</small>';
@@ -3865,7 +3902,8 @@ document.addEventListener('click', e => {
   if (!a.startsWith('dir')) return;
   e.preventDefault(); e.stopImmediatePropagation();
   if (a === 'dirsetup') dirSetup();
-  else if (a === 'dirjoin') dirJoin(b.dataset.u);
+  else if (a === 'dirjoin') { const pop = $('#dirinvpop'); if (pop) pop.remove(); if (!ov.hidden) hideOv(); dirJoin(b.dataset.u); }
+  else if (a === 'dirinvdismiss') { (DIR.invSeen = DIR.invSeen || new Set()).add(b.dataset.k); const pop = $('#dirinvpop'); if (pop) pop.remove(); }
   else if (a === 'dirclose') { if (DIR.host) { if (confirm('¿Terminar tu directo?')) dirEnd(); } else dirLeave(); }
   else if (a === 'dirend') { if (confirm('¿Terminar tu directo?')) dirEnd(); }
   else if (a === 'dirheart') dirSendHeart();
