@@ -1,6 +1,6 @@
 /* =====================================================================
    Serafine Social · inicio de sesión (Google o teléfono) y conexión con Supabase
-   Expone window.claude.use('db' | 'user' | 'assets') con la misma interfaz
+   Expone window.SERAFINE_RT.use('db' | 'user' | 'assets') con la misma interfaz
    que usa la app, así el resto del código no cambia.
    ===================================================================== */
 (() => {
@@ -131,7 +131,7 @@
     async delete(id){ const {error} = await sb.storage.from(BUCKET).remove([String(id).split('_')[0] + '/' + id]); return {deleted:!error}; }
   };
 
-  window.claude = {use: async name => { await ready; return ({db, user, assets})[name] || null; }};
+  window.SERAFINE_RT = {use: async name => { await ready; return ({db, user, assets})[name] || null; }};
 
   /* ---------- mensajes privados: dms/<idA>_<idB>/m/<autor>, solo los leen esas dos personas ---------- */
   window.SERAFINE_DM = {
