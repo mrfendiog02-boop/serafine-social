@@ -845,10 +845,12 @@ video.mirror{transform:scaleX(-1)}
 .dir-phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dir-phead b{font-size:16px}
 .dir-x.sm{width:30px;height:30px}.dir-x.sm svg{width:15px;height:15px}
 .dir-plabel{margin:12px 0 6px;font:800 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#d9c9ff}
-.dir-invpop{position:fixed;z-index:60;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:24px;background:light-dark(rgba(255,255,255,.97),rgba(40,24,46,.97));color:inherit;box-shadow:0 18px 44px rgba(120,40,110,.3);border:1px solid color-mix(in srgb,#ff7eb6 35%,transparent);animation:kwPop .4s cubic-bezier(.3,1.4,.5,1) both;flex-wrap:wrap}
+.dir-invpop{position:fixed;z-index:60;left:0;right:0;margin:0 auto;bottom:calc(88px + env(safe-area-inset-bottom));width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:24px;background:light-dark(rgba(255,255,255,.97),rgba(40,24,46,.97));color:inherit;box-shadow:0 18px 44px rgba(120,40,110,.3);border:1px solid color-mix(in srgb,#ff7eb6 35%,transparent);animation:kwPop .4s cubic-bezier(.3,1.4,.5,1) both;flex-wrap:wrap}
 .dir-invpop .liveRing{flex:none}.dir-ip-t{flex:1;min-width:150px;display:flex;flex-direction:column;gap:2px}.dir-ip-t small{opacity:.7}.dir-ip-b{display:flex;gap:8px;margin-left:auto}
 .bub.dir-dm{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:220px;max-width:300px;background:linear-gradient(135deg,color-mix(in srgb,#ff7eb6 22%,transparent),color-mix(in srgb,#a98bff 22%,transparent));border:1px solid color-mix(in srgb,#ff7eb6 40%,transparent)}
 .bub.dir-dm .pill{margin-top:2px}.dir-invpop .pill.no{background:var(--soft);color:var(--rose)}.bub.dir-dm .pill.yes,.dir-invpop .pill.yes{color:#fff}.dir-dm-off{opacity:.7;font-style:italic}
+.updbar{position:fixed;z-index:200;left:0;right:0;margin:0 auto;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:light-dark(rgba(255,255,255,.97),rgba(40,24,46,.97));box-shadow:0 12px 30px rgba(120,40,110,.28);border:1px solid color-mix(in srgb,#ff7eb6 35%,transparent);font:700 13.5px system-ui;animation:kwPop .4s cubic-bezier(.3,1.4,.5,1) both;width:max-content;max-width:calc(100vw - 24px);white-space:nowrap}
+.updbar button{border:0;cursor:pointer;border-radius:999px;padding:8px 14px;font:800 12.5px system-ui;color:#fff;background:linear-gradient(120deg,#ff5f8f,#c3a4ff)}
 .dir-inq{width:100%;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none;margin-bottom:4px}
 .dir-inq::placeholder{color:rgba(255,255,255,.6)}.dir-inq:focus{border-color:#ffb8d2}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
@@ -1019,10 +1021,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='42285a50'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=4d2700c0"></script>
-<script src="auth.js?v=4d2700c0"></script>
+<script src="config.js?v=42285a50"></script>
+<script src="auth.js?v=42285a50"></script>
 <script>
 {
 /* =========================================================
@@ -4156,6 +4158,19 @@ function dirDemoView(u, x){
   const st = $('.dir-stage'); if (st && u.av) st.style.setProperty('--bgimg', `url("${imgSrc(u.av)}")`);
   let v = x.viewers || 0; DIR.demoT = setInterval(() => { v += Math.random() < .6 ? 1 : 0; dirCount(v); if (Math.random() < .6) dirDemoTalk(); }, 1500);
 }
+
+/* ---------- aviso de versión nueva: así nadie se queda con una versión vieja sin saberlo ---------- */
+let UPD_WAIT = false;
+function updBanner(){ if ($('#updbar')) return; const d = document.createElement('div'); d.id = 'updbar'; d.className = 'updbar';
+  d.innerHTML = '<span>✨ Hay una versión nueva de Serafine</span><button type="button" data-act="updnow">Actualizar</button>'; document.body.appendChild(d); }
+function updCheck(){
+  if (!window.SERAFINE_BUILD || document.visibilityState !== 'visible') return;
+  fetch('index.html?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.text() : '').then(t => { const m = t.match(/SERAFINE_BUILD='([0-9a-f]+)'/);
+    if (!m || m[1] === window.SERAFINE_BUILD) return; if (DIR.live || DIR.hostId) { UPD_WAIT = true; return; } updBanner(); }).catch(() => {});
+}
+setInterval(updCheck, 90000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); });
+setInterval(() => { if (UPD_WAIT && !DIR.live && !DIR.hostId) { UPD_WAIT = false; updBanner(); } }, 5000);
+document.addEventListener('click', e => { if (e.target.closest('[data-act=updnow]')) { e.preventDefault(); e.stopImmediatePropagation(); location.reload(); } }, true);
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', e => {
