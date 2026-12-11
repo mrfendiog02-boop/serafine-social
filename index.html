@@ -560,6 +560,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .nt:hover{background:var(--soft)}
 .nt p{flex:1;margin:0;line-height:1.4}.nt small{color:var(--mute)}
 .nt.colab{background:var(--soft);border:1px solid var(--rose2);margin:6px 0}
+@media (max-width:560px){.nt.colab,.nt:has(.reqbtns){flex-wrap:wrap}.nt .nbtns,.nt .reqbtns{flex-basis:100%;padding-left:60px}}
 .thumb{width:48px;height:60px;border-radius:10px;overflow:hidden;position:relative;flex:none;display:block}
 .thumb svg,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .set{max-width:640px;margin:0 auto}
@@ -1046,10 +1047,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='f2c3c104'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='0f0fbcb5'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=f2c3c104"></script>
-<script src="auth.js?v=f2c3c104"></script>
+<script src="config.js?v=0f0fbcb5"></script>
+<script src="auth.js?v=0f0fbcb5"></script>
 <script>
 {
 /* =========================================================
@@ -1477,7 +1478,7 @@ const VIEWS = {
       if (n.sys) return `<div class="nt colab"><svg class="ver big"><use href="#i-ver"/></svg><p><b>Serafine</b> ${esc(n.t)} <small>${ago(n.ts)}</small></p></div>`;
       if (S.blocked.has(n.u)) return '';
       if (n.colab) return `<div class="nt colab">${av(u,48)}<p>${uname(u)} ${ver(u)} ${esc(n.t)} <small>ahora</small>${S.colab ? `<br><small>Propuesta ${S.colab}.</small>` : ''}</p>
-        ${S.colab ? '' : `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="colab" data-v="aceptada">Aceptar</button><button class="btn sm line" data-act="colab" data-v="rechazada">Rechazar</button></div>`}</div>`;
+        ${S.colab ? '' : `<div class="nbtns" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="colab" data-v="aceptada">Aceptar</button><button class="btn sm line" data-act="colab" data-v="rechazada">Rechazar</button></div>`}</div>`;
       return `<div class="nt">${av(u,46)}<p>${uname(u)} ${ver(u)} ${esc(n.t)} <small>${ago(n.ts)}</small></p>
       ${n.f ? fbtn(n.u, 1)
             : p ? `<button class="thumb" data-act="open" data-id="${p.id}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : ''}</div>`; };
