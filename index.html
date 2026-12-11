@@ -851,6 +851,12 @@ video.mirror{transform:scaleX(-1)}
 .bub.dir-dm .pill{margin-top:2px}.dir-invpop .pill.no{background:var(--soft);color:var(--rose)}.bub.dir-dm .pill.yes,.dir-invpop .pill.yes{color:#fff}.dir-dm-off{opacity:.7;font-style:italic}
 .updbar{position:fixed;z-index:200;left:0;right:0;margin:0 auto;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:light-dark(rgba(255,255,255,.97),rgba(40,24,46,.97));box-shadow:0 12px 30px rgba(120,40,110,.28);border:1px solid color-mix(in srgb,#ff7eb6 35%,transparent);font:700 13.5px system-ui;animation:kwPop .4s cubic-bezier(.3,1.4,.5,1) both;width:max-content;max-width:calc(100vw - 24px);white-space:nowrap}
 .updbar button{border:0;cursor:pointer;border-radius:999px;padding:8px 14px;font:800 12.5px system-ui;color:#fff;background:linear-gradient(120deg,#ff5f8f,#c3a4ff)}
+.sloc{position:absolute;z-index:3;left:50%;top:58%;transform:translateX(-50%) rotate(-3deg);display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;border-radius:14px;background:rgba(255,255,255,.95);color:#a2356b;font:800 14px system-ui;letter-spacing:.01em;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:80%;white-space:nowrap}
+.sloc span{overflow:hidden;text-overflow:ellipsis;background:linear-gradient(120deg,#ff5f8f,#a07bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sloc .pin{width:17px;height:17px;flex:none;fill:none;stroke:#ff5f8f;stroke-width:2.2;stroke-linejoin:round}.sloc.hid{opacity:.6;background:rgba(255,255,255,.75);flex-wrap:wrap}.sloc small{width:100%;text-align:center;font:700 10px system-ui;color:#7b6888}
+.sbar .pin{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
+.field>span.locin{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card);margin:0;font-weight:400}.field>span.locin:focus-within{border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 18%,transparent)}.field>span.locin input:focus{outline:none}
+.locin .pin{width:18px;height:18px;flex:none;fill:none;stroke:var(--rose);stroke-width:2}.locin input{border:0!important;padding-left:0!important;background:none!important;box-shadow:none!important;flex:1;min-width:0}
 .dir-inq{width:100%;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font:inherit;font-size:14px;outline:none;margin-bottom:4px}
 .dir-inq::placeholder{color:rgba(255,255,255,.6)}.dir-inq:focus{border-color:#ffb8d2}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
@@ -1021,10 +1027,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='9320cb42'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='688a8581'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=9320cb42"></script>
-<script src="auth.js?v=9320cb42"></script>
+<script src="config.js?v=688a8581"></script>
+<script src="auth.js?v=688a8581"></script>
 <script>
 {
 /* =========================================================
@@ -1136,7 +1142,7 @@ const rand = () => 500 + Math.floor(Math.random()*9000);
 const SAMPLE_PHOTOS = ['img/valeria-playa.jpg','img/camila-lino.jpg','img/sofi-serum.jpg','img/luna-estudio.jpg','img/diego-gym.jpg','img/andres-calle.jpg','img/amigos-terraza.jpg'];
 const pickPhoto = not => { const l = SAMPLE_PHOTOS.filter(x => x !== not); return l[Math.floor(Math.random() * l.length)]; };
 const newDraft = () => ({type:'post', preset:'none', m:[{img:pickPhoto()}], f:'none', cap:'', cat:'Estilo de vida', loc:'', tags:'', ad:false, excl:false, when:'', audio:'', vid:null,
-  st:{s:rand(), img:pickPhoto(), txt:'', poll:false, q:'', a:'Sí', b:'No'}});
+  st:{s:rand(), img:pickPhoto(), txt:'', poll:false, q:'', a:'Sí', b:'No', loc:'', locOn:null}});
 let mi = 0;
 const S = {
   users: Object.fromEntries(USERS.map(u => [u.id, {...u}])),
@@ -1334,8 +1340,8 @@ const cell = (p, big) => `<button class="cell ${big?'big':''} ${p.type==='reel'?
 /* =========================================================
    6. VISTAS
    ========================================================= */
-const myActiveStories = () => LIVE ? Object.entries(MY.stories.items||{}).filter(([,x]) => x && Date.now() - x.ts < 24*H).sort((a,b) => a[1].ts - b[1].ts).map(([sid,x]) => ({sid, ...cleanMedia(x.m), txt:String(x.txt||''), poll:cleanPoll(x.poll), ts:+x.ts}))
-  : S.myStories.filter(s => Date.now() - s.ts < 24*H);
+const myActiveStories = () => LIVE ? Object.entries(MY.stories.items||{}).filter(([,x]) => x && Date.now() - x.ts < 24*H).sort((a,b) => a[1].ts - b[1].ts).map(([sid,x]) => ({sid, ...cleanMedia(x.m), txt:String(x.txt||''), poll:cleanPoll(x.poll), loc:str(x.loc, 60) || null, locHid:x.loc ? null : str((S.set.stLoc || {})[sid], 60) || null, ts:+x.ts}))
+  : S.myStories.filter(s => Date.now() - s.ts < 24*H).map((x, i) => ({...x, k:i, loc:x.locOn ? x.loc : null, locHid:x.locOn ? null : x.loc || null}));
 const myStoryList = () => { const fr = myActiveStories(); return fr.length ? [{u:'yo', fr, ts:fr[fr.length-1].ts}] : []; };
 const STORIES = () => (LIVE ? liveStories() : USERS.filter(u => u.id !== 'yo' && !u.brand && !S.blocked.has(u.id)).map((u, i) => ({u:u.id, fr:[200+i*13, 207+i*13, 211+i*13].slice(0, 1+i%3).map(s => ({s})).concat(DEMO_STORY_PHOTOS[u.id] ? [{img:DEMO_STORY_PHOTOS[u.id]}] : []), ts:NOW-(i+1)*1.7*H})))
   .sort((a,b) => S.seen.has(a.u) - S.seen.has(b.u));
@@ -1414,9 +1420,11 @@ const VIEWS = {
     if (t === 'historia') {
       const s = d.st;
       return head + `<div class="create"><div><div class="media tall story" style="width:auto;aspect-ratio:9/16;border-radius:22px">${s.img ? `<img src="${esc(s.img)}" alt="">` : art(s.s)}<div class="shade"></div>
-        <div class="stxt" id="stxtp">${esc(s.txt)}</div>${s.poll ? `<div class="poll"><b id="pq">${esc(s.q || 'Tu pregunta')}</b><div class="opts"><span class="res"><span id="pa">${esc(s.a)}</span></span><span class="res"><span id="pb">${esc(s.b)}</span></span></div></div>` : ''}</div></div>
+        <div class="stxt" id="stxtp">${esc(s.txt)}</div><div id="slocp">${locSticker((s.loc || '').trim(), !(s.locOn ?? stLocDef()))}</div>${s.poll ? `<div class="poll"><b id="pq">${esc(s.q || 'Tu pregunta')}</b><div class="opts"><span class="res"><span id="pa">${esc(s.a)}</span></span><span class="res"><span id="pb">${esc(s.b)}</span></span></div></div>` : ''}</div></div>
         <div><div class="drop"><label class="btn ghost">${ic('img')} Subir foto<input type="file" accept="image/*" id="sfile" hidden></label><button class="btn ghost" data-act="sgen">${ic('spark')} Otra foto de ejemplo</button><button class="btn" data-act="studio" data-story="1">${ic('wand')} Editar</button></div>
           <label class="field"><span>Texto</span><input id="stxt" maxlength="80" value="${esc(s.txt)}" placeholder="Escribe algo bonito"></label>
+          <label class="field"><span>Ubicación</span><span class="locin">${PIN}<input id="sloc" maxlength="60" value="${esc(s.loc || '')}" placeholder="Ej.: El Bronx, Nueva York" autocomplete="off"></span></label>
+          ${(s.loc || '').trim() ? `<label class="switch"><input type="checkbox" id="slocon" ${(s.locOn ?? stLocDef()) ? 'checked' : ''}><span>Mostrar la ubicación en la historia</span></label><p class="note" style="margin:-4px 0 12px">${(s.locOn ?? stLocDef()) ? 'Todos los que vean tu historia verán dónde fue tomada.' : 'Oculta: solo tú la verás y podrás mostrarla después desde tu historia.'}</p>` : ''}
           <label class="switch"><input type="checkbox" id="spoll" ${s.poll?'checked':''}><span>Añadir encuesta</span></label>
           ${s.poll ? `<label class="field"><span>Pregunta</span><input id="sq" maxlength="60" value="${esc(s.q)}" placeholder="¿Qué look prefieres?"></label><div class="row2"><label class="field"><span>Opción 1</span><input id="sa" maxlength="20" value="${esc(s.a)}"></label><label class="field"><span>Opción 2</span><input id="sb" maxlength="20" value="${esc(s.b)}"></label></div>` : ''}
           <button class="btn block" data-act="pubstory">Compartir historia</button></div></div>`;
@@ -1538,6 +1546,9 @@ const VIEWS = {
         <p class="field" style="margin:10px 0 6px"><span>Cuentas bloqueadas</span></p>
         ${blocked.length ? blocked.map(u => `<div class="rowline">${av(u,36)}<div><b>${esc(u.h)}</b></div><button class="btn sm line" data-act="unblock" data-u="${u.id}">Desbloquear</button></div>`).join('') : '<p class="note">No has bloqueado a nadie.</p>'}
         ${S.hidden.size ? `<p class="note" style="margin-top:12px">${S.hidden.size} ${S.hidden.size===1?'publicación reportada está oculta':'publicaciones reportadas están ocultas'} para ti. <button class="link" data-act="unhide">Mostrar de nuevo</button></p>` : ''}</section>
+      <section><h2>Historias y ubicación</h2>
+        ${sw('stloc', s.stloc !== false, 'Mostrar la ubicación en mis historias (puedes ocultarla en cada historia)')}
+        <p class="note" style="margin:6px 0 0">Cuando la ocultas, la ubicación no se publica: solo tú la ves y puedes mostrarla después desde tu historia.</p></section>
       <section><h2>Notificaciones</h2>${sw('n.likes', s.n.likes, 'Me gusta')}${sw('n.comments', s.n.comments, 'Comentarios y menciones')}${sw('n.dms', s.n.dms, 'Mensajes')}${sw('n.colabs', s.n.colabs, 'Propuestas de marcas')}
         ${pushRow()}</section>
       <section><h2>Ayuda y seguridad</h2><p class="note" style="margin:0 0 10px">Revisamos cada reporte y cada mensaje en menos de 24 horas.</p>
@@ -1662,6 +1673,10 @@ function pollHtml(fr){
   const t = st.va + st.vb, pa = t ? Math.round(st.va/t*100) : 0, pb = t ? 100 - pa : 0;
   return `<div class="poll"><b>${esc(pl.q || 'Encuesta')}</b><div class="opts"><span class="res"><i style="width:${pa}%"></i><span>${esc(pl.a)}</span><span>${pa} %</span></span><span class="res"><i style="width:${pb}%"></i><span>${esc(pl.b)}</span><span>${pb} %</span></span></div>${LIVE ? `<small style="display:block;margin-top:8px;color:#86677a">${t} ${t===1?'voto':'votos'}</small>` : ''}</div>`;
 }
+/* ubicación en historias: se puede mostrar u ocultar; oculta, solo la ve quien publicó (no se guarda en la historia pública) */
+const PIN = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const stLocDef = () => S.set.stloc !== false;
+const locSticker = (t, hid) => t ? `<div class="sloc${hid ? ' hid' : ''}">${PIN}<span>${esc(t)}</span>${hid ? '<small>Oculta · solo tú</small>' : ''}</div>` : '';
 const frameBg = fr => fr.img ? `<img src="${esc(fr.img)}" alt="">` : fr.a ? `<img src="${esc(blobUrl(fr.a))}" alt="">` : art(fr.s || 1);
 function curFrame(){ if (!ST || ST.hl) return null; const s = ST.list[ST.i]; return s ? s.fr[ST.k] : null; }
 function openStories(list, i, mine){ if (!list.length) return; ST = {list, i, k:0, mine:!!mine}; showStory(); }
@@ -1674,8 +1689,9 @@ function showStory(){
   if (LIVE && !ST.mine && fr.sid && !((MY.acts.sv || {})[fr.sid])) { const sv = Object.fromEntries(Object.entries(MY.acts.sv || {}).filter(([, t]) => Date.now() - t < 2*24*H)); sv[fr.sid] = Date.now(); MY.acts.sv = sv; putMy('acts'); }
   const reacted = LIVE ? !!((MY.acts.sr || {})[fr.sid]) : !!((S.sr || {})[fr.sid || 'd']);
   const nViews = ST.mine ? (LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid]).length : 6) : 0;
-  const bar = ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button></div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
-  openOv(storyHtml(U(s.u), frameBg(fr), ST.k, s.fr.length, ago(fr.ts || s.ts), (fr.txt ? `<div class="stxt">${esc(fr.txt)}</div>` : '') + pollHtml(fr) + bar));
+  const lbtn = ST.mine && (fr.loc || fr.locHid) ? `<button data-act="slocsw">${PIN} ${fr.loc ? 'Ocultar ubicación' : 'Mostrar ubicación'}</button>` : '';
+  const bar = ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button>${lbtn}</div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
+  openOv(storyHtml(U(s.u), frameBg(fr), ST.k, s.fr.length, ago(fr.ts || s.ts), (fr.txt ? `<div class="stxt">${esc(fr.txt)}</div>` : '') + locSticker(fr.loc || (ST.mine ? fr.locHid : null), !fr.loc) + pollHtml(fr) + bar));
   if (fr.poll && !pollState(fr).v && !ST.mine) ov.querySelector('.story').classList.add('paused'); else timer = setTimeout(nextStory, 5000);
 }
 function nextStory(){
@@ -1865,6 +1881,12 @@ document.addEventListener('click', e => {
     case 'unhide': S.hidden.clear(); save(); render(); break;
     case 'story': openStories(STORIES(), +b.dataset.i); break;
     case 'mystory': openStories(myStoryList(), 0, true); break;
+    case 'slocsw': { const fr = curFrame(); if (!fr || !ST.mine) break;
+      if (LIVE) { const it = (MY.stories.items || {})[fr.sid]; if (!it) break; const map = S.set.stLoc = S.set.stLoc || {};
+        if (it.loc) { map[fr.sid] = it.loc; delete it.loc; } else if (map[fr.sid]) { it.loc = map[fr.sid]; delete map[fr.sid]; }
+        putMy('stories'); savePrivate(); rebuild(true); }
+      else { const it = S.myStories.filter(x => Date.now() - x.ts < 24*H)[fr.k]; if (it) { it.locOn = !it.locOn; save(); } }
+      const k = ST.k; ST.list = myStoryList(); ST.k = Math.min(k, (ST.list[0] || {fr:[]}).fr.length - 1); if (ST.list.length) showStory(); toast(curFrame() && curFrame().loc ? 'Ubicación visible para todos' : 'Ubicación oculta: solo tú la ves'); break; }
     case 'newstory': S.draft.type = 'historia'; location.hash = 'crear'; break;
     case 'hl': ST = {hl:+b.dataset.s, name:b.dataset.n, k:0}; showStory(); break;
     case 'snext': nextStory(); break;
@@ -1961,10 +1983,11 @@ document.addEventListener('click', e => {
 /* publicar: revisa las imágenes antes de subirlas */
 async function publishStory(b){
   if (guardSusp()) return;
-  const s = S.draft.st, tg = textGuard(s.txt, s.q, s.a, s.b); if (tg.block) return toast(blockMsg(tg.block));
+  const s = S.draft.st, tg = textGuard(s.txt, s.q, s.a, s.b, s.loc); if (tg.block) return toast(blockMsg(tg.block));
   const chk = await screenMedia([s.img], b); if (!chk) return;
   if (LIVE) return livePublishStory(s, b, chk.review || tg.review);
-  S.myStories.push({s:s.s, img:s.img, txt:s.txt.trim(), ts:Date.now(), poll: s.poll ? {q:s.q.trim(), a:s.a.trim()||'Sí', b:s.b.trim()||'No', va:12, vb:7, v:null} : null});
+  const lt = String(s.loc || '').trim().slice(0, 60);
+  S.myStories.push({s:s.s, img:s.img, txt:s.txt.trim(), loc:lt || null, locOn:!!lt && (s.locOn ?? stLocDef()), ts:Date.now(), poll: s.poll ? {q:s.q.trim(), a:s.a.trim()||'Sí', b:s.b.trim()||'No', va:12, vb:7, v:null} : null});
   S.draft = newDraft(); save(); toast('Historia compartida'); location.hash = 'inicio';
 }
 async function publishDraft(b){
@@ -2018,6 +2041,8 @@ document.addEventListener('input', e => {
   else if (t.id === 'dtags') d.tags = t.value;
   else if (t.id === 'daudio') d.audio = t.value;
   else if (t.id === 'stxt') { d.st.txt = t.value; $('#stxtp').textContent = t.value; }
+  else if (t.id === 'sloc') { const had = !!(d.st.loc || '').trim(); d.st.loc = t.value; const has = !!t.value.trim();
+    if (had !== has) { render(); const i = $('#sloc'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } else { const pv = $('#slocp'); if (pv) pv.innerHTML = locSticker(t.value.trim(), !(d.st.locOn ?? stLocDef())); } }
   else if (t.id === 'sq') { d.st.q = t.value; $('#pq').textContent = t.value || 'Tu pregunta'; }
   else if (t.id === 'sa') { d.st.a = t.value; $('#pa').textContent = t.value; }
   else if (t.id === 'sb') { d.st.b = t.value; $('#pb').textContent = t.value; }
@@ -2032,6 +2057,7 @@ document.addEventListener('change', e => {
   else if (t.id === 'dexcl') d.excl = t.checked;
   else if (t.id === 'dwhen') { d.when = t.value; render(); }
   else if (t.id === 'spoll') { d.st.poll = t.checked; render(); }
+  else if (t.id === 'slocon') { d.st.locOn = t.checked; render(); }
   else if (t.id === 'dmphoto' && t.files[0]) { const f = t.files[0]; t.value = ''; if (!/^image\//.test(f.type)) return toast('Elige una imagen.');
     readImage(f, LIVE ? 1440 : 900, async url => { if (!url) return toast('No se pudo leer la imagen.'); const chk = await screenMedia([url]); if (!chk) return;
       if (!LIVE) return dmSendMsg({a:url});
@@ -2344,7 +2370,7 @@ function liveStories(){
   const out = [];
   Object.entries(LV.sts || {}).forEach(([u, d]) => { const id = idOf(u); if (u === MEID || !S.users[id] || S.blocked.has(id) || S.users[id].susp || !canView(id)) return;
     const fr = Object.entries((d && d.items) || {}).filter(([sid, x]) => x && Date.now() - x.ts < 24*H && !(R.mod.hiddenS || {})[sid]).sort((a, b) => a[1].ts - b[1].ts)
-      .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), ts:+x.ts}));
+      .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), loc:str(x.loc, 60) || null, ts:+x.ts}));
     if (fr.length) out.push({u:id, fr, ts:fr[fr.length-1].ts}); });
   return out;
 }
@@ -2510,7 +2536,9 @@ async function livePublishStory(s, btn, review){
   const gone = Object.entries(MY.stories.items || {}).filter(([, x]) => x && Date.now() - x.ts >= 24*H);
   if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
   const items = Object.fromEntries(Object.entries(MY.stories.items || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H));
-  items[uid36()] = {m, txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ts:Date.now()};
+  const sid = uid36(), lt = String(s.loc || '').trim().slice(0, 60), lon = !!lt && (s.locOn ?? stLocDef());
+  items[sid] = {m, txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ...(lon ? {loc:lt} : {}), ts:Date.now()};
+  if (lt && !lon) { (S.set.stLoc = S.set.stLoc || {})[sid] = lt; savePrivate(); }
   MY.stories.items = items; putMy('stories'); if (review) autoFlag(null, 'Revisión automática de una historia: posible contenido sensible'); rebuild(true);
   S.draft = newDraft(); toast('Historia compartida'); location.hash = 'inicio';
 }
