@@ -2737,7 +2737,8 @@ function verForm(mode){
         : link ? `<a class="kw-btn" href="${esc(link + (link.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(LIVE ? MEID : 'demo'))}" target="_blank" rel="noopener">Suscribirme ♡</a><p class="kw-note">El pago lo procesa Stripe de forma segura. Tu insignia aparece en cuanto se confirma.</p>`
         : !LIVE ? `<button class="kw-btn" data-act="memdemo">Activar ✧ (demostración)</button><p class="kw-note">En la demostración no se cobra nada.</p>`
         : m.req ? `<p class="kw-note" style="font-size:15px;color:var(--ink)">🌸 Ya estás en la lista. Te avisaremos en cuanto se abran los pagos.</p>` : `<button class="kw-btn" data-act="memwant">Avísame cuando se abra ♡</button><p class="kw-note">Los pagos se activan muy pronto.</p>`}
-      <p class="kw-note">La insignia de miembro confirma que la cuenta paga la membresía. No significa que sea famosa ni que Serafine respalde lo que publica.</p></div></div>`); }
+      <p class="kw-note">La insignia de miembro confirma que la cuenta paga la membresía. No significa que sea famosa ni que Serafine respalde lo que publica.</p>
+      ${BILLING_EMAIL() ? `<p class="kw-note">Pagos y facturación de OPALO. INC: <a class="tag" href="mailto:${esc(BILLING_EMAIL())}">${esc(BILLING_EMAIL())}</a></p>` : ''}</div></div>`); }
   const reqs = verReqs(), ok = reqs.every(r => r[1]), cur = (VT_OLD[(me.vr || {}).type] || (me.vr || {}).type) || (accType(me) === 'marca' ? 'marca' : 'influencer');
   openOv(`<div class="modal kw"><form id="verf" class="in" novalidate>${close}
     <div class="kw-hero">${kwSparks()}<svg class="ver nota"><use href="#i-vnot"/></svg><h2>Verificación por notoriedad</h2><p>Gratis · la revisa el equipo de Serafine</p></div>
@@ -2797,6 +2798,7 @@ document.addEventListener('submit', e => { if (e.target.id === 'verf') { e.preve
    Cuenta privada con solicitudes, suspensiones, soporte, descarga de datos,
    revisión automática de imágenes, vistas reales y notificaciones push.
    ========================================================= */
+const BILLING_EMAIL = () => { const c = window.SERAFINE_CONFIG || {}, e = c.billing || c.support || ''; return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) ? e : ''; };
 const SUPPORT_EMAIL = () => { const c = window.SERAFINE_CONFIG || {}; return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.support || '') ? c.support : ''; };
 
 /* --- cuenta privada --- */
