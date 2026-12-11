@@ -163,8 +163,24 @@ svg.ver{width:16px;height:16px;color:var(--rose);flex:none;vertical-align:-2px}
 .utag.sm{font-size:11px;padding:1px 8px}
 .utag.t-creador{color:var(--rose)}.utag.t-nano{background:#fdeef2;color:#c23a6a}.utag.t-micro{background:#f7dfee;color:#a3307a}.utag.t-macro{background:#ecdcf6;color:#6f3aa8}.utag.t-mega{background:linear-gradient(90deg,#f6a37f,#e0487a);color:#fff}
 .utag.t-marca{background:#f6ecd6;color:#8a6414}.utag.t-personal{background:var(--soft);color:var(--mute)}
-.staff{display:inline-flex;align-items:center;vertical-align:1px;padding:1px 7px 1px;border-radius:999px;border:0;cursor:pointer;font:700 9.5px/1.5 var(--sans,system-ui),sans-serif;letter-spacing:.12em;color:#fff;background:linear-gradient(135deg,#e0497a,#b04fd0 55%,#d9a441);box-shadow:0 1px 4px rgba(176,79,208,.35);flex:none}
-.phead h1 .staff{font-size:11px;padding:2px 9px;vertical-align:4px}
+.staff{position:relative;display:inline-flex;align-items:center;gap:3px;vertical-align:1px;padding:1px 8px 1px 6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.9);cursor:pointer;flex:none;isolation:isolate;
+  font:800 9.5px/1.5 var(--sans,system-ui),sans-serif;letter-spacing:.14em;color:#fff;text-shadow:0 1px 2px rgba(150,40,110,.5);
+  background:linear-gradient(110deg,#ff7eb6,#c79bff 28%,#7fd0ff 52%,#ffa6d2 76%,#ff7eb6);background-size:260% 100%;
+  box-shadow:0 0 0 2px rgba(255,150,205,.28),0 2px 10px rgba(255,105,180,.5);animation:stGrad 3.6s linear infinite,stFloat 2.8s ease-in-out infinite}
+.staff::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:300% 100%;animation:stShine 3s ease-in-out infinite}
+.staff::before{content:"✧";position:absolute;top:-8px;right:-6px;font-size:10px;line-height:1;color:#ffcf5c;text-shadow:0 0 4px rgba(255,200,80,.9);animation:stTwinkle 1.7s ease-in-out infinite;pointer-events:none}
+.staff .sk{display:inline-block;font-style:normal;font-size:1.1em;line-height:1;animation:stSpin 4s linear infinite}
+.staff .hk{display:inline-block;font-style:normal;font-size:1.05em;line-height:1;margin-left:1px;animation:stBeat 1.3s ease-in-out infinite}
+.staff:hover{animation-duration:1.4s,1.2s}.staff:focus-visible{outline:2px solid #c79bff;outline-offset:2px}
+@keyframes stGrad{to{background-position:260% 0}}
+@keyframes stFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes stShine{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}
+@keyframes stTwinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@keyframes stSpin{0%,70%{transform:rotate(0) scale(1)}85%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes stBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(.95)}45%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.staff,.staff::after,.staff::before,.staff .sk,.staff .hk{animation:none}}
+.phead h1 .staff{font-size:11px;padding:2px 10px 2px 8px;vertical-align:4px}
 svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.big{width:26px;height:26px}svg.ver.huge{width:64px;height:64px;margin-bottom:6px}
 .reqs{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
 .reqs li{display:flex;gap:8px;align-items:center;font-weight:600}.reqs li.ok{color:var(--sage)}.reqs li.no{color:var(--warn)}.reqs svg.i{width:18px;height:18px}
@@ -892,7 +908,7 @@ const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta de Claude';
 /* usuario: acepta mayúsculas, espacios, tildes y @, y lo deja en formato válido */
 const normHandle = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@+/, '').trim().replace(/\s+/g, '.').replace(/[^a-z0-9._]/g, '').replace(/\.{2,}/g, '.').slice(0, 30);
 const verMark = u => u && u.ver ? `<svg class="ver${accType(u) === 'marca' ? ' gold' : ''}" data-act="verinfo" data-u="${esc(u.id || '')}" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><use href="#i-ver"/></svg>` : '';
-const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social">STAFF</span>` : '';
+const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span>` : '';
 const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|opalo|equipo)/;
 const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
 const ver = u => verMark(u) + (u && u.staff ? ' ' + staffMark(u) : '');
@@ -1594,7 +1610,7 @@ document.addEventListener('click', e => {
       <label class="field"><span>Repítela</span><input name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
       <p class="err" id="pwerr" hidden></p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" data-act="close">Cancelar</button><button class="btn">Guardar</button></div></form></div>`); break;
     case 'signoutall': if (confirm('Se cerrará tu sesión en todos tus dispositivos, también en este. ¿Seguir?')) window.SERAFINE_SIGNOUT_ALL(); break;
-    case 'staffinfo': e.preventDefault(); e.stopPropagation(); openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in" style="text-align:center"><p style="margin:6px 0 12px"><span class="staff" style="font-size:14px;padding:4px 14px">STAFF</span></p><h2>Equipo oficial de Serafine</h2><p class="lead">Esta cuenta pertenece al equipo de Serafine Social, creado por OPALO. INC. Solo el equipo puede dar esta distinción.</p><p class="note">El equipo nunca te pedirá tu contraseña ni códigos de acceso por mensaje.</p></div></div>`); break;
+    case 'staffinfo': e.preventDefault(); e.stopPropagation(); openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in" style="text-align:center"><p style="margin:6px 0 12px"><span class="staff" style="font-size:15px;padding:5px 16px 5px 13px"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span></p><h2>Equipo oficial de Serafine</h2><p class="lead">Esta cuenta pertenece al equipo de Serafine Social, creado por OPALO. INC. Solo el equipo puede dar esta distinción.</p><p class="note">El equipo nunca te pedirá tu contraseña ni códigos de acceso por mensaje.</p></div></div>`); break;
     case 'modstaff': { const k = uidOf(uid), on = !U(uid).staff; modWrite(m => { m.staff = m.staff || {}; if (on) m.staff[k] = {ts:Date.now(), by:MEID}; else delete m.staff[k]; }); hideOv(); toast(on ? '@' + U(uid).h + ' ahora es staff de Serafine' : 'Distinción de staff retirada'); break; }
     case 'pfrm': setPhoto(b.dataset.k === 'av' ? 'av' : 'covA', null); toast(b.dataset.k === 'av' ? 'Foto de perfil quitada' : 'Portada quitada'); break;
     case 'colab': S.colab = b.dataset.v; save(); render(); toast('Propuesta ' + S.colab); break;
@@ -2099,7 +2115,7 @@ function panelLive(){
 /* equipo de Serafine (staff): solo administradores pueden dar o quitar la distinción */
 function staffSection(){
   const list = Object.keys(R.mod.staff || {}).map(k => S.users[idOf(k)]).filter(Boolean);
-  return `<section><h2>Equipo de Serafine · staff (${list.length})</h2><p class="note" style="margin:0 0 10px">La distinción <span class="staff">STAFF</span> aparece junto al nombre en todo Serafine. Solo las cuentas administradoras pueden darla o quitarla.</p>
+  return `<section><h2>Equipo de Serafine · staff (${list.length})</h2><p class="note" style="margin:0 0 10px">La distinción <span class="staff"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span> aparece junto al nombre en todo Serafine. Solo las cuentas administradoras pueden darla o quitarla.</p>
     ${list.map(u => `<div class="modrow">${av(u, 46)}<div><b>${esc(u.n)}</b> ${staffMark(u)}<br><small>@${esc(u.h)}${u.id === 'yo' ? ' · tú' : ''}</small></div><button class="btn sm line" data-act="modstaff" data-u="${u.id}">Quitar</button></div>`).join('')}
     ${!ME().staff ? `<button class="btn sm" data-act="modstaff" data-u="yo" style="margin:4px 0 12px">Darme la distinción de staff</button>` : ''}
     <form id="staffadd" class="row2" style="align-items:end;grid-template-columns:minmax(0,1fr) auto"><label class="field" style="margin:0"><span>Dar staff a otra cuenta</span><input name="h" placeholder="@usuario" autocapitalize="none" autocorrect="off" spellcheck="false"></label><button class="btn">Dar staff</button></form>
