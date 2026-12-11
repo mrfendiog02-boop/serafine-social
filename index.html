@@ -864,7 +864,10 @@ video.mirror{transform:scaleX(-1)}
 .dir-ph:not(.demo) .av{animation:stFloat 2.4s ease-in-out infinite}
 .dir-shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,6,18,.55) 0,transparent 22%,transparent 55%,rgba(10,6,18,.7) 100%)}
 .dir-top{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:9px}
-.dir-who{flex:1;min-width:0;line-height:1.2}.dir-who b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dir-who small{opacity:.8;font-size:12px}
+.dir-who{flex:1;min-width:0;line-height:1.2}.dir-who b{display:flex;align-items:center;gap:5px;font-size:14.5px;white-space:nowrap;min-width:0}.dir-wn{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dir-room svg.ver{width:16px;height:16px;flex:none;pointer-events:none}.dir-room .staff{pointer-events:none;flex:none;font-size:9px;padding:1px 6px 1px 5px;line-height:1.5;vertical-align:1px}
+.dir-msg svg.ver{width:13px;height:13px;vertical-align:-2px;margin-left:2px}.dir-msg .staff{font-size:8px;padding:0 5px;margin-left:3px}
+.dir-msg.vip>span:last-child{background:linear-gradient(120deg,rgba(255,95,143,.5),rgba(195,164,255,.48));box-shadow:0 0 0 1px rgba(255,214,234,.35)}.dir-who small{opacity:.8;font-size:12px}
 .dir-count{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);font:700 12.5px system-ui}
 .dir-count svg{width:14px;height:14px}
 .dir-x{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);color:#fff;cursor:pointer}
@@ -894,6 +897,14 @@ video.mirror{transform:scaleX(-1)}
 .off .dic .sl{display:inline}.off .dic .dk{fill:#fff}
 .dir-fxp{position:absolute;z-index:5;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px 10px 10px;border-radius:24px;background:rgba(24,14,32,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,190,225,.3);box-shadow:0 14px 34px rgba(0,0,0,.35);animation:kwPop .3s cubic-bezier(.3,1.4,.5,1) both}
 .dir-fxh{display:flex;align-items:baseline;gap:10px;padding:0 6px 8px;color:#fff}.dir-fxh b{display:flex;align-items:center;gap:6px;font-size:14px}.dir-fxh .dic{width:18px;height:18px}.dir-fxh small{opacity:.7;font-size:12px}
+.dir-out{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dir-out.dark{opacity:.08}.dir-prev .dir-out{border-radius:inherit}
+.dir-fxtabs{display:flex;gap:6px;padding:0 6px 8px}.dir-fxtabs button{border:0;cursor:pointer;padding:6px 13px;border-radius:999px;font:800 12px system-ui;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+.dir-fxtabs button.on{background:linear-gradient(120deg,#ff8fc0,#b59bff);color:#fff}
+.dir-setup .dir-fxtabs{padding:12px 2px 2px}.dir-setup .dir-fxtabs button{background:var(--soft);color:var(--rose)}.dir-setup .dir-fxtabs button.on{color:#fff;background:linear-gradient(120deg,#ff8fc0,#b59bff)}
+.dir-fxs.bty{background-image:url(img/av-camila.jpg)}.dir-fxs.b1{filter:blur(.6px) brightness(1.05)}.dir-fxs.b2{filter:brightness(1.12) saturate(1.1) drop-shadow(0 0 4px #ffd6ea)}.dir-fxs.b3{filter:blur(.9px) brightness(1.1)}
+.dir-fxs.b4{filter:brightness(1.15)}.dir-fxs.b5{box-shadow:inset 0 0 14px rgba(0,0,0,.55)}.dir-fxs.b6{filter:sepia(.25) contrast(1.1);box-shadow:inset 0 0 14px rgba(0,0,0,.6)}.dir-fxs.b7{filter:blur(.7px) brightness(1.12) saturate(1.15)}
+.dir-fxs.lens{background:linear-gradient(135deg,#ffd1e4,#d9c8ff 60%,#c4e6ff);display:grid;place-items:center;color:#7a3f8f;position:relative}.dir-fxs.lens .dic{stroke-width:1.7}
+.dir-spin{position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#ff6fa8;animation:srSpin .8s linear infinite}
 .dir-fx{display:flex;gap:10px;overflow-x:auto;padding:2px 6px 4px;scrollbar-width:none}.dir-fx::-webkit-scrollbar{display:none}
 .dir-fxc{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;cursor:pointer;color:rgba(255,255,255,.85);font:700 11.5px system-ui;position:relative}
 .dir-fxs{width:58px;height:58px;border-radius:50%;background:url(img/av-camila.jpg) center/cover,linear-gradient(135deg,#f6c6b0,#c58fa8);border:2px solid rgba(255,255,255,.25);transition:transform .15s,border-color .2s,box-shadow .2s}
@@ -1010,8 +1021,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=dfcafa41"></script>
-<script src="auth.js?v=dfcafa41"></script>
+<script src="config.js?v=a03279a0"></script>
+<script src="auth.js?v=a03279a0"></script>
 <script>
 {
 /* =========================================================
@@ -3534,9 +3545,9 @@ VIEWS.directo = function(){
   </div></div>`;
 };
 
-/* ---------- filtros del directo ----------
-   Cada filtro CSS (brillo, contraste, saturación, sepia, tono, blanco y negro) se convierte en una matriz de color
-   y se aplica con WebGL a la imagen que se envía: así todos ven el filtro, también en iPhone. */
+/* ---------- filtros del directo (estilo Instagram y Snapchat) ----------
+   Un solo procesador de imagen para todo el directo: color + belleza en WebGL y efectos de cara dibujados encima.
+   Se ve al instante en tu pantalla (sin pasar por el vídeo transmitido) y cambiar de filtro no corta la transmisión. */
 function fxMatrix(str){
   let M = [1,0,0, 0,1,0, 0,0,1], O = [0,0,0];
   const step = (A, o) => { O = [0,1,2].map(i => A[i*3]*O[0] + A[i*3+1]*O[1] + A[i*3+2]*O[2] + (o ? o[i] : 0));
@@ -3552,64 +3563,181 @@ function fxMatrix(str){
     return ''; });
   return {M, O};
 }
+/* belleza: suavizado de piel (solo en tonos de piel), brillo «glow», viñeta y grano de película */
+const BEAUTY = [
+  ['Natural', {}], ['Piel perfecta', {sm:.8, gw:.12}], ['Glow', {sm:.45, gw:.55}], ['Soft focus', {sm:.35, gw:.8}],
+  ['Iluminada', {sm:.6, gw:.3, br:.05}], ['Retrato', {sm:.5, vg:.5}], ['Cine', {vg:.6, gr:.45}], ['Ensueño', {sm:.5, gw:.65, vg:.3}]
+];
+/* efectos de cara (como los lentes de Snapchat e Instagram) */
+const LENSES = [['Ninguno','none'], ['Conejita','conejo'], ['Gatita','gato'], ['Corona de flores','flores'], ['Corazones','corazones'], ['Lentes de corazón','lentes'],
+  ['Rubor y pecas','rubor'], ['Labial rosa','labial'], ['Brillitos','brillos'], ['Mariposas','mariposas'], ['Ángel','angel'], ['Diablita','diablita']];
+const LENS_ICO = {
+  none:'<circle cx="12" cy="12" r="6.5"/><path d="M7.4 16.6l9.2-9.2"/>',
+  conejo:'<ellipse cx="8.6" cy="8" rx="2.6" ry="6.2" transform="rotate(-12 8.6 8)"/><ellipse cx="15.4" cy="8" rx="2.6" ry="6.2" transform="rotate(12 15.4 8)"/><path d="M5 20.5c1.5-3 4.2-4.4 7-4.4s5.5 1.4 7 4.4"/>',
+  gato:'<path d="M4.5 13.5V4.8l5 4.2M19.5 13.5V4.8l-5 4.2"/><circle cx="12" cy="14.5" r="6"/><path d="M2.6 15.6h4.3M17.1 15.6h4.3"/>',
+  flores:'<circle cx="6" cy="11" r="2.6"/><circle cx="12" cy="8.5" r="3"/><circle cx="18" cy="11" r="2.6"/><path d="M3.5 16c5-3.6 12-3.6 17 0"/>',
+  corazones:'<path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8.6a3.8 3.8 0 0 1 7 2.2C19 15.6 12 20 12 20z"/><path d="M18.2 3.4s-2.2-1.4-2.2-2.9"/>',
+  lentes:'<path d="M7 16.4S2.6 13.6 2.6 10.6A2.5 2.5 0 0 1 7 9.2a2.5 2.5 0 0 1 4.4 1.4C11.4 13.6 7 16.4 7 16.4zM17 16.4s-4.4-2.8-4.4-5.8A2.5 2.5 0 0 1 17 9.2a2.5 2.5 0 0 1 4.4 1.4c0 3-4.4 5.8-4.4 5.8z"/>',
+  rubor:'<circle cx="12" cy="12" r="8.5"/><circle cx="7.8" cy="14" r="1.8"/><circle cx="16.2" cy="14" r="1.8"/><path d="M9.5 9.5h.01M14.5 9.5h.01"/>',
+  labial:'<path d="M3 12c3-4 6-4.4 9-2.6 3-1.8 6-1.4 9 2.6-3 4.4-6 5.4-9 5.4S6 16.4 3 12z"/><path d="M3 12h18"/>',
+  brillos:'<path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  mariposas:'<path d="M12 7v11"/><path d="M12 9.5C9.5 5 4 4.6 4.6 9c.4 3 4 3.4 7.4 2.5M12 9.5C14.5 5 20 4.6 19.4 9c-.4 3-4 3.4-7.4 2.5M12 12.5c-2.5 1-5 3-3.6 5.2 1 1.4 3 .2 3.6-2.2M12 12.5c2.5 1 5 3 3.6 5.2-1 1.4-3 .2-3.6-2.2"/>',
+  angel:'<ellipse cx="12" cy="5.5" rx="6.5" ry="2.2"/><circle cx="12" cy="15" r="5.5"/>',
+  diablita:'<path d="M6.5 10C5 7 5.4 4.2 7 2.6c.2 2.6 1.6 4.2 3.4 5M17.5 10c1.5-3 1.1-5.8-.5-7.4-.2 2.6-1.6 4.2-3.4 5"/><circle cx="12" cy="15" r="5.5"/>'
+};
+const lensIco = k => `<svg class="dic" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">${LENS_ICO[k] || ''}</svg>`;
 function dirFxStrip(){
-  return `<div class="dir-fx" role="group" aria-label="Filtros del directo">${FILTERS.map(([n, f], i) => `<button type="button" class="dir-fxc${i === (DIR.fxI || 0) ? ' on' : ''}" data-act="dirfx" data-i="${i}" aria-pressed="${i === (DIR.fxI || 0)}"><span class="dir-fxs" style="filter:${f === 'none' ? 'none' : f}"></span><span>${esc(n)}</span>${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`;
+  const tab = DIR.fxTab || 'color', st = DIR.fxSel || (DIR.fxSel = {c:0, b:0, l:'none'});
+  const chip = (act, val, on, sw, name, pro) => `<button type="button" class="dir-fxc${on ? ' on' : ''}" data-act="${act}" data-i="${esc(String(val))}" aria-pressed="${on}">${sw}<span>${esc(name)}</span>${pro ? '<i class="pro">PRO</i>' : ''}</button>`;
+  const body = tab === 'color' ? FILTERS.map(([n, f], i) => chip('dirfx', i, i === st.c, `<span class="dir-fxs" style="filter:${f === 'none' ? 'none' : f}"></span>`, n, PRO_VFX.has(n))).join('')
+    : tab === 'belleza' ? BEAUTY.map(([n, b], i) => chip('dirbeauty', i, i === st.b, `<span class="dir-fxs bty b${i}"></span>`, n, i > 0)).join('')
+    : LENSES.map(([n, k]) => chip('dirlens', k, k === st.l, `<span class="dir-fxs lens">${lensIco(k)}${DIR.fmLoading && st.l === k ? '<i class="dir-spin"></i>' : ''}</span>`, n, k !== 'none')).join('');
+  return `<div class="dir-fxtabs" role="tablist">${[['color','Color'],['belleza','Belleza'],['efectos','Efectos']].map(([k, n]) => `<button type="button" role="tab" class="${tab === k ? 'on' : ''}" data-act="dirfxtab" data-i="${k}" aria-selected="${tab === k}">${n}</button>`).join('')}</div>
+    <div class="dir-fx" role="group" aria-label="Filtros del directo">${body}</div>`;
 }
-function dirFxStart(src){
-  const c = document.createElement('canvas'); let gl = null;
-  try { gl = c.getContext('webgl', {preserveDrawingBuffer:true, alpha:false, antialias:false}); } catch (e) {}
-  if (!gl || !c.captureStream) return null;
+function dirFxRedraw(){ document.querySelectorAll('.dir-fxbox').forEach(b => { const sc = (b.querySelector('.dir-fx') || {}).scrollLeft || 0; b.innerHTML = dirFxStrip(); const x = b.querySelector('.dir-fx'); if (x && b.dataset.tab === DIR.fxTab) x.scrollLeft = sc; b.dataset.tab = DIR.fxTab || 'color'; });
+  const fb = $('[data-act=dirfxbtn]'); if (fb) { const st = DIR.fxSel || {}; fb.classList.toggle('on', !!(st.c || st.b || (st.l && st.l !== 'none'))); } }
+
+/* procesador: cámara → WebGL (color + belleza) → lienzo final con efectos de cara → lo que ven todos */
+function dirFxPipe(src){
+  const glc = document.createElement('canvas'); let gl = null;
+  try { gl = glc.getContext('webgl', {alpha:false, antialias:false, premultipliedAlpha:false, preserveDrawingBuffer:false}); } catch (e) {}
+  const out = document.createElement('canvas'); out.className = 'dir-out';
+  if (!gl || !out.captureStream) return null;
   const sh = (t, code) => { const x = gl.createShader(t); gl.shaderSource(x, code); gl.compileShader(x); return x; };
   const pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform mat3 m;uniform vec3 o;void main(){vec3 c=texture2D(t,v).rgb;gl_FragColor=vec4(clamp(m*c+o,0.,1.),1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 px;uniform mat3 m;uniform vec3 o;uniform float sm,gw,vg,gr,br,tm;
+float skin(vec3 c){float cb=-.1687*c.r-.3313*c.g+.5*c.b;float cr=.5*c.r-.4187*c.g-.0813*c.b;return smoothstep(.015,.05,cr)*(1.-smoothstep(.2,.26,cr))*smoothstep(-.22,-.14,cb)*(1.-smoothstep(.02,.08,cb));}
+void main(){vec3 c=texture2D(t,v).rgb;
+if(sm>0.){vec3 a=vec3(0.);float ws=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 d=vec2(float(i),float(j));vec3 s=texture2D(t,v+d*px*2.).rgb;vec3 e=(s-c)*6.;float w=exp(-dot(d,d)/6.)*exp(-dot(e,e));a+=s*w;ws+=w;}
+c=mix(c,a/ws,sm*(.25+.75*skin(c)));}
+if(gw>0.){vec3 b=vec3(0.);for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)b+=texture2D(t,v+vec2(float(i),float(j))*px*6.).rgb;b/=25.;vec3 h=max(b-.42,0.)*1.7;c=1.-(1.-c)*(1.-h*gw);c=mix(c,c*1.03+.03,gw*.45);}
+c=clamp(m*c+o+br,0.,1.);
+if(vg>0.){float r=length((v-.5)*vec2(1.,.9))*1.42;c*=1.-vg*smoothstep(.42,1.05,r);}
+if(gr>0.){float n=fract(sin(dot(v*vec2(1280.,720.)+tm,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)*gr*.13;}
+gl_FragColor=vec4(clamp(c,0.,1.),1.);}`));
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, val]) => gl.texParameteri(gl.TEXTURE_2D, k, val));
-  const uM = gl.getUniformLocation(pr, 'm'), uO = gl.getUniformLocation(pr, 'o');
-  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.className = 'dir-fxsrc';
-  v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none'; document.body.appendChild(v);
-  const st = src.getSettings ? src.getSettings() : {}; c.width = st.width || 1280; c.height = st.height || 720; gl.viewport(0, 0, c.width, c.height);
-  const fx = {v, source(t){ v.srcObject = new MediaStream([t]); v.play().catch(() => {}); },
-    set(f){ const {M, O} = fxMatrix(f); gl.uniformMatrix3fv(uM, false, [M[0],M[3],M[6], M[1],M[4],M[7], M[2],M[5],M[8]]); gl.uniform3fv(uO, O); }};
-  fx.source(src);
-  const draw = () => { if (v.readyState < 2 || !v.videoWidth) return;
-    if (c.width !== v.videoWidth || c.height !== v.videoHeight) { c.width = v.videoWidth; c.height = v.videoHeight; gl.viewport(0, 0, c.width, c.height); }
-    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } catch (e) {} };
-  fx.timer = setInterval(draw, 1000 / 30);
-  fx.track = c.captureStream(30).getVideoTracks()[0];
-  fx.stop = () => { clearInterval(fx.timer); try { fx.track.stop(); } catch (e) {} v.srcObject = null; v.remove(); };
-  return fx;
+  const U = n => gl.getUniformLocation(pr, n), u = {m:U('m'), o:U('o'), px:U('px'), sm:U('sm'), gw:U('gw'), vg:U('vg'), gr:U('gr'), br:U('br'), tm:U('tm')};
+  const ctx = out.getContext('2d');
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
+  v.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1'; document.body.appendChild(v);
+  const p = {out, v, beauty:{}, lens:'none', face:null, last:0, dead:false};
+  p.source = t => { v.srcObject = new MediaStream([t]); v.play().catch(() => {}); };
+  p.color = f => { const {M, O} = fxMatrix(f); gl.uniformMatrix3fv(u.m, false, [M[0],M[3],M[6], M[1],M[4],M[7], M[2],M[5],M[8]]); gl.uniform3fv(u.o, O); };
+  p.color('none');
+  const size = () => { const w0 = v.videoWidth, h0 = v.videoHeight; if (!w0) return false; const k = Math.min(1, 960 / Math.max(w0, h0)), W = Math.round(w0 * k), H = Math.round(h0 * k);
+    if (glc.width !== W || glc.height !== H) { glc.width = out.width = W; glc.height = out.height = H; gl.viewport(0, 0, W, H); gl.uniform2f(u.px, 1 / W, 1 / H); } return true; };
+  const draw = now => {
+    if (p.dead || v.readyState < 2 || !size()) return; p.last = now;
+    const b = p.beauty; gl.uniform1f(u.sm, b.sm || 0); gl.uniform1f(u.gw, b.gw || 0); gl.uniform1f(u.vg, b.vg || 0); gl.uniform1f(u.gr, b.gr || 0); gl.uniform1f(u.br, b.br || 0); gl.uniform1f(u.tm, (now % 1e4) / 10);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); ctx.drawImage(glc, 0, 0); } catch (e) { return; }
+    if (p.lens !== 'none') { dirLensDetect(p); if (p.face && now - p.faceTs < 700) dirLensDraw(ctx, p.lens, p.face, out.width, out.height, now / 1000); }
+  };
+  const loop = now => { if (p.dead) return; if (now - p.last >= 31) draw(now); p.raf = requestAnimationFrame(loop); };
+  p.raf = requestAnimationFrame(loop);
+  p.iv = setInterval(() => { const n = performance.now(); if (n - p.last > 150) draw(n); }, 100);   // por si la pestaña queda en segundo plano
+  p.source(src);
+  const st = src.getSettings ? src.getSettings() : {}; out.width = glc.width = Math.min(960, st.width || 960); out.height = glc.height = Math.round(out.width * ((st.height || 540) / (st.width || 960))); gl.viewport(0, 0, glc.width, glc.height); gl.uniform2f(u.px, 1 / glc.width, 1 / glc.height);
+  p.track = out.captureStream(30).getVideoTracks()[0];
+  p.stop = () => { p.dead = true; cancelAnimationFrame(p.raf); clearInterval(p.iv); try { p.track.stop(); } catch (e) {} v.srcObject = null; v.remove(); out.remove(); };
+  return p;
 }
-/* cambia la imagen que se envía a todos sin cortar el directo */
-function dirSwapVideo(nt){
-  const old = DIR.stream && DIR.stream.getVideoTracks()[0]; if (!old || old === nt) return;
-  nt.enabled = old.enabled;
-  DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track === old) s.replaceTrack(nt).catch(() => {}); }));
-  DIR.stream.removeTrack(old); DIR.stream.addTrack(nt);
-  const v = $('#dirvid'); if (v && DIR.host) { v.srcObject = DIR.stream; v.play().catch(() => {}); }
+/* seguimiento de la cara (MediaPipe Face Mesh, se carga solo al elegir un efecto) */
+let FM = null, FMP = null;
+function dirLensLoad(){
+  if (FMP) return FMP;
+  FMP = new Promise((ok, no) => { if (window.FaceMesh) return ok();
+    const sc = document.createElement('script'); sc.src = 'lib/facemesh/face_mesh.js'; sc.onload = ok; sc.onerror = () => { FMP = null; no(new Error('carga')); }; document.head.appendChild(sc); })
+  .then(() => { FM = new window.FaceMesh({locateFile: f => 'lib/facemesh/' + f});
+    FM.setOptions({maxNumFaces:1, refineLandmarks:false, minDetectionConfidence:.5, minTrackingConfidence:.5});
+    FM.onResults(r => { const p = FM._p; if (!p) return; const lm = r.multiFaceLandmarks && r.multiFaceLandmarks[0];
+      if (!lm) { p.face = null; return; } const prev = p.face, k = .55;
+      p.face = lm.map((q, i) => prev ? {x:prev[i].x + (q.x - prev[i].x) * k, y:prev[i].y + (q.y - prev[i].y) * k} : {x:q.x, y:q.y}); p.faceTs = performance.now(); });
+    return FM.initialize ? FM.initialize() : null; })
+  .catch(e => { FMP = null; FM = null; throw e; });
+  return FMP;
 }
-function dirFxApply(i){
-  i = Math.max(0, Math.min(FILTERS.length - 1, +i || 0)); const f = FILTERS[i]; DIR.fxI = i;
-  const pv = $('#dirprev'); if (pv) pv.style.filter = f[1] === 'none' ? '' : f[1];
-  document.querySelectorAll('.dir-fxc').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  const fb = $('[data-act=dirfxbtn]'); if (fb) fb.classList.toggle('on', i > 0);
-  if (!DIR.live || !DIR.host || !DIR.stream) return;
-  if (!DIR.camTrack) DIR.camTrack = DIR.stream.getVideoTracks()[0];
-  if (f[1] === 'none') { if (DIR.fx) { dirSwapVideo(DIR.camTrack); DIR.fx.stop(); DIR.fx = null; } return; }
-  if (!DIR.fx) { const fx = dirFxStart(DIR.camTrack); if (!fx) { DIR.fxI = 0; dirFxApply(0); return toast('Este navegador no permite filtros en directo.'); }
-    DIR.fx = fx; fx.set(f[1]); setTimeout(() => { if (DIR.fx === fx) dirSwapVideo(fx.track); }, 120); }
-  else DIR.fx.set(f[1]);
+function dirLensDetect(p){
+  if (!FM || p.busy) return; FM._p = p; p.busy = true;
+  FM.send({image:p.v}).catch(() => {}).then(() => { p.busy = false; });
+}
+function dirLensDraw(c, k, f, W, H, t){
+  const P = i => [f[i].x * W, f[i].y * H], D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const L = P(234), R = P(454), top = P(10), chin = P(152), fw = D(L, R), ang = Math.atan2(R[1] - L[1], R[0] - L[0]);
+  const ux = (top[0] - chin[0]) / D(top, chin), uy = (top[1] - chin[1]) / D(top, chin), crown = [top[0] + ux * fw * .12, top[1] + uy * fw * .12];
+  const heart = (x, y, s) => { c.beginPath(); c.moveTo(x, y + s * .35); c.bezierCurveTo(x - s * .9, y - s * .25, x - s * .45, y - s * .95, x, y - s * .45); c.bezierCurveTo(x + s * .45, y - s * .95, x + s * .9, y - s * .25, x, y + s * .35); c.closePath(); };
+  const star = (x, y, r) => { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .32 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); };
+  const at = (pt, fn) => { c.save(); c.translate(pt[0], pt[1]); c.rotate(ang); fn(); c.restore(); };
+  const blush = (a) => { [P(50), P(280)].forEach(q => { const g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], fw * .16); g.addColorStop(0, `rgba(255,105,150,${a})`); g.addColorStop(1, 'rgba(255,105,150,0)'); c.fillStyle = g; c.beginPath(); c.arc(q[0], q[1], fw * .16, 0, 7); c.fill(); }); };
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  if (k === 'conejo') { blush(.38); at(crown, () => { [-1, 1].forEach(s => { c.save(); c.translate(s * fw * .2, -fw * .32); c.rotate(s * (.18 + Math.sin(t * 2.2 + s) * .04));
+      const g = c.createLinearGradient(0, -fw * .4, 0, fw * .3); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ffe4ef'); c.fillStyle = g; c.shadowColor = 'rgba(160,60,110,.25)'; c.shadowBlur = fw * .05;
+      c.beginPath(); c.ellipse(0, 0, fw * .12, fw * .36, 0, 0, 7); c.fill(); c.shadowBlur = 0; c.fillStyle = '#ffadc9'; c.beginPath(); c.ellipse(0, fw * .02, fw * .06, fw * .26, 0, 0, 7); c.fill(); c.restore(); }); }); }
+  else if (k === 'gato') { blush(.3); at(crown, () => { [-1, 1].forEach(s => { c.save(); c.translate(s * fw * .3, -fw * .05); c.rotate(s * .25);
+      c.fillStyle = '#d8c2ff'; c.strokeStyle = '#fff'; c.lineWidth = fw * .02; c.beginPath(); c.moveTo(-fw * .13, fw * .05); c.quadraticCurveTo(-fw * .05, -fw * .32, 0, -fw * .34); c.quadraticCurveTo(fw * .05, -fw * .32, fw * .13, fw * .05); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#ffb3d1'; c.beginPath(); c.moveTo(-fw * .07, fw * .02); c.quadraticCurveTo(0, -fw * .25, fw * .07, fw * .02); c.closePath(); c.fill(); c.restore(); }); });
+    const n = P(4); at(n, () => { c.fillStyle = '#ff8fb8'; heart(0, -fw * .01, fw * .07); c.fill(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = fw * .008;
+      [-1, 1].forEach(s => [-1, 0, 1].forEach(j => { c.beginPath(); c.moveTo(s * fw * .1, fw * .04 + j * fw * .03); c.lineTo(s * fw * .38, fw * .02 + j * fw * .07); c.stroke(); })); }); }
+  else if (k === 'flores') { at(crown, () => { const cols = ['#ffb3c9', '#ffd8a8', '#d9c2ff', '#ffc4e1', '#bfe6ff'];
+      for (let i = -4; i <= 4; i++) { const x = i * fw * .13, y = fw * .14 * (i / 4) * (i / 4) + fw * .02, r = fw * (i % 2 ? .055 : .07);
+        c.fillStyle = '#8fd19e'; c.beginPath(); c.ellipse(x + r * .9, y + r * .4, r * .6, r * .28, .5, 0, 7); c.fill();
+        c.fillStyle = cols[(i + 8) % cols.length]; for (let j = 0; j < 5; j++) { const a = j * 1.2566 + t * .3; c.beginPath(); c.arc(x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55, r * .5, 0, 7); c.fill(); }
+        c.fillStyle = '#ffe27a'; c.beginPath(); c.arc(x, y, r * .3, 0, 7); c.fill(); } }); }
+  else if (k === 'corazones') { blush(.25); at(crown, () => { for (let i = 0; i < 7; i++) { const ph = (t * .35 + i / 7) % 1, x = Math.sin(t * 1.3 + i * 2.1) * fw * .45, y = -ph * fw * .75, s = fw * (.07 + (i % 3) * .025);
+      c.globalAlpha = Math.sin(ph * Math.PI); const g = c.createLinearGradient(x, y - s, x, y + s); g.addColorStop(0, '#ffa3c4'); g.addColorStop(1, '#ff4f8b'); c.fillStyle = g; heart(x, y, s); c.fill(); } c.globalAlpha = 1; }); }
+  else if (k === 'lentes') { const el = mid(P(33), P(133)), er = mid(P(263), P(362)), cen = mid(el, er), half = D(el, er) / 2;
+    at(cen, () => { const s = fw * .27; c.strokeStyle = '#ff5c97'; c.lineWidth = fw * .025; c.beginPath(); c.moveTo(-half + s * .35, -s * .2); c.quadraticCurveTo(0, -s * .45, half - s * .35, -s * .2); c.stroke();
+      [-half, half].forEach(x => { const g = c.createLinearGradient(x, -s, x, s * .4); g.addColorStop(0, 'rgba(255,120,170,.92)'); g.addColorStop(1, 'rgba(200,40,110,.92)'); c.fillStyle = g; heart(x, s * .05, s); c.fill(); c.stroke();
+        c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(x - s * .3, -s * .3, s * .12, s * .07, -.6, 0, 7); c.fill(); }); }); }
+  else if (k === 'rubor') { blush(.5); c.fillStyle = 'rgba(150,80,60,.45)'; [P(50), P(280)].forEach((q, s) => { for (let i = 0; i < 6; i++) { const a = i * 1.7 + s, r = fw * (.03 + (i % 3) * .025); c.beginPath(); c.arc(q[0] + Math.cos(a) * r - (s ? -1 : 1) * fw * .03, q[1] - fw * .05 + Math.sin(a) * r * .6, fw * .006, 0, 7); c.fill(); } }); }
+  else if (k === 'labial') { const O = [61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185], I = [78,95,88,178,87,14,317,402,318,324,308,415,310,311,312,13,82,81,80,191];
+    const path = ids => { ids.forEach((i, n) => { const q = P(i); n ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); };
+    c.beginPath(); path(O); path(I); c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgba(255,90,140,.6)'; c.fill('evenodd');
+    c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgba(255,60,120,.5)'; c.fill('evenodd'); c.globalCompositeOperation = 'screen';
+    const lo = P(17), up = P(14); c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.ellipse((lo[0] + up[0]) / 2, (lo[1] * 2 + up[1]) / 3, fw * .05, fw * .015, ang, 0, 7); c.fill(); c.globalCompositeOperation = 'source-over'; }
+  else if (k === 'brillos') { blush(.2); const spots = [[-.55, -.1], [.6, -.2], [-.45, .45], [.5, .5], [0, -.62], [-.7, .2], [.72, .15]];
+    at(mid(P(168), P(1)), () => spots.forEach(([x, y], i) => { const s = fw * (.05 + .03 * Math.abs(Math.sin(t * 3 + i))); c.globalAlpha = .55 + .45 * Math.abs(Math.sin(t * 2 + i));
+      c.fillStyle = i % 2 ? '#fff6c2' : '#ffffff'; c.shadowColor = '#ffd36e'; c.shadowBlur = fw * .05; star(x * fw, y * fw, s); c.fill(); })); c.globalAlpha = 1; c.shadowBlur = 0; }
+  else if (k === 'mariposas') { at(crown, () => [[-.5, -.05, 0], [.55, -.2, 1], [.15, -.45, 2]].forEach(([x0, y0, i]) => { const x = x0 * fw + Math.sin(t + i) * fw * .04, y = y0 * fw + Math.cos(t * 1.3 + i) * fw * .04, fl = .35 + .65 * Math.abs(Math.sin(t * 6 + i * 2)), s = fw * .1;
+      c.save(); c.translate(x, y); c.rotate(-.3 + i * .25); c.scale(fl, 1); const g = c.createLinearGradient(-s, -s, s, s); g.addColorStop(0, ['#b8a2ff', '#ff9ec7', '#8fd3ff'][i]); g.addColorStop(1, '#ffffff'); c.fillStyle = g;
+      [-1, 1].forEach(sg => { c.beginPath(); c.ellipse(sg * s * .55, -s * .3, s * .55, s * .45, sg * .5, 0, 7); c.fill(); c.beginPath(); c.ellipse(sg * s * .4, s * .35, s * .35, s * .3, -sg * .4, 0, 7); c.fill(); });
+      c.fillStyle = '#5b3f73'; c.beginPath(); c.ellipse(0, 0, s * .08, s * .55, 0, 0, 7); c.fill(); c.restore(); })); }
+  else if (k === 'angel') { at(crown, () => { const y = -fw * .28 + Math.sin(t * 2) * fw * .02; c.shadowColor = 'rgba(255,214,110,.9)'; c.shadowBlur = fw * .08; c.strokeStyle = '#ffe18a'; c.lineWidth = fw * .045;
+      c.beginPath(); c.ellipse(0, y, fw * .3, fw * .075, 0, 0, 7); c.stroke(); c.shadowBlur = 0; c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = fw * .012; c.beginPath(); c.ellipse(0, y - fw * .01, fw * .27, fw * .055, 0, Math.PI * 1.05, Math.PI * 1.7); c.stroke(); }); blush(.22); }
+  else if (k === 'diablita') { blush(.3); at(crown, () => [-1, 1].forEach(s => { c.save(); c.translate(s * fw * .26, -fw * .04); c.rotate(s * .35); const g = c.createLinearGradient(0, -fw * .3, 0, 0); g.addColorStop(0, '#ff2f6d'); g.addColorStop(1, '#ff8fb5'); c.fillStyle = g;
+      c.beginPath(); c.moveTo(-fw * .08, 0); c.quadraticCurveTo(-fw * .06, -fw * .2, s * fw * .04, -fw * .3); c.quadraticCurveTo(fw * .02, -fw * .14, fw * .08, 0); c.closePath(); c.fill(); c.restore(); })); }
+  c.restore();
+}
+/* elegir filtro, belleza o efecto */
+function dirFxSel(){ return DIR.fxSel || (DIR.fxSel = {c:0, b:0, l:'none'}); }
+function dirFxApply(i){ const st = dirFxSel(); st.c = Math.max(0, Math.min(FILTERS.length - 1, +i || 0)); DIR.fxI = st.c; if (DIR.fxp) DIR.fxp.color(FILTERS[st.c][1]); dirFxRedraw(); }
+function dirBeautyApply(i){ const st = dirFxSel(); st.b = Math.max(0, Math.min(BEAUTY.length - 1, +i || 0)); if (DIR.fxp) DIR.fxp.beauty = BEAUTY[st.b][1]; dirFxRedraw(); }
+function dirLensApply(k){
+  const st = dirFxSel(); if (!LENS_ICO[k]) k = 'none'; st.l = k;
+  if (k === 'none') { if (DIR.fxp) { DIR.fxp.lens = 'none'; DIR.fxp.face = null; } return dirFxRedraw(); }
+  DIR.fmLoading = !FM; dirFxRedraw();
+  dirLensLoad().then(() => { DIR.fmLoading = false; if (dirFxSel().l === k && DIR.fxp) DIR.fxp.lens = k; dirFxRedraw(); },
+    () => { DIR.fmLoading = false; st.l = 'none'; dirFxRedraw(); toast('No se pudo cargar el efecto. Revisa tu conexión e inténtalo otra vez.'); });
+}
+/* arranca el procesador con la cámara y lo muestra en la vista indicada */
+function dirFxMount(where){
+  if (!DIR.camTrack) return;
+  if (!DIR.fxp) { DIR.fxp = dirFxPipe(DIR.camTrack); if (DIR.fxp) { const st = dirFxSel(); DIR.fxp.color(FILTERS[st.c][1]); DIR.fxp.beauty = BEAUTY[st.b][1]; if (st.l !== 'none') dirLensApply(st.l); } }
+  const box = $(where); if (!box) return;
+  if (DIR.fxp) { const o = DIR.fxp.out; o.classList.toggle('mirror', DIR.facing === 'user'); box.appendChild(o); }
 }
 
 /* ---------- preparar el directo ---------- */
 async function dirSetup(){
   if (DIR.live) return dirShow();
   openOv(`<div class="modal kw dir-setup"><div class="in"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>
-    <div class="dir-prev"><video id="dirprev" playsinline autoplay muted class="mirror"></video><span class="livepill soft">VISTA PREVIA</span><p class="dir-prev-msg">Pidiendo permiso para la cámara y el micrófono…</p></div>
-    <div class="dir-fxwrap"><p class="dir-plabel" style="margin:12px 2px 0">Filtro</p>${dirFxStrip()}</div>
+    <div class="dir-prev" id="dirprevbox"><video id="dirprev" playsinline autoplay muted class="mirror"></video><span class="livepill soft">VISTA PREVIA</span><p class="dir-prev-msg">Pidiendo permiso para la cámara y el micrófono…</p></div>
+    <div class="dir-fxwrap"><div class="dir-fxbox">${dirFxStrip()}</div></div>
     <form id="dirsetf" novalidate><label class="field"><span>Título del directo</span><input name="title" maxlength="80" placeholder="Ej.: Get ready with me ✨" autocomplete="off"></label>
     <p class="err" id="direrr" hidden></p>
     <p class="note">Tu directo es público para la comunidad. Nada de violencia, contenido sexual, acoso ni datos personales: el equipo de Serafine puede terminarlo.</p>
@@ -3617,11 +3745,12 @@ async function dirSetup(){
   try {
     const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}}, audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
     if (!$('#dirprev')) { st.getTracks().forEach(t => t.stop()); return; }
-    DIR.stream = st; DIR.facing = 'user';
-    const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove(); dirFxApply(DIR.fxI || 0);
+    DIR.stream = st; DIR.facing = 'user'; DIR.camTrack = st.getVideoTracks()[0];
+    const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove();
+    dirFxMount('#dirprevbox'); if (DIR.fxp) v.hidden = true;
   } catch (e) { const m = $('.dir-prev-msg'); if (m) m.textContent = 'No pudimos usar la cámara. Revisa los permisos de cámara y micrófono del navegador.'; }
 }
-function dirStopStream(){ if (DIR.fx) { DIR.fx.stop(); DIR.fx = null; } if (DIR.camTrack) DIR.camTrack.stop(); DIR.camTrack = null; if (DIR.stream) DIR.stream.getTracks().forEach(t => t.stop()); DIR.stream = null; }
+function dirStopStream(){ if (DIR.fxp) { DIR.fxp.stop(); DIR.fxp = null; } if (DIR.camTrack) DIR.camTrack.stop(); DIR.camTrack = null; if (DIR.stream) DIR.stream.getTracks().forEach(t => t.stop()); DIR.stream = null; }
 function dirSetupSubmit(f){
   const err = $('#direrr'), fail = m => { err.textContent = m; err.hidden = false; };
   const title = f.title.value.trim() || 'En directo con ' + ME().n.split(' ')[0];
@@ -3637,7 +3766,7 @@ function dirRoomOpen(u, title, host){
   r.innerHTML = `<div class="dir-shell">
     <div class="dir-stage n1"><div class="dir-tile main"><video id="dirvid" playsinline autoplay></video>
       <div class="dir-ph">${av(u, 96)}<p>${host ? 'Encendiendo tu cámara…' : 'Conectando con el directo…'}</p></div></div></div>
-    <div class="dir-top">${av(u, 38)}<div class="dir-who"><b>${esc(u.n)}</b><small>@${esc(u.h)}</small></div>
+    <div class="dir-top">${av(u, 38)}<div class="dir-who"><b><span class="dir-wn">${esc(u.n)}</span>${ver(u)}</b><small>@${esc(u.h)}</small></div>
       <span class="livepill">EN DIRECTO</span><span class="dir-count">${ic('user')} <b data-dircount>0</b></span>
       <button class="dir-x" data-act="dirclose" aria-label="${host ? 'Terminar directo' : 'Salir'}">${ic('x')}</button></div>
     <div class="dir-title">${esc(title)}</div>
@@ -3650,7 +3779,7 @@ function dirRoomOpen(u, title, host){
       <button class="dir-inv" data-act="dirpanel" aria-label="Invitar y solicitudes">${joinIco(28)}<em class="dir-rq" hidden></em></button><button class="end" data-act="dirend">Terminar</button></div>`
       : (ADMIN || (ME() || {}).staff) && LIVE ? `<div class="dir-ctrl"><button class="end" data-act="dirban">Terminar este directo (STAFF)</button></div>` : ''}
     <div class="dir-panel" id="dirpanel" hidden></div>
-    ${host ? `<div class="dir-fxp" id="dirfxp" hidden><div class="dir-fxh"><b>${dirIco('fx')} Filtros</b><small>Todos te ven con el filtro que elijas</small></div>${dirFxStrip()}</div>` : ''}
+    ${host ? `<div class="dir-fxp" id="dirfxp" hidden><div class="dir-fxh"><b>${dirIco('fx')} Filtros y efectos</b><small>Todos te ven con lo que elijas</small></div><div class="dir-fxbox">${dirFxStrip()}</div></div>` : ''}
   </div>`;
   document.body.appendChild(r); document.body.style.overflow = 'hidden';
 }
@@ -3707,11 +3836,14 @@ function dirTiles(){
 function dirGoLive(title){
   Object.assign(DIR, {host:true, live:true, hostId:dirMe(), title, startTs:Date.now(), chat:[], peers:new Map(), vinfo:new Map(), reqs:new Map(), guests:new Map(), gsend:new Map(), invited:new Set()});
   dirRoomOpen(ME(), title, true);
-  const v = $('#dirvid'); v.srcObject = DIR.stream; v.muted = true; v.classList.toggle('mirror', DIR.facing === 'user'); v.play().catch(() => {}); dirStageOn();
+  if (!DIR.camTrack) DIR.camTrack = DIR.stream.getVideoTracks()[0];
+  dirFxMount('.dir-tile.main');
+  if (DIR.fxp) { DIR.stream = new MediaStream([DIR.fxp.track, ...DIR.stream.getAudioTracks()]); $('#dirvid').hidden = true; }
+  else { const v = $('#dirvid'); v.srcObject = DIR.stream; v.muted = true; v.classList.toggle('mirror', DIR.facing === 'user'); v.play().catch(() => {}); }
+  dirStageOn();
   const api = dirApi();
   if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
   else dirDemoHost();
-  DIR.camTrack = DIR.stream.getVideoTracks()[0]; DIR.fx = null; if (DIR.fxI) dirFxApply(DIR.fxI);
   dirSys('Estás en directo ♡ Saluda a tu comunidad. Con el botón de invitar puedes sumar a alguien a tu directo ✨');
 }
 function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
@@ -3862,14 +3994,14 @@ async function dirFlip(){
   try { const face = DIR.facing === 'user' ? 'environment' : 'user';
     const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false});
     const nt = ns.getVideoTracks()[0], oldCam = DIR.camTrack || DIR.stream.getVideoTracks()[0]; DIR.camTrack = nt;
-    if (DIR.fx) DIR.fx.source(nt); else dirSwapVideo(nt);
+    if (DIR.fxp) { DIR.fxp.source(nt); DIR.fxp.out.classList.toggle('mirror', face === 'user'); }
+    else { DIR.peers.forEach(pc => pc.getSenders().forEach(x => { if (x.track === oldCam) x.replaceTrack(nt).catch(() => {}); })); DIR.stream.removeTrack(oldCam); DIR.stream.addTrack(nt); const v = $('#dirvid'); v.srcObject = DIR.stream; v.classList.toggle('mirror', face === 'user'); }
     oldCam.stop(); DIR.facing = face;
-    const v = $('#dirvid'); v.classList.toggle('mirror', face === 'user');
   } catch (e) { toast('Este dispositivo no tiene otra cámara.'); }
 }
 function dirToggle(kind, btn){
   const tr = DIR.stream && DIR.stream[kind === 'mic' ? 'getAudioTracks' : 'getVideoTracks']()[0]; if (!tr) return;
-  tr.enabled = !tr.enabled; btn.classList.toggle('off', !tr.enabled);
+  tr.enabled = !tr.enabled; btn.classList.toggle('off', !tr.enabled); if (kind === 'cam' && DIR.fxp) DIR.fxp.out.classList.toggle('dark', !tr.enabled);
   toast(kind === 'mic' ? (tr.enabled ? 'Micrófono encendido' : 'Micrófono silenciado') : (tr.enabled ? 'Cámara encendida' : 'Cámara apagada'));
 }
 
@@ -3984,8 +4116,10 @@ function dirChatAdd(m){
   const text = String(m.text || '').slice(0, 200); if (!text || textGuard(text).block) return;
   DIR.chat.push(m); if (DIR.chat.length > 80) DIR.chat.shift();
   const c = $('#dirchat'); if (!c) return;
-  const d = document.createElement('div'); d.className = 'dir-msg' + (m.mine ? ' mine' : '');
-  d.innerHTML = `${av({n:m.n, hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null}, 26)}<span><b>${esc(String(m.h || '').slice(0, 30))}</b> ${esc(text)}</span>`;
+  /* las insignias salen del perfil real de quien escribe (no de lo que manda su navegador) */
+  const who = m.mine ? ME() : m.from ? S.users[LIVE ? idOf(m.from) : m.from] : null, badge = who ? ver(who) : '';
+  const d = document.createElement('div'); d.className = 'dir-msg' + (m.mine ? ' mine' : '') + (badge ? ' vip' : '');
+  d.innerHTML = `${av(who || {n:m.n, hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null}, 26)}<span><b>${esc(String((who && who.h) || m.h || '').slice(0, 30))}${badge}</b> ${esc(text)}</span>`;
   c.appendChild(d); while (c.children.length > 40) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
 }
 function dirSend(f){
@@ -4005,7 +4139,7 @@ function dirSendHeart(){ if (Date.now() - DIR.lastHeart < 250) return; DIR.lastH
 /* ---------- demostración (versión de prueba) ---------- */
 const DIR_DEMO_MSGS = ['¡Hola! 💕', 'Qué bonito se ve todo ✨', 'Saludos desde México 🇲🇽', '¿Qué base de maquillaje usas?', 'Me encanta tu energía ♡', 'Primera vez aquí, ¡hola!', 'Jajaja te amo 😂', '¿Harás otro directo mañana?'];
 function dirDemoTalk(){ const pool = USERS.filter(u => u.id !== 'yo' && !u.brand), u = pool[Math.random() * pool.length | 0];
-  dirChatAdd({n:u.n, h:u.h, hue:u.hue, av:u.av, text:DIR_DEMO_MSGS[Math.random() * DIR_DEMO_MSGS.length | 0]}); if (Math.random() < .7) dirHeart(); }
+  dirChatAdd({from:u.id, n:u.n, h:u.h, hue:u.hue, av:u.av, text:DIR_DEMO_MSGS[Math.random() * DIR_DEMO_MSGS.length | 0]}); if (Math.random() < .7) dirHeart(); }
 function dirDemoHost(){ DIR.demoViews = 0; let k = 0; const pool = USERS.filter(u => u.id !== 'yo' && !u.brand);
   DIR.demoT = setInterval(() => { k++; DIR.demoViews += Math.random() < .7 ? 1 + (Math.random() * 3 | 0) : 0; dirCount(DIR.demoViews); if (Math.random() < .55) dirDemoTalk();
     if (k <= 6) { const u = pool[k % pool.length]; DIR.vinfo.set('demo-' + u.id, {n:u.n, h:u.h, hue:u.hue, av:u.av}); DIR.peers.set('demo-' + u.id, {close(){}, getSenders: () => []}); }
@@ -4047,6 +4181,9 @@ document.addEventListener('click', e => {
   else if (a === 'dircam') dirToggle('cam', b);
   else if (a === 'dirflip') dirFlip();
   else if (a === 'dirfx') dirFxApply(b.dataset.i);
+  else if (a === 'dirbeauty') dirBeautyApply(b.dataset.i);
+  else if (a === 'dirlens') dirLensApply(b.dataset.i);
+  else if (a === 'dirfxtab') { DIR.fxTab = b.dataset.i; dirFxRedraw(); }
   else if (a === 'dirfxbtn') { const pn = $('#dirfxp'), pp = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; if (!pn.hidden && pp) pp.hidden = true; } }
   else if (a === 'dirban') { if (!confirm('¿Terminar este directo por no cumplir las normas?')) return;
     modWrite(m => { (m.liveban = m.liveban || {})[DIR.hostId] = Date.now(); }); toast('Directo terminado por el equipo de Serafine'); dirLeave(); }
