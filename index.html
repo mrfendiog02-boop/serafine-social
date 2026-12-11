@@ -242,6 +242,13 @@ svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.
 @media (max-width:820px){.sgrid,.tgrid{grid-template-columns:minmax(0,1fr)}.sprev canvas{max-height:46vh}}.modrow div{flex:1;line-height:1.4}.modrow small{color:var(--mute)}
 .ring{padding:2.5px;border-radius:50%;background:conic-gradient(from 210deg,var(--rose),#f6a37f,#c58bdc,var(--rose));display:inline-block;flex:none}
 .ring.seen{background:var(--line)}
+.ring.staffring{position:relative;background:none;isolation:isolate;padding:3px}
+.ring.staffring::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,#ff7eb6,#c79bff,#7fd0ff,#ffa6d2,#ff7eb6);animation:srSpin 3.2s linear infinite,srGlow 2.6s ease-in-out infinite}
+.ring.staffring::after{content:"✧";position:absolute;top:-2px;right:0;font-size:var(--rs,12px);line-height:1;color:#ffcf5c;text-shadow:0 0 4px rgba(255,200,80,.9);animation:stTwinkle 1.7s ease-in-out infinite;pointer-events:none}
+.ring.staffring:hover::before{animation-duration:1.2s,2.6s}
+@keyframes srSpin{to{transform:rotate(1turn)}}
+@keyframes srGlow{0%,100%{box-shadow:0 0 6px rgba(255,126,182,.45)}50%{box-shadow:0 0 14px rgba(199,155,255,.75)}}
+@media (prefers-reduced-motion:reduce){.ring.staffring::before,.ring.staffring::after{animation:none}}
 .ring>.av{border:3px solid var(--bg);display:grid}
 .uname{font-weight:700}
 .uname:hover{text-decoration:underline}
@@ -970,7 +977,7 @@ const rich = s => esc(s).replace(/#([\wáéíóúñü]+)/gi, '<a href="#descubri
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const blobUrl = id => typeof window.SERAFINE_BLOB === 'function' ? window.SERAFINE_BLOB(id) : '/_blob/' + id;
 const imgSrc = x => { x = String(x || ''); return /^(img\/|icon-\d+\.png$|data:image\/)/.test(x) ? x : blobUrl(x); };
-const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta de Claude';
+const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta';
 /* usuario: acepta mayúsculas, espacios, tildes y @, y lo deja en formato válido */
 const normHandle = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@+/, '').trim().replace(/\s+/g, '.').replace(/[^a-z0-9._]/g, '').replace(/\.{2,}/g, '.').slice(0, 30);
 const verMark = u => { if (!u) return ''; const d = `data-act="verinfo" data-u="${esc(u.id || '')}" role="img"`;
@@ -989,6 +996,7 @@ const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
 const fdate = ts => new Date(ts).toLocaleString('es', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 const av = (u, s=36, ring=null) => {
   const a = `<span class="av ${u.brand?'brandav':''}" style="--h:${+u.hue||0};width:${s}px;height:${s}px;font-size:${s*.44}px">${u.av ? `<img src="${esc(imgSrc(u.av))}" alt="">` : esc((String(u.n||'?').trim()[0]||'?').toUpperCase())}</span>`;
+  if (u.staff && (ring !== null || s >= 40)) return `<span class="ring staffring" style="--rs:${Math.max(9, Math.round(s * .2))}px" title="Equipo de Serafine">${a}</span>`;
   return ring === null ? a : `<span class="ring ${ring?'seen':''}">${a}</span>`;
 };
 const safeUrl = u => { u = String(u||'').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };
@@ -2320,12 +2328,12 @@ document.addEventListener('click', e => { if (e.target.closest('[data-act=demo]'
 async function boot(){
   bootScreen('Conectando con tu comunidad…');
   let db = null, usr = null;
-  try { [db, usr] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) {}
+  try { [db, usr] = await Promise.all([window.SERAFINE_RT.use('db'), window.SERAFINE_RT.use('user')]); } catch (e) {}
   const id = usr ? await usr.id() : null;
   if (!db || !id) { hideBoot(); render(); if (!S.reg) showGate(); return; }
   DB = db; USR = usr; MEID = id; LIVE = true;
   ADMIN = !!(await usr.canEdit());
-  try { AST = await claude.use('assets'); } catch (e) { AST = null; }
+  try { AST = await window.SERAFINE_RT.use('assets'); } catch (e) { AST = null; }
   const me = await usr.me();
   S.users = {}; S.posts = []; S.convos = []; S.myStories = []; S.fol = new Set(); S.subs = new Set(); S.applied = {};
   S.cols = {'General':[]}; S.hidden = new Set(); S.blocked = new Set(); S.seen = new Set(); S.readAt = 0; S.feed = 'para'; S.draft = newDraft();
@@ -2896,8 +2904,8 @@ async function exportData(){
       mensajes:S.convos.map(c => ({con:'@' + U(c.u).h, mensajes:c.m.map(x => ({mio:!!x.me, texto:x.t}))}))};
   }
   const name = 'serafine-mis-datos-' + now.slice(0, 10) + '.json', blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  // dentro de Claude, los archivos se entregan con la capacidad «downloads» (la persona confirma la descarga)
-  let dls = null; try { if (window.claude && typeof window.claude.use === 'function') dls = await window.claude.use('downloads'); } catch (e) {}
+  // en el entorno integrado, los archivos se entregan con la capacidad «downloads» (la persona confirma la descarga)
+  let dls = null; try { if (window.SERAFINE_RT && typeof window.SERAFINE_RT.use === 'function') dls = await window.SERAFINE_RT.use('downloads'); } catch (e) {}
   if (dls) { try { await dls.save({filename:name, data:blob}); toast('Tus datos se guardaron (' + name + ')'); }
     catch (e) { toast(e && e.code === 'declined' ? 'Descarga cancelada' : 'No se pudo descargar el archivo aquí.'); } return; }
   const native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform();
@@ -3270,9 +3278,9 @@ function logo3d(size, mode){
 applyTheme();
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.vanim').forEach(n => n.remove());
 document.querySelectorAll('[data-l3]').forEach(el => el.outerHTML = logo3d(+el.dataset.l3, el.dataset.mini ? 'mini' : ''));
-if (window.claude && typeof window.claude.use === 'function') boot();
+if (window.SERAFINE_RT && typeof window.SERAFINE_RT.use === 'function') boot();
 else { render(); if (!S.reg) showGate(); }
-try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|claudeusercontent/.test(location.hostname) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && true && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 setInterval(() => { if (S.posts.some(p => p.ts > Date.now() - 60e3 && p.ts <= Date.now() && p.u === 'yo') && currentView() === 'inicio' && ov.hidden) render(); }, 60e3);
 }
 </script>
