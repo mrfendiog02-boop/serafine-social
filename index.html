@@ -624,7 +624,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .legal{white-space:pre-line;font-size:15px;color:var(--ink)}
 .gate{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 .gate .card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 60px -30px rgb(120 30 70/.35)}
-.gate .brand{justify-content:center;flex-direction:column;gap:12px;text-align:center;margin-bottom:14px}
+.gate .brand{justify-content:center;flex-direction:column;gap:0;text-align:center;margin-bottom:14px}
 .gate .brand>svg{width:84px;height:84px}
 .gate .brand b{font-size:44px}
 .gate p.lead{text-align:center}
@@ -660,6 +660,8 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 @keyframes mdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.more span{animation:none}}
 /* ===== Logo 3D de Serafine ===== */
+.brand .sl{margin-right:-9px}
+.gate .brand .sl{margin:0 0 calc(var(--s)*-.055)}
 .sl{--s:120px;display:inline-block;width:var(--s);height:var(--s);flex:none;line-height:0;vertical-align:middle}
 .sl svg{width:100%;height:100%;overflow:visible}
 .sl-halo{transform-box:fill-box;transform-origin:center;animation:slHalo 3.2s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(255,200,90,.55))}
@@ -743,7 +745,7 @@ img{pointer-events:none}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#inicio" data-me><span data-l3="32" data-mini="1"></span><span><b>Serafine</b></span></a>
+  <a class="brand" href="#inicio" data-me><span data-l3="40" data-mini="1"></span><span><b>Serafine</b></span></a>
   <div style="display:flex">
     <a href="#mensajes" aria-label="Mensajes"><svg class="i"><use href="#i-chat"/></svg><span class="dot" data-mdot></span></a>
     <a href="#avisos" aria-label="Avisos"><svg class="i"><use href="#i-heart"/></svg><span class="dot" data-dot></span></a>
@@ -752,7 +754,7 @@ img{pointer-events:none}
 
 <div class="shell" id="shell">
   <nav class="side nav" aria-label="Principal">
-    <a class="brand" href="#inicio"><span data-l3="42" data-mini="1"></span><span><b>Serafine</b><small>social</small></span></a>
+    <a class="brand" href="#inicio"><span data-l3="54" data-mini="1"></span><span><b>Serafine</b><small>social</small></span></a>
     <a href="#inicio" data-nav="inicio"><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></a>
     <a href="#descubrir" data-nav="descubrir"><svg class="i"><use href="#i-search"/></svg><span>Descubrir</span></a>
     <a href="#reels" data-nav="reels"><svg class="i"><use href="#i-play"/></svg><span>Reels</span></a>
@@ -839,8 +841,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=eed98dbc"></script>
-<script src="auth.js?v=eed98dbc"></script>
+<script src="config.js?v=5b4575e7"></script>
+<script src="auth.js?v=5b4575e7"></script>
 <script>
 {
 /* =========================================================
@@ -1579,7 +1581,7 @@ const mediaKit = () => { const me = ME(), mine = S.posts.filter(p => p.u === 'yo
 /* registro con edad mínima (no se guarda la fecha de nacimiento) */
 function showGate(prefill){
   const g = $('#gate'); g.hidden = false;
-  g.innerHTML = `<div class="card"><div class="brand">${logo3d(120)}<span><b>Serafine</b><small>social</small></span></div>
+  g.innerHTML = `<div class="card"><div class="brand">${logo3d(144)}<span><b>Serafine</b><small>social</small></span></div>
     <p class="lead">Comparte tu mundo con estilo. Crea tu cuenta para empezar.</p>
     <form id="reg" novalidate><label class="field"><span>Nombre</span><input name="n" maxlength="40" required autocomplete="name" value="${esc(prefill || '')}"></label>
     <label class="field"><span>Usuario</span><input name="h" maxlength="40" placeholder="tu.usuario" autocapitalize="none" autocorrect="off" spellcheck="false" data-handle></label>
