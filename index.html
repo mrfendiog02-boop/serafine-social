@@ -181,7 +181,51 @@ svg.ver{width:16px;height:16px;color:var(--rose);flex:none;vertical-align:-2px}
 @keyframes stBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(.95)}45%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.staff,.staff::after,.staff::before,.staff .sk,.staff .hk{animation:none}}
 .phead h1 .staff{font-size:11px;padding:2px 10px 2px 8px;vertical-align:4px}
-svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.nota{filter:drop-shadow(0 0 2px rgba(185,140,255,.55))}svg.ver.mem{color:var(--rose)}
+svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.18) rotate(-8deg)}svg.ver.gold{color:#c9962b;filter:drop-shadow(0 0 2px rgba(233,184,78,.6))}svg.ver.nota{filter:drop-shadow(0 0 2px rgba(185,140,255,.6))}svg.ver.mem{color:var(--rose);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--rose) 45%,transparent))}
+/* --- flujo de verificación kawaii --- */
+.kw{position:relative;overflow:hidden}
+.kw .x{z-index:3}
+.kw-hero{position:relative;margin:-26px -26px 18px;padding:34px 26px 22px;text-align:center;background:radial-gradient(120% 90% at 10% 0%,#ffd6ea 0,transparent 55%),radial-gradient(120% 90% at 90% 10%,#dcd0ff 0,transparent 55%),radial-gradient(100% 80% at 50% 100%,#cdeeff 0,transparent 60%),#fff5fa;color:#3a1830}
+:root[data-theme=dark] .kw-hero{background:radial-gradient(120% 90% at 10% 0%,#5a2347 0,transparent 55%),radial-gradient(120% 90% at 90% 10%,#3b2c66 0,transparent 55%),radial-gradient(100% 80% at 50% 100%,#1d4054 0,transparent 60%),#1f1420;color:#fbeef3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kw-hero{background:radial-gradient(120% 90% at 10% 0%,#5a2347 0,transparent 55%),radial-gradient(120% 90% at 90% 10%,#3b2c66 0,transparent 55%),radial-gradient(100% 80% at 50% 100%,#1d4054 0,transparent 60%),#1f1420;color:#fbeef3}}
+.kw-hero h2{margin:8px 0 4px;font-size:26px}.kw-hero p{margin:0;opacity:.8}
+.kw-hero svg.ver{width:74px;height:74px;animation:kwPop .7s cubic-bezier(.2,1.6,.4,1) both,kwBob 3s ease-in-out .7s infinite}
+.kw-sp{position:absolute;pointer-events:none;font-size:14px;color:#ff8fc4;animation:kwTw 2.2s ease-in-out infinite}
+.kw-sp.b{color:#a98bff;font-size:11px;animation-delay:.5s}.kw-sp.c{color:#6cc8ff;font-size:16px;animation-delay:1s}.kw-sp.d{color:#ffc56b;font-size:12px;animation-delay:1.5s}
+.kw-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font-weight:700;font-size:13px;background:#fff;color:#c2397a;box-shadow:0 3px 12px rgba(255,120,180,.25);margin-top:10px}
+:root[data-theme=dark] .kw-pill{background:#2a1a26;color:#ff9ccc}
+.kw-cards{display:grid;gap:12px}
+.kw-card{position:relative;display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:18px;border-radius:22px;border:0;cursor:pointer;color:#3a1830;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(200,90,150,.12)}
+.kw-card:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 10px 26px rgba(200,90,150,.22)}
+.kw-card.mem{background:linear-gradient(135deg,#ffe3ef,#ffd9cf 60%,#fff1d9)}
+.kw-card.nota{background:linear-gradient(135deg,#efe3ff,#dcecff 55%,#ffe7f3)}
+.kw-card svg.ver{width:40px;height:40px;flex:none}
+.kw-card b{display:block;font-size:17px}.kw-card small{display:block;line-height:1.45;margin-top:4px;color:#6a4a5e}
+.kw-tag{position:absolute;top:-9px;right:14px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff7eb6,#b98cff);box-shadow:0 3px 10px rgba(185,140,255,.4)}
+.kw-card .price{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:#fff;font-weight:800;color:#c2397a;font-size:13px}
+.kw-perks{list-style:none;padding:0;margin:4px 0 18px;display:grid;gap:10px}
+.kw-perks li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--soft);font-weight:500}
+.kw-perks li span:first-child{font-size:20px;line-height:1}
+.kw-btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:14px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(100deg,#ff7eb6,#c79bff 40%,#7fd0ff 70%,#ff7eb6);background-size:250% 100%;animation:stGrad 4s linear infinite;box-shadow:0 6px 18px rgba(255,110,180,.4);transition:transform .15s}
+.kw-btn:hover{transform:translateY(-2px)}.kw-btn:active{transform:scale(.97)}.kw-btn[disabled]{filter:grayscale(.6);opacity:.55;cursor:not-allowed;animation:none}
+.kw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.kw-chips label{cursor:pointer}.kw-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.kw-chips span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;transition:all .15s}
+.kw-chips span:hover{border-color:#c79bff}
+.kw-chips input:checked+span{border-color:transparent;background:linear-gradient(135deg,#ffd6ea,#e3d6ff);color:#5a2a6e;box-shadow:0 4px 12px rgba(185,140,255,.35);transform:translateY(-1px)}
+.kw-chips input:focus-visible+span{outline:2px solid #b98cff;outline-offset:2px}
+.kw-reqs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:0;list-style:none}
+.kw-reqs li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.kw-reqs li.ok{background:#e4f6ec;color:#2f7a52}.kw-reqs li.no{background:#ffe8ee;color:#b42350}
+.kw-reqs li svg{width:14px;height:14px}
+.kw-note{font-size:12.5px;color:var(--mute);text-align:center;margin:12px 0 0}
+.kw-fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.kw-fx i{position:absolute;font-style:normal;font-size:22px;animation:kwFly 1.6s ease-out forwards}
+@keyframes kwPop{0%{transform:scale(0) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes kwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes kwTw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@keyframes kwFly{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.kw-hero svg.ver,.kw-sp,.kw-btn,.kw-fx i{animation:none}.kw-fx{display:none}}
 .vchoose{display:grid;gap:12px;margin:14px 0 4px}.vchoose button{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
 .vchoose button:hover{border-color:var(--rose)}.vchoose svg.ver{width:34px;height:34px;flex:none}.vchoose b{display:block;font-size:16px}.vchoose small{display:block;color:var(--mute);line-height:1.45;margin-top:3px}
 .vchoose .price{display:inline-block;margin-top:6px;font-weight:700;color:var(--rose)}
@@ -743,8 +787,8 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
-  <linearGradient id="vgOpal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset=".35" stop-color="#b98cff"/><stop offset=".68" stop-color="#6cc8ff"/><stop offset="1" stop-color="#ffc56b"/></linearGradient>
-  <linearGradient id="vgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d47a"/><stop offset=".5" stop-color="#c9962b"/><stop offset="1" stop-color="#e9b84e"/></linearGradient>
+  <linearGradient id="vgOpal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset=".35" stop-color="#b98cff"/><stop offset=".68" stop-color="#6cc8ff"/><stop offset="1" stop-color="#ffc56b"/><animateTransform class="vanim" attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="6s" repeatCount="indefinite"/></linearGradient>
+  <linearGradient id="vgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".45" stop-color="#c9962b"/><stop offset=".6" stop-color="#fff0c2"/><stop offset="1" stop-color="#d9a23e"/><animateTransform class="vanim" attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="8s" repeatCount="indefinite"/></linearGradient>
   <symbol id="i-vnot" viewBox="0 0 24 24"><path fill="url(#vgOpal)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-vgold" viewBox="0 0 24 24"><path fill="url(#vgGold)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-vmem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1606,10 +1650,10 @@ document.addEventListener('click', e => {
       const want = VT_OLD[(U(uid).vr || {}).type] || (U(uid).vr || {}).type;
       sheet([...VER_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + 'Verificar como ' + n.toLowerCase(), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
     case 'modverset': { const k = uidOf(uid), t = VER_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
-      modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); toast('Cuenta verificada como ' + vtLabel(t).toLowerCase()); break; }
+      modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); kawaiiBurst(); toast('✧ Cuenta verificada como ' + vtLabel(t).toLowerCase()); break; }
     case 'modmem': { const k = uidOf(uid), on = !U(uid).member; if (!on) { modWrite(m => { if (m.members) delete m.members[k]; }); hideOv(); toast('Membresía retirada'); break; }
       sheet([['Dar 1 mes de membresía','modmemset',`data-u="${uid}" data-d="31"`],['Dar 1 año de membresía','modmemset',`data-u="${uid}" data-d="366"`],['Dar membresía sin fecha de fin','modmemset',`data-u="${uid}" data-d="0"`]]); break; }
-    case 'modmemset': { const k = uidOf(uid), d = +b.dataset.d || 0; modWrite(m => { m.members = m.members || {}; m.members[k] = {since:Date.now(), until:d ? Date.now() + d * 864e5 : 0, by:'equipo'}; }); hideOv(); toast('Membresía activada para @' + U(uid).h); break; }
+    case 'modmemset': { const k = uidOf(uid), d = +b.dataset.d || 0; modWrite(m => { m.members = m.members || {}; m.members[k] = {since:Date.now(), until:d ? Date.now() + d * 864e5 : 0, by:'equipo'}; }); hideOv(); kawaiiBurst(); toast('💖 Membresía activada para @' + U(uid).h); break; }
     case 'modok': modWrite(m => { (m.handled = m.handled || {})[b.dataset.k] = Date.now(); }); toast('Listo'); break;
     case 'newcamp': campForm(); break;
     case 'delcamp': sheet([['Eliminar campaña','delcampok',`data-id="${id}"`,'danger']]); break;
@@ -1661,8 +1705,8 @@ document.addEventListener('click', e => {
       S.convos[i].m.push({me:true, t:'Hola, me postulé a «'+c.t+'». Aquí va mi media kit:\n\n'+mediaKit(), ts:Date.now()}); save(); render(); toast('Postulación enviada a ' + U(c.b).h); break; }
     case 'unapply': if (LIVE) { delete (MY.apps.items||{})[id]; putMy('apps'); rebuild(true); } else { delete S.applied[id]; save(); } render(); toast('Retiraste tu postulación'); break;
     case 'verify': { const md = b.dataset.m; if (!ov.hidden) hideOv(); verForm(md); break; }
-    case 'memdemo': S.set.member = true; ME().member = true; save(); hideOv(); toast('¡Ya eres miembro de Serafine Verificado! (demostración)'); render(); break;
-    case 'memwant': if (LIVE && MY.profile) { MY.profile.memReq = Date.now(); putMy('profile'); } hideOv(); toast('¡Listo! Te avisaremos cuando se abran los pagos.'); break;
+    case 'memdemo': S.set.member = true; ME().member = true; save(); hideOv(); kawaiiBurst(); toast('💖 ¡Ya eres miembro de Serafine Verificado! (demostración)'); render(); break;
+    case 'memwant': if (LIVE && MY.profile) { MY.profile.memReq = Date.now(); putMy('profile'); } hideOv(); kawaiiBurst(); toast('🌸 ¡Listo! Te avisaremos cuando se abran los pagos.'); break;
     case 'legal': { const g = $('#gate').hidden; openOv(`<div class="modal"><div class="in"><p class="legal">${esc(LEGAL[b.dataset.k])}</p><button class="btn block" data-act="${g?'close':'legalok'}">Entendido</button></div></div>`); ov.style.zIndex = 75; break; }
     case 'legalok': hideOv(); ov.style.zIndex = ''; break;
     case 'logout': S.reg = false; save(); showGate(); break;
@@ -2584,6 +2628,13 @@ const VER_TYPES = [['influencer','Influencer o creador'],['socialite','Socialit�
 const VT_OLD = {creador:'influencer', publica:'famoso'};
 const vtOf = u => { const t = VT_OLD[u && u.vtype] || (u && u.vtype); return VER_TYPES.some(v => v[0] === t) ? t : (accType(u) === 'marca' ? 'marca' : 'influencer'); };
 const vtLabel = k => (VER_TYPES.find(v => v[0] === (VT_OLD[k] || k)) || VER_TYPES[0])[1];
+const VT_EMOJI = {influencer:'✨', socialite:'🥂', periodista:'📰', deportista:'🏅', famoso:'🎤', politico:'🏛️', marca:'🛍️', organizacion:'🤝'};
+const kwSparks = () => `<span class="kw-sp" style="top:16px;left:22px">✦</span><span class="kw-sp b" style="top:30px;right:70px">✧</span><span class="kw-sp c" style="bottom:20px;left:46px">♡</span><span class="kw-sp d" style="bottom:28px;right:30px">✦</span><span class="kw-sp b" style="top:64px;left:30%">✧</span>`;
+function kawaiiBurst(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const fx = document.createElement('div'); fx.className = 'kw-fx'; const ch = ['♡','✦','✧','💖','🌸','⭐'];
+  fx.innerHTML = Array.from({length:22}, () => { const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+    return `<i style="left:50%;top:50%;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 60}px;--r:${(Math.random() * 80 - 40) | 0}deg;color:${['#ff7eb6','#b98cff','#6cc8ff','#ffc56b'][Math.random() * 4 | 0]};animation-delay:${Math.random() * .15}s">${ch[Math.random() * ch.length | 0]}</i>`; }).join('');
+  document.body.appendChild(fx); setTimeout(() => fx.remove(), 1900); }
 const MEMBER_PRICE = () => ((window.SERAFINE_CONFIG || {}).memberPrice) || '7,99 $ al mes';
 const MEMBER_LINK = () => { const l = String((window.SERAFINE_CONFIG || {}).memberLink || ''); return /^https:\/\/(buy|checkout)\.stripe\.com\//.test(l) ? l : ''; };
 const VER_REJECT = ['Falta información sobre quién eres','No pudimos confirmar tu identidad con el enlace','La cuenta todavía tiene muy poca actividad','El enlace no funciona o no parece tuyo'];
@@ -2627,34 +2678,38 @@ function verRow(){
   return `<div class="rowline"><div><b>Verificación por notoriedad</b><br><small class="note">${nt}</small></div>${nb}</div><div class="rowline"><div><b>Serafine Verificado (membresía)</b><br><small class="note">${mt}</small></div>${mb}</div>`;
 }
 function verForm(mode){
-  const me = ME();
-  if (!mode) return openOv(`<div class="modal"><div class="in"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><h2>Verificación en Serafine</h2>
-    <p class="lead">Hay dos formas de tener insignia. Elige la que va contigo.</p>
-    <div class="vchoose"><button data-act="verify" data-m="miembro"><svg class="ver mem"><use href="#i-vmem"/></svg><span><b>Serafine Verificado</b><small>Membresía de pago para cualquier persona o negocio. Insignia de miembro, protección contra suplantación y soporte prioritario.</small><span class="price">${esc(MEMBER_PRICE())}</span></span></button>
-    <button data-act="verify" data-m="nota"><svg class="ver nota"><use href="#i-vnot"/></svg><span><b>Verificación por notoriedad</b><small>Gratis, solo para cuentas de interés público: influencers, socialités, periodistas, deportistas, artistas, políticos, marcas y organizaciones. La revisa el equipo.</small></span></button></div>
-    <p class="note" style="margin:8px 0 0">La insignia de ópalo (notoriedad) y la dorada (marcas) no se pueden comprar.</p></div></div>`);
+  const me = ME(), close = `<button class="x" data-act="close" aria-label="Cerrar" style="background:rgba(255,255,255,.75);color:#3a1830">${ic('x')}</button>`;
+  if (!mode) return openOv(`<div class="modal kw"><div class="in">${close}
+    <div class="kw-hero">${kwSparks()}<svg class="ver nota"><use href="#i-vnot"/></svg><h2>Brilla con tu insignia ✧</h2><p>Hay dos formas de verificarte en Serafine</p></div>
+    <div class="kw-cards">
+      <button class="kw-card mem" data-act="verify" data-m="miembro"><span class="kw-tag">Para todos ♡</span><svg class="ver mem"><use href="#i-vmem"/></svg><span><b>Serafine Verificado</b><small>Tu insignia, protección contra suplantación y soporte prioritario. Para cualquier persona o negocio.</small><span class="price">${esc(MEMBER_PRICE())}</span></span></button>
+      <button class="kw-card nota" data-act="verify" data-m="nota"><span class="kw-tag">Gratis ✦</span><svg class="ver nota"><use href="#i-vnot"/></svg><span><b>Verificación por notoriedad</b><small>Para influencers, socialités, periodistas, deportistas, artistas, políticos y marcas. La revisa el equipo con cariño.</small></span></button>
+    </div>
+    <p class="kw-note">✧ El sello de ópalo y el dorado no se pueden comprar ✧</p></div></div>`);
   if (mode === 'miembro') { const m = memberState(), link = MEMBER_LINK(), ok = !!(me.n && (LIVE ? me.av : true));
-    return openOv(`<div class="modal"><div class="in"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button>
-      <p style="margin:0 0 6px"><svg class="ver huge mem"><use href="#i-vmem"/></svg></p><h2>Serafine Verificado</h2><p class="lead">${esc(MEMBER_PRICE())}. Cancela cuando quieras.</p>
-      <ul class="perks">${['Insignia de verificado junto a tu nombre en todo Serafine','Protección contra cuentas que se hagan pasar por ti','Soporte prioritario del equipo','Tu @usuario reservado mientras tengas la membresía'].map(t => `<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>
-      ${m.on ? `<p class="note">Tu membresía está activa${m.until ? ' hasta el ' + new Date(m.until).toLocaleDateString('es') : ''}.</p><button class="btn block ghost" data-act="close">Cerrar</button>`
-        : !ok ? `<p class="err">Antes de suscribirte, pon tu foto de perfil y tu nombre en «Editar perfil».</p>`
-        : link ? `<a class="btn block" href="${esc(link + (link.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(LIVE ? MEID : 'demo'))}" target="_blank" rel="noopener">Suscribirme</a><p class="note" style="margin-top:10px">El pago lo procesa Stripe de forma segura. La insignia aparece en cuanto se confirma el pago.</p>`
-        : !LIVE ? `<button class="btn block" data-act="memdemo">Activar (demostración)</button><p class="note" style="margin-top:10px">En la demostración no se cobra nada.</p>`
-        : m.req ? `<p class="note">Ya estás en la lista. Te avisaremos en cuanto se abran los pagos.</p>` : `<button class="btn block" data-act="memwant">Avísame cuando se abra</button><p class="note" style="margin-top:10px">Los pagos se activan muy pronto.</p>`}
-      <p class="note" style="margin-top:12px">La insignia de miembro confirma que la cuenta paga la membresía. No significa que sea una persona famosa ni que Serafine respalde lo que publica.</p></div></div>`); }
+    const perks = [['💖','Insignia de verificado junto a tu nombre'],['🛡️','Protección contra cuentas que se hagan pasar por ti'],['🌸','Soporte prioritario del equipo'],['⭐','Tu @usuario reservado para ti']];
+    return openOv(`<div class="modal kw"><div class="in">${close}
+      <div class="kw-hero">${kwSparks()}<svg class="ver mem"><use href="#i-vmem"/></svg><h2>Serafine Verificado</h2><p>Cancela cuando quieras</p><span class="kw-pill">♡ ${esc(MEMBER_PRICE())}</span></div>
+      <ul class="kw-perks">${perks.map(([e, t]) => `<li><span>${e}</span><span>${t}</span></li>`).join('')}</ul>
+      ${m.on ? `<p class="kw-note" style="font-size:15px;color:var(--ink)">💖 Tu membresía está activa${m.until ? ' hasta el ' + new Date(m.until).toLocaleDateString('es', {day:'numeric', month:'long'}) : ''} 💖</p>`
+        : !ok ? `<p class="err" style="text-align:center">Antes, pon tu foto de perfil y tu nombre en «Editar perfil» ♡</p>`
+        : link ? `<a class="kw-btn" href="${esc(link + (link.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(LIVE ? MEID : 'demo'))}" target="_blank" rel="noopener">Suscribirme ♡</a><p class="kw-note">El pago lo procesa Stripe de forma segura. Tu insignia aparece en cuanto se confirma.</p>`
+        : !LIVE ? `<button class="kw-btn" data-act="memdemo">Activar ✧ (demostración)</button><p class="kw-note">En la demostración no se cobra nada.</p>`
+        : m.req ? `<p class="kw-note" style="font-size:15px;color:var(--ink)">🌸 Ya estás en la lista. Te avisaremos en cuanto se abran los pagos.</p>` : `<button class="kw-btn" data-act="memwant">Avísame cuando se abra ♡</button><p class="kw-note">Los pagos se activan muy pronto.</p>`}
+      <p class="kw-note">La insignia de miembro confirma que la cuenta paga la membresía. No significa que sea famosa ni que Serafine respalde lo que publica.</p></div></div>`); }
   const reqs = verReqs(), ok = reqs.every(r => r[1]), cur = (VT_OLD[(me.vr || {}).type] || (me.vr || {}).type) || (accType(me) === 'marca' ? 'marca' : 'influencer');
-  openOv(`<div class="modal"><form id="verf" class="in" novalidate><h2>Verificación por notoriedad</h2>
-    <p class="lead">Para cuentas de interés público. Confirma que @${esc(me.h)} es la cuenta auténtica de quien dice ser. Es gratis y la revisa el equipo de Serafine.</p>
-    <p class="field" style="margin-bottom:6px"><span>Requisitos</span></p>
-    <ul class="reqs">${reqs.map(([n, y]) => `<li class="${y ? 'ok' : 'no'}">${ic(y ? 'check' : 'x')} ${n}</li>`).join('')}</ul>
-    ${ok ? '' : '<p class="note" style="margin:0 0 14px">Completa los requisitos que faltan desde «Editar perfil» o publicando, y vuelve aquí.</p>'}
-    <label class="field" style="margin-top:6px"><span>¿Qué eres?</span><select name="vt">${VER_TYPES.map(([k, n]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  openOv(`<div class="modal kw"><form id="verf" class="in" novalidate>${close}
+    <div class="kw-hero">${kwSparks()}<svg class="ver nota"><use href="#i-vnot"/></svg><h2>Verificación por notoriedad</h2><p>Gratis · la revisa el equipo de Serafine</p></div>
+    <ul class="kw-reqs">${reqs.map(([n, y]) => `<li class="${y ? 'ok' : 'no'}">${ic(y ? 'check' : 'x')} ${n}</li>`).join('')}</ul>
+    ${ok ? '' : '<p class="note" style="margin:-4px 0 14px">Completa lo que falta desde «Editar perfil» o publicando, y vuelve aquí ♡</p>'}
+    <p class="field" style="margin:0"><span>¿Qué eres?</span></p>
+    <div class="kw-chips" role="radiogroup" aria-label="Categoría">${VER_TYPES.map(([k, n]) => `<label><input type="radio" name="vt" value="${k}" ${k === cur ? 'checked' : ''}><span>${VT_EMOJI[k] || '✦'} ${n}</span></label>`).join('')}</div>
     <label class="field"><span>Enlace que demuestre quién eres</span><input name="link" inputmode="url" maxlength="200" placeholder="https://tu-web.com, una red social oficial o tu ficha"></label>
-    <label class="field"><span>Enlaces de prensa o apariciones públicas (opcional)</span><input name="link2" inputmode="url" maxlength="200" placeholder="https://un-periódico.com/noticia-sobre-ti"></label>
-    <label class="field"><span>Cuéntanos por qué tu cuenta es de interés público</span><textarea name="why" maxlength="300" placeholder="Ej.: soy periodista deportiva en un diario nacional desde 2019."></textarea></label>
+    <label class="field"><span>Prensa o apariciones públicas (opcional)</span><input name="link2" inputmode="url" maxlength="200" placeholder="https://un-periódico.com/noticia-sobre-ti"></label>
+    <label class="field"><span>¿Por qué tu cuenta es de interés público?</span><textarea name="why" maxlength="300" placeholder="Ej.: soy periodista deportiva en un diario nacional desde 2019."></textarea></label>
     <p class="err" id="vererr" hidden></p>
-    <div style="display:flex;gap:10px"><button class="btn" style="flex:1" ${ok ? '' : 'disabled'}>Enviar solicitud</button><button type="button" class="btn ghost" data-act="close">Cancelar</button></div></form></div>`);
+    <button class="kw-btn" ${ok ? '' : 'disabled'}>Enviar solicitud ✧</button>
+    <p class="kw-note">La insignia no significa que Serafine respalde lo que publicas.</p></form></div>`);
 }
 function verSubmit(f){
   const err = $('#vererr'), fd = new FormData(f), link = safeUrl(fd.get('link')), why = String(fd.get('why') || '').trim();
@@ -2665,19 +2720,21 @@ function verSubmit(f){
   const vr = {type:vt, link, link2, why:why.slice(0, 300), ts:Date.now()};
   if (LIVE) { MY.profile.vr = vr; MY.profile.verReq = vr.ts; putMy('profile'); rebuild(true); }
   else { S.set.verify = {...vr, st:'pendiente'}; save(); }
-  closeOv(); toast('Solicitud enviada. La revisaremos pronto.');
+  closeOv(); kawaiiBurst(); toast('✧ ¡Solicitud enviada! La revisaremos con cariño ♡');
 }
 function verInfo(uid){
-  const u = U(uid), me = ME();
+  const u = U(uid), me = ME(), close = `<button class="x" data-act="close" aria-label="Cerrar" style="background:rgba(255,255,255,.75);color:#3a1830">${ic('x')}</button>`;
   if (u.ver) { const t = vtOf(u), gold = t === 'marca' || t === 'organizacion';
-    return openOv(`<div class="modal"><div class="in" style="text-align:center"><svg class="ver huge ${gold ? 'gold' : 'nota'}"><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg>
-      <h2>Verificado por notoriedad</h2><p style="margin:0 0 10px"><span class="pill">${esc(vtLabel(t))}</span></p><p class="lead">El equipo de Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} y que es de interés público. Esta insignia no se puede comprar.</p>
-      <p class="note">La insignia no significa que Serafine respalde lo que publica.</p>
-      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.ver && !me.member ? '<button class="btn" data-act="verify">Verificar mi cuenta</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`); }
-  openOv(`<div class="modal"><div class="in" style="text-align:center"><svg class="ver huge mem"><use href="#i-vmem"/></svg>
-    <h2>Miembro de Serafine Verificado</h2><p class="lead"><b>@${esc(u.h)}</b> tiene la membresía Serafine Verificado. Su cuenta está protegida contra suplantaciones y tiene soporte prioritario.</p>
-    <p class="note">La insignia de miembro no significa que sea una persona famosa ni que Serafine respalde lo que publica.</p>
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.member && !me.ver ? '<button class="btn" data-act="verify" data-m="miembro">Hazte miembro</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`);
+    return openOv(`<div class="modal kw"><div class="in" style="text-align:center">${close}
+      <div class="kw-hero">${kwSparks()}<svg class="ver ${gold ? 'gold' : 'nota'}"><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg><h2>Verificado por notoriedad</h2><span class="kw-pill">${VT_EMOJI[t] || '✦'} ${esc(vtLabel(t))}</span></div>
+      <p class="lead">El equipo de Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} y que es de interés público.</p>
+      <p class="kw-note">✧ Esta insignia no se puede comprar · no significa que Serafine respalde lo que publica ✧</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.ver && !me.member ? '<button class="btn" data-act="verify">Verificar mi cuenta ✧</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`); }
+  openOv(`<div class="modal kw"><div class="in" style="text-align:center">${close}
+    <div class="kw-hero">${kwSparks()}<svg class="ver mem"><use href="#i-vmem"/></svg><h2>Miembro de Serafine Verificado</h2><span class="kw-pill">💖 Membresía</span></div>
+    <p class="lead"><b>@${esc(u.h)}</b> tiene la membresía Serafine Verificado: su cuenta está protegida contra suplantaciones y tiene soporte prioritario.</p>
+    <p class="kw-note">La insignia de miembro no significa que sea una persona famosa ni que Serafine respalde lo que publica.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.member && !me.ver ? '<button class="btn" data-act="verify" data-m="miembro">Hazte miembro ♡</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -3181,6 +3238,7 @@ function logo3d(size, mode){
    10. ARRANQUE
    ========================================================= */
 applyTheme();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.vanim').forEach(n => n.remove());
 document.querySelectorAll('[data-l3]').forEach(el => el.outerHTML = logo3d(+el.dataset.l3, el.dataset.mini ? 'mini' : ''));
 if (window.claude && typeof window.claude.use === 'function') boot();
 else { render(); if (!S.reg) showGate(); }
