@@ -748,6 +748,23 @@ a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.pop.go,.kb{animation:none}*{scroll-behavior:auto!important}}
+.backl{display:inline-block;margin-bottom:8px;color:var(--mute);font-weight:600;font-size:14px}
+.actsec{padding-bottom:6px}
+.setrow{display:flex;align-items:center;gap:14px;padding:12px 10px;margin:0 -10px;border-radius:18px;transition:background .15s}
+.setrow:hover{background:var(--soft)}
+.sri{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,#ffb8a6 30%,var(--card)),color-mix(in srgb,#c3a4ff 30%,var(--card)));color:color-mix(in srgb,#8b6dff 70%,var(--ink))}
+.sri svg{width:20px;height:20px}
+.srt{flex:1;min-width:0;line-height:1.3}.srt b{display:block;font-size:15.5px}.srt small{color:var(--mute);font-size:13px}
+.setrow em{font-style:normal;font-weight:700;color:var(--mute);font-size:14px}
+.src{font-size:24px;color:var(--mute);line-height:1}
+.arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arch-it{display:flex;flex-direction:column;gap:7px}.arch-it .cell{aspect-ratio:4/5;border-radius:16px;overflow:hidden}
+.arch-it .pill{font-size:12px;padding:7px 10px}
+.arch-grid.st{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.arch-st{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--soft)}
+.arch-st img,.arch-st>span:not(.arch-date){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch-date{position:absolute;z-index:1;top:8px;left:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#2b1830;font:800 11px system-ui}
+.arch-st small{position:absolute;z-index:1;left:8px;right:8px;bottom:8px;color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 /* ===== Directos ===== */
 .livepill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);color:#fff;font:800 10.5px/1.3 var(--sans,system-ui);letter-spacing:.09em;box-shadow:0 4px 14px rgba(255,95,143,.35);white-space:nowrap}
 .livepill::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:livePulse 1.2s ease-in-out infinite}
@@ -960,8 +977,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=b02dd28f"></script>
-<script src="auth.js?v=b02dd28f"></script>
+<script src="config.js?v=92746814"></script>
+<script src="auth.js?v=92746814"></script>
 <script>
 {
 /* =========================================================
@@ -1107,7 +1124,7 @@ const U = id => S.users[id] || S.users.yo;
 const ME = () => S.users.yo;
 const isSaved = id => Object.values(S.cols).some(a => a.includes(id));
 const canSee = p => p.u === 'yo' || !p.excl || S.subs.has(p.u);
-const visible = p => !p.modHidden && !S.hidden.has(p.id) && !S.blocked.has(p.u) && p.ts <= Date.now() && canView(p.u);
+const visible = p => !p.arch && !p.modHidden && !S.hidden.has(p.id) && !S.blocked.has(p.u) && p.ts <= Date.now() && canView(p.u);
 
 /* =========================================================
    3. UTILIDADES
@@ -1395,7 +1412,7 @@ const VIEWS = {
   },
   perfil(){
     const id = S.pu && S.users[S.pu] ? S.pu : 'yo', me = id === 'yo', u = U(id), locked = !me && !canView(id);
-    const all = S.posts.filter(p => p.u === id && (me || visible(p))).sort((a,b) => b.ts-a.ts);
+    const all = S.posts.filter(p => p.u === id && !p.arch && (me || visible(p))).sort((a,b) => b.ts-a.ts);
     const posts = all.filter(p => p.type === 'post' && p.ts <= Date.now()), reels = all.filter(p => p.type === 'reel');
     const sched = me ? all.filter(p => p.ts > Date.now()) : [], excl = posts.filter(p => p.excl);
     const tabs = me ? [['posts','grid','Publicaciones'],['reels','play','Reels'],['saved','save','Guardados'],['sched','clock','Programadas']]
@@ -1424,7 +1441,7 @@ const VIEWS = {
         ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener noreferrer">${ic('link')} ${esc(l.t || new URL(safeUrl(l.u)).hostname)}</a>`).join('')}</div>` : ''}</div>
       ${!me && u.price && !u.brand ? `<div class="subbox"><div><b>Comunidad de ${esc(u.n.split(' ')[0])}</b><p class="note" style="margin:2px 0 0">Contenido exclusivo para su comunidad. Por ahora no se cobra nada: los pagos se activan con el servidor propio.</p></div><button class="btn ${S.subs.has(id)?'ghost':''}" data-act="sub" data-u="${id}">${S.subs.has(id) ? 'Suscrito' : 'Suscribirme · '+money(u.price)+'/mes'}</button></div>` : ''}
       <div class="pad"><div class="stats">
-        <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? S.posts.filter(p => p.u === id && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
+        <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? S.posts.filter(p => p.u === id && !p.arch && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
         <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="followers"><span class="si">${ic('heart')}</span><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></button>
         <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).length : num(200 + u.hue)}</b><small>seguidos</small></button>
         <div class="stat"><span class="si">${ic('spark')}</span><b>${num(likes)}</b><small>Me gusta</small></div>
@@ -1465,6 +1482,7 @@ const VIEWS = {
     const s = S.set, sw = (id, on, t) => `<label class="switch"><span>${t}</span><input type="checkbox" data-set="${id}" ${on?'checked':''}></label>`;
     const blocked = [...S.blocked].map(U);
     return `<div class="set"><h1>Ajustes</h1><p class="lead">Tu cuenta, tu privacidad y tu experiencia.</p>
+      ${actSection()}
       <section><h2>Apariencia</h2><div class="radio" role="radiogroup" aria-label="Tema">${[['sistema','Sistema'],['light','Claro'],['dark','Oscuro']].map(([v,n]) => `<label><input type="radio" name="theme" value="${v}" ${s.theme===v?'checked':''}><span>${n}</span></label>`).join('')}</div>${accPicker()}
         ${sw('pmusic', s.pmusic !== false, 'Reproducir la música de los perfiles al entrar')}</section>
       <section><h2>Privacidad y seguridad</h2>
@@ -1787,7 +1805,7 @@ document.addEventListener('click', e => {
     case 'prof': e.preventDefault(); goProfile(uid); break;
     case 'open': openPost(id); break;
     case 'menu': { const p = P(id), own = p.u === 'yo';
-      sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],['Copiar enlace','copylink'],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
+      sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],[P(id) && P(id).arch ? 'Mostrar en el perfil' : 'Archivar','archpost',`data-id="${id}"`],['Copiar enlace','copylink'],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
         : [['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink'],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
     case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
     case 'delask': sheet([['Eliminar definitivamente','delpost',`data-id="${id}"`,'danger']]); break;
@@ -2117,7 +2135,7 @@ function put(path, data){
 }
 function putMy(k){ dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k]); }
 let pvt = null;
-function savePrivate(){ clearTimeout(pvt); pvt = setTimeout(() => put('data/users/' + MEID + '/state', {blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}}), 700); }
+function savePrivate(){ clearTimeout(pvt); pvt = setTimeout(() => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}}), 700); }
 function modWrite(fn){ const m = clone(R.mod); fn(m); R.mod = m; put('mod/state', m); rebuild(); }
 
 /* archivos */
@@ -2165,7 +2183,7 @@ function rebuild(quiet){
       list.push({id:pid, type:x.type === 'reel' ? 'reel' : 'post', u:idOf(u), m:(Array.isArray(x.m) && x.m.length ? x.m : [{s:1}]).slice(0, 10).map(cleanMedia), f:okFilter(x.f),
         cap:str(x.cap, 2200), cat:str(x.cat, 40), loc:str(x.loc, 60), ad:!!x.ad, excl:!!x.excl, audio:str(x.audio, 60),
         tags:(Array.isArray(x.tags) ? x.tags : []).map(idOf).filter(t => users[t]), ts:+x.ts || 0,
-        alt:str(x.alt, 200), ed:+x.ed || 0,
+        alt:str(x.alt, 200), ed:+x.ed || 0, arch:+x.arch || 0,
         likes:lk.length, liked:!!(MY.acts.likes || {})[pid], likers:lk.map(l => idOf(l[0])), c:(cm[pid] || []).filter(c => !((x.hc || {})[c.id])).sort((a, b) => a.ts - b.ts),
         modHidden:!!hid[pid] || (!!susp[u] && u !== MEID) || (Array.isArray(x.m) && x.m.some(it => it && (bad[it.a] || bad[it.v])))}); }); });
   S.posts = list;
@@ -2437,6 +2455,8 @@ async function livePublishStory(s, btn, review){
   if (btn) { btn.disabled = true; btn.textContent = 'Subiendo…'; }
   let m = {s:s.s};
   if (s.img) { const a = await upload(await imgBlob(s.img)); if (!a) { if (btn) { btn.disabled = false; btn.textContent = 'Compartir historia'; } return; } m = {a}; }
+  const gone = Object.entries(MY.stories.items || {}).filter(([, x]) => x && Date.now() - x.ts >= 24*H);
+  if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
   const items = Object.fromEntries(Object.entries(MY.stories.items || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H));
   items[uid36()] = {m, txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ts:Date.now()};
   MY.stories.items = items; putMy('stories'); if (review) autoFlag(null, 'Revisión automática de una historia: posible contenido sensible'); rebuild(true);
@@ -2486,6 +2506,7 @@ async function boot(){
     const snap = await Promise.race([DB.doc('data/users/' + MEID + '/state').get(), new Promise((_, rj) => setTimeout(() => rj(0), 8000))]);
     if (snap && snap.exists) { const d = snap.data() || {};
       S.blocked = new Set(d.blocked || []); S.hidden = new Set(d.hidden || []); S.seen = new Set(d.seen || []); S.readAt = +d.readAt || 0; S.dmRead = (d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {};
+      S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : [];
       if (d.cols && typeof d.cols === 'object') S.cols = clone(d.cols); if (!S.cols.General) S.cols.General = [];
       if (d.set && typeof d.set === 'object') S.set = {...S.set, ...d.set, n:{...S.set.n, ...(d.set.n || {})}}; applyTheme(); }
   } catch (e) {}
@@ -3833,6 +3854,51 @@ document.addEventListener('submit', e => {
 }, true);
 document.addEventListener('dblclick', e => { if (e.target.closest('.dir-stage')) dirSendHeart(); });
 window.addEventListener('pagehide', () => { if (DIR.host && DIR.live) { if (DIR.room) DIR.room.send({t:'end'}); if (DIR.lobby) DIR.lobby.announce({live:false}); } else if (DIR.room) DIR.room.send({t:'leave'}); });
+
+/* =========================================================
+   GUARDADO Y ARCHIVO
+   ========================================================= */
+function archToggle(id){
+  const p = P(id); if (!p || p.u !== 'yo') return;
+  const on = !p.arch;
+  if (LIVE) { const it = (MY.posts.items || {})[id]; if (!it) return; if (on) it.arch = Date.now(); else delete it.arch; putMy('posts'); rebuild(true); }
+  else { p.arch = on ? Date.now() : 0; save(); }
+  if (!ov.hidden) hideOv(); render();
+  toast(on ? 'Publicación archivada: ya no sale en tu perfil y solo tú la ves en Archivo' : 'La publicación vuelve a tu perfil ♡');
+}
+function archStories(){
+  if (LIVE) return (S.archS || []).map(x => ({...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0})).sort((a, b) => b.ts - a.ts);
+  return S.myStories.filter(s => Date.now() - s.ts >= 24*H).sort((a, b) => b.ts - a.ts);
+}
+const archEmpty = (b, t) => `<div class="dir-empty"><b>${b}</b><small>${t}</small></div>`;
+const savedCount = () => new Set(Object.values(S.cols).flat()).size;
+VIEWS.archivo = function(){
+  const t = S.archTab || 'posts';
+  const posts = S.posts.filter(p => p.u === 'yo' && p.arch).sort((a, b) => b.arch - a.arch), sts = archStories();
+  const fecha = ts => new Date(ts).toLocaleDateString('es', {day:'numeric', month:'short', year:'numeric'});
+  const body = t === 'posts'
+    ? (posts.length ? `<div class="arch-grid">${posts.map(p => `<div class="arch-it"><button class="cell" data-act="open" data-id="${p.id}" aria-label="Abrir publicación archivada">${one(p.m[0], p.f, true)}</button><button class="pill yes" data-act="archpost" data-id="${p.id}">Mostrar en el perfil</button></div>`).join('')}</div>`
+      : archEmpty('Aún no has archivado publicaciones', 'En el menú ··· de cualquiera de tus publicaciones elige «Archivar». Desaparece de tu perfil sin borrarse y la recuperas cuando quieras.'))
+    : (sts.length ? `<div class="arch-grid st">${sts.map(s => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}</div>`).join('')}</div>`
+      : archEmpty('Tu archivo de historias está vacío', 'Cuando tus historias cumplen 24 horas se guardan aquí solas, para que no pierdas ningún recuerdo.'));
+  return `<div class="wrap"><div class="pad"><a class="backl" href="#ajustes">‹ Configuración y actividad</a><h1>Archivo</h1><p class="lead">🔒 Solo tú puedes ver lo que hay en tu archivo.</p>
+    <div class="seg" role="tablist" style="max-width:440px;margin:0 0 18px"><button role="tab" class="${t === 'posts' ? 'on' : ''}" data-act="archtab" data-t="posts">Publicaciones · ${posts.length}</button><button role="tab" class="${t === 'stories' ? 'on' : ''}" data-act="archtab" data-t="stories">Historias · ${sts.length}</button></div>
+    ${body}</div></div>`;
+};
+VIEWS.guardado = function(){ S.pu = null; S.tab = 'saved'; S.colOpen = null; setTimeout(() => location.replace('#perfil'), 0); return ''; };
+function actSection(){
+  const arch = S.posts.filter(p => p.u === 'yo' && p.arch).length + archStories().length;
+  const row = (href, icon, t, d, n) => `<a class="setrow" href="${href}"><span class="sri">${ic(icon)}</span><span class="srt"><b>${t}</b><small>${d}</small></span>${n ? `<em>${n}</em>` : ''}<span class="src">›</span></a>`;
+  return `<section class="actsec"><h2>Tu actividad</h2>
+    ${row('#guardado', 'save', 'Guardado', 'Lo que guardaste para ver luego, ordenado en colecciones', savedCount())}
+    ${row('#archivo', 'clock', 'Archivo', 'Publicaciones archivadas e historias pasadas · solo tú las ves', arch)}
+    ${row('#directo', 'live', 'Directos', 'Empieza un directo o mira quién está en vivo', '')}</section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="archpost"],[data-act="archtab"]'); if (!b) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (b.dataset.act === 'archpost') archToggle(b.dataset.id); else { S.archTab = b.dataset.t; render(); }
+}, true);
 
 /* Logo de Serafine: la «S con halo» animada y sin fondo. logo3d(tamaño en px, 'mini' para tamaños pequeños) devuelve el HTML. */
 let LOGO_N = 0;
