@@ -436,6 +436,18 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .set section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
 .set h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:22px;margin:0 0 12px}
 .radio{display:flex;gap:8px;flex-wrap:wrap}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin:14px 0 6px}
+.accs label{display:grid;justify-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--mute);text-align:center;line-height:1.2}
+.accs input{position:absolute;opacity:0;width:1px;height:1px}
+.accs i{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.accs label:hover i{transform:scale(1.08)}
+.accs input:checked+i{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.accs input:checked~b{color:var(--ink);font-weight:700}
+.accs input:focus-visible+i{outline:2px solid var(--ink);outline-offset:4px}
+.accs b{font-weight:500}
+.accs .own i{background:conic-gradient(#f0645a,#f07a1a,#c9952b,#1f9d6a,#0fa3a3,#2b8fd6,#8b6bd9,#d62fa4,#f0645a);display:grid;place-items:center}
+.accs .own i span{width:18px;height:18px;border-radius:50%;background:var(--c);border:2px solid #fff}
+.accs .own input[type=color]{position:absolute;opacity:0;width:1px;height:1px}
 .radio label{flex:1;min-width:100px}
 .radio input{position:absolute;opacity:0}
 .radio span{display:grid;place-items:center;min-height:44px;border-radius:14px;border:1px solid var(--line);font-weight:600;cursor:pointer}
@@ -453,7 +465,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .frames .thumb button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;display:grid;place-items:center;z-index:1}
 .frames .thumb button svg.i{width:14px;height:14px;stroke-width:2.4}
 .drop{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.pfmedia{margin:4px 0 20px}.pfcov{position:relative;height:120px;border-radius:14px;overflow:hidden;background:var(--soft)}.pfcov>svg,.pfcov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(20,10,16,.62);color:#fff;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}.pfbtn svg{width:16px;height:16px}.pfav{position:relative;width:88px;margin:-44px 0 0 16px}.pfav>.av{border:4px solid var(--card)}.pfcam{position:absolute;right:-2px;bottom:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent,#e0497a);color:#fff;border:3px solid var(--card);cursor:pointer}.pfcam svg{width:15px;height:15px}.pfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pfacts label{cursor:pointer}
+.pfmedia{margin:4px 0 20px}.pfcov{position:relative;height:120px;border-radius:14px;overflow:hidden;background:var(--soft)}.pfcov>svg,.pfcov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(20,10,16,.62);color:#fff;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}.pfbtn svg{width:16px;height:16px}.pfav{position:relative;width:88px;margin:-44px 0 0 16px}.pfav>.av{border:4px solid var(--card)}.pfcam{position:absolute;right:-2px;bottom:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent,var(--rose));color:#fff;border:3px solid var(--card);cursor:pointer}.pfcam svg{width:15px;height:15px}.pfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pfacts label{cursor:pointer}
 .filters{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
 .fl{flex:none;width:72px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
 .fl .thumb{width:64px;height:80px;border:2px solid transparent;border-radius:12px}
@@ -465,7 +477,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .poll b{display:block;margin-bottom:10px;font-size:16px}
 .poll .opts{display:grid;gap:8px}
 .poll button,.poll .res{position:relative;min-height:44px;border-radius:12px;background:#fdeef2;font-weight:700;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#2a0f1e}
-.poll .res i{position:absolute;inset:0 auto 0 0;background:#f7c1d1}
+.poll .res i{position:absolute;inset:0 auto 0 0;background:var(--rose2)}
 .poll .res span{position:relative}
 
 /* ===== Capas ===== */
@@ -804,7 +816,7 @@ const S = {
   cols: {'General':[], 'Ideas de looks':['s1','s10'], 'Viajes pendientes':['s0','s11']},
   convos: CONVOS.map(c => ({u:c.u, box:c.box, read:c.box!=='marcas', m:c.m.map(([me,t,h]) => ({me:!!me, t, ts:NOW-h*H}))})),
   myStories: [], applied: {}, readAt:0, colab:null,
-  set:{theme:'sistema', filter:true, priv:false, price:3.99, verify:null, n:{likes:true, comments:true, dms:true, colabs:true}},
+  set:{theme:'sistema', acc:'rosa', accC:'#e0487a', filter:true, priv:false, price:3.99, verify:null, n:{likes:true, comments:true, dms:true, colabs:true}},
   reg:false,
   /* estado de la interfaz (no se guarda) */
   tt:{cat:'Moda', topic:'', sel:new Set()}, calM:0, ptype:'todos', q:'', cat:'Todo', tab:'posts', feed:'para', box:'principal', chat:null, pu:null, ctab:'todas', colOpen:null, open:new Set(), showHid:new Set(), muted:true, blobs:{}, draft:newDraft()
@@ -859,7 +871,23 @@ const safeUrl = u => { u = String(u||'').trim(); if (!u) return ''; if (!/^https
 let tt;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
 function copy(text, ok){ try { navigator.clipboard.writeText(text).then(() => toast(ok), () => toast('No se pudo copiar')); } catch (e) { toast('No se pudo copiar'); } }
-function applyTheme(){ const r = document.documentElement; if (S.set.theme === 'sistema') r.removeAttribute('data-theme'); else r.dataset.theme = S.set.theme; }
+const ACCENTS = [['rosa','Rosa','#e0487a'],['coral','Coral','#ef5f57'],['cereza','Cereza','#c81e4a'],['naranja','Naranja','#ea6f12'],['dorado','Dorado','#c48a1c'],['oliva','Oliva','#6b8a24'],
+  ['esmeralda','Esmeralda','#17936a'],['turquesa','Turquesa','#0b9aa0'],['cielo','Cielo','#2386d0'],['indigo','Índigo','#4a52d4'],['lavanda','Lavanda','#8a68d8'],['violeta','Violeta','#9a30c6'],
+  ['fucsia','Fucsia','#d22a9e'],['cafe','Café','#8a5636'],['grafito','Grafito','#4b505c']];
+const okHex = h => /^#[0-9a-f]{6}$/i.test(String(h || ''));
+const accHex = () => S.set.acc === 'propio' && okHex(S.set.accC) ? S.set.accC : ((ACCENTS.find(a => a[0] === S.set.acc) || ACCENTS[0])[2]);
+function applyTheme(){ const r = document.documentElement; if (S.set.theme === 'sistema') r.removeAttribute('data-theme'); else r.dataset.theme = S.set.theme;
+  const x = accHex(), st = r.style, mix = (p, c) => `color-mix(in srgb, ${x} ${p}%, ${c})`;
+  const vars = ['--rose','--rose2','--bg','--card','--ink','--mute','--line','--soft'];
+  if (x.toLowerCase() === '#e0487a') vars.forEach(v => st.removeProperty(v));
+  else { st.setProperty('--rose', x); st.setProperty('--rose2', `light-dark(${mix(32,'#fff')}, ${mix(45,'#000')})`);
+    st.setProperty('--bg', `light-dark(${mix(4,'#fff')}, ${mix(7,'#0c0a0b')})`); st.setProperty('--card', `light-dark(#fff, ${mix(9,'#141113')})`);
+    st.setProperty('--ink', `light-dark(${mix(18,'#151215')}, ${mix(7,'#fbf8fa')})`); st.setProperty('--mute', `light-dark(${mix(22,'#6e6870')}, ${mix(18,'#b6afb4')})`);
+    st.setProperty('--line', `light-dark(${mix(14,'#fff')}, ${mix(22,'#1a161a')})`); st.setProperty('--soft', `light-dark(${mix(9,'#fff')}, ${mix(16,'#151215')})`); }
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = x; }
+function accPicker(){ const cur = S.set.acc || 'rosa', own = okHex(S.set.accC) ? S.set.accC : '#e0487a';
+  return `<p class="note" style="margin:18px 0 0">Color de Serafine</p><div class="accs" role="radiogroup" aria-label="Color de acento">${ACCENTS.map(([k, n, h]) => `<label style="--c:${h}"><input type="radio" name="acc" value="${k}" ${cur === k ? 'checked' : ''}><i></i><b>${n}</b></label>`).join('')}
+    <label class="own" style="--c:${own}" title="Elige cualquier color"><input type="radio" name="acc" value="propio" ${cur === 'propio' ? 'checked' : ''}><i><span></span></i><b>Personalizado</b><input type="color" id="acccol" value="${own}" aria-label="Elegir color personalizado"></label></div>`; }
 
 /* =========================================================
    4. ILUSTRACIONES (arcos, paisajes y flores en tonos empolvados)
@@ -1149,7 +1177,7 @@ const VIEWS = {
     const s = S.set, sw = (id, on, t) => `<label class="switch"><span>${t}</span><input type="checkbox" data-set="${id}" ${on?'checked':''}></label>`;
     const blocked = [...S.blocked].map(U);
     return `<div class="set"><h1>Ajustes</h1><p class="lead">Tu cuenta, tu privacidad y tu experiencia.</p>
-      <section><h2>Apariencia</h2><div class="radio" role="radiogroup" aria-label="Tema">${[['sistema','Sistema'],['light','Claro'],['dark','Oscuro']].map(([v,n]) => `<label><input type="radio" name="theme" value="${v}" ${s.theme===v?'checked':''}><span>${n}</span></label>`).join('')}</div>
+      <section><h2>Apariencia</h2><div class="radio" role="radiogroup" aria-label="Tema">${[['sistema','Sistema'],['light','Claro'],['dark','Oscuro']].map(([v,n]) => `<label><input type="radio" name="theme" value="${v}" ${s.theme===v?'checked':''}><span>${n}</span></label>`).join('')}</div>${accPicker()}
         ${sw('pmusic', s.pmusic !== false, 'Reproducir la música de los perfiles al entrar')}</section>
       <section><h2>Privacidad y seguridad</h2>
         ${sw('filter', s.filter, 'Ocultar comentarios ofensivos')}${sw('priv', isPrivMe(), 'Cuenta privada: solo tus seguidores aprobados ven tus publicaciones, reels e historias')}
@@ -1213,11 +1241,11 @@ function drawChart(){
   const x = i => L + i*(W-L-R)/(SER.length-1), y = v => T + (hi-v)/(hi-lo)*(Hh-T-B);
   const line = SER.map((v,i) => (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
   const ticks = W < 520 ? [] : [...new Set([mn, Math.round((mn+mx)/2), mx])];
-  s.innerHTML = `<defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0487a" stop-opacity=".28"/><stop offset="1" stop-color="#e0487a" stop-opacity="0"/></linearGradient></defs>
+  s.innerHTML = `<defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--rose)" stop-opacity="0"/></linearGradient></defs>
     ${ticks.map(v => `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${num(Math.round(v))}</text>`).join('')}
     <path d="${line} L${x(SER.length-1)} ${Hh-B} L${x(0)} ${Hh-B}Z" fill="url(#cf)"/>
-    <path d="${line}" fill="none" stroke="#e0487a" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="${x(SER.length-1)}" cy="${y(SER[SER.length-1])}" r="5" fill="#e0487a" stroke="var(--card)" stroke-width="2"/>
+    <path d="${line}" fill="none" style="stroke:var(--rose)" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="${x(SER.length-1)}" cy="${y(SER[SER.length-1])}" r="5" style="fill:var(--rose);stroke:var(--card)" stroke-width="2"/>
     <text x="${L}" y="${Hh-6}" font-size="12" fill="var(--mute)">hace 30 días</text><text x="${W-R}" y="${Hh-6}" font-size="12" fill="var(--mute)" text-anchor="end">hoy</text>`;
 }
 function badges(){
@@ -1598,6 +1626,7 @@ document.addEventListener('scroll', e => {
 }, true);
 
 document.addEventListener('input', e => {
+  if (e.target.id === 'acccol' && okHex(e.target.value)) { S.set.acc = 'propio'; S.set.accC = e.target.value; applyTheme(); const own = e.target.closest('.own'); if (own) { own.style.setProperty('--c', e.target.value); own.querySelector('input[type=radio]').checked = true; } }
   const t = e.target, d = S.draft;
   if (t.matches && t.matches('[data-handle]')) { const v = normHandle(t.value), fm = t.closest('form'), hint = fm.querySelector('[data-hint]');
     if (hint) hint.innerHTML = v.length >= 3 ? 'Tu usuario será <b>@' + esc(v) + '</b>' : 'Mínimo 3 letras o números.';
@@ -1624,6 +1653,8 @@ document.addEventListener('change', e => {
   else if (t.id === 'dwhen') { d.when = t.value; render(); }
   else if (t.id === 'spoll') { d.st.poll = t.checked; render(); }
   else if (t.name === 'theme') { S.set.theme = t.value; save(); applyTheme(); }
+  else if (t.name === 'acc') { if (t.value === 'propio') { $('#acccol') && $('#acccol').click(); } S.set.acc = t.value; save(); applyTheme(); }
+  else if (t.id === 'acccol' && okHex(t.value)) { S.set.acc = 'propio'; S.set.accC = t.value; save(); applyTheme(); const own = t.closest('.own'); if (own) { own.style.setProperty('--c', t.value); own.querySelector('input[type=radio]').checked = true; } }
   else if (t.dataset.set === 'priv') setPriv(t.checked);
   else if (t.dataset.set) { const [k1, k2] = t.dataset.set.split('.'); if (k2) S.set[k1][k2] = t.checked; else S.set[k1] = t.checked; save(); if (k1 === 'filter') toast(t.checked ? 'Filtro activado' : 'Filtro desactivado'); }
   else if (t.dataset.col) { const arr = S.cols[t.dataset.col], id = t.dataset.id, k = arr.indexOf(id); if (t.checked && k < 0) arr.push(id); if (!t.checked && k > -1) arr.splice(k,1); save(); }
