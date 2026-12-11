@@ -181,7 +181,11 @@ svg.ver{width:16px;height:16px;color:var(--rose);flex:none;vertical-align:-2px}
 @keyframes stBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(.95)}45%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.staff,.staff::after,.staff::before,.staff .sk,.staff .hk{animation:none}}
 .phead h1 .staff{font-size:11px;padding:2px 10px 2px 8px;vertical-align:4px}
-svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.big{width:26px;height:26px}svg.ver.huge{width:64px;height:64px;margin-bottom:6px}
+svg.ver{cursor:pointer}svg.ver.gold{color:#c9962b}svg.ver.nota{filter:drop-shadow(0 0 2px rgba(185,140,255,.55))}svg.ver.mem{color:var(--rose)}
+.vchoose{display:grid;gap:12px;margin:14px 0 4px}.vchoose button{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);cursor:pointer}
+.vchoose button:hover{border-color:var(--rose)}.vchoose svg.ver{width:34px;height:34px;flex:none}.vchoose b{display:block;font-size:16px}.vchoose small{display:block;color:var(--mute);line-height:1.45;margin-top:3px}
+.vchoose .price{display:inline-block;margin-top:6px;font-weight:700;color:var(--rose)}
+.perks{margin:12px 0 16px;padding:0;list-style:none;display:grid;gap:8px}.perks li{display:flex;gap:10px;align-items:flex-start}.perks li svg{width:18px;height:18px;color:var(--rose);flex:none;margin-top:2px}svg.ver.big{width:26px;height:26px}svg.ver.huge{width:64px;height:64px;margin-bottom:6px}
 .reqs{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
 .reqs li{display:flex;gap:8px;align-items:center;font-weight:600}.reqs li.ok{color:var(--sage)}.reqs li.no{color:var(--warn)}.reqs svg.i{width:18px;height:18px}
 .idrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -739,6 +743,11 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
+  <linearGradient id="vgOpal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7eb6"/><stop offset=".35" stop-color="#b98cff"/><stop offset=".68" stop-color="#6cc8ff"/><stop offset="1" stop-color="#ffc56b"/></linearGradient>
+  <linearGradient id="vgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d47a"/><stop offset=".5" stop-color="#c9962b"/><stop offset="1" stop-color="#e9b84e"/></linearGradient>
+  <symbol id="i-vnot" viewBox="0 0 24 24"><path fill="url(#vgOpal)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vgold" viewBox="0 0 24 24"><path fill="url(#vgGold)" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vmem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-ver" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.7-2 2.2.1 3-2.9.7-1.6 2.6-2.8-1L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.6-2.9L2.2 12.6l2-2.2-.1-3 2.9-.7L8.6 4.1l2.8 1z"/><path d="m8 12.3 2.7 2.7 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
@@ -762,10 +771,10 @@ const USERS = [
   {id:'camila.qz', h:'camila.qz', av:'img/av-camila.jpg', n:'Camila Quiroz', hue:20, cat:'Moda', fol:690000, ver:1, bio:'Lino, dorado y cero prisa', price:4.99},
   {id:'sofi.art', h:'sofi.art', av:'img/av-sofi.jpg', n:'Sofía Arteaga', hue:300, cat:'Belleza', fol:1200000, ver:1, bio:'Maquillaje suave y skincare honesto', price:5.99},
   {id:'lunaferrer', h:'lunaferrer', av:'img/av-luna.jpg', n:'Luna Ferrer', hue:260, cat:'Arte', fol:412000, ver:1, bio:'Pinto ventanas que no existen', price:2.99},
-  {id:'nico.trail', h:'nico.trail', n:'Nico Herrera', hue:140, cat:'Aventura', fol:120000, bio:'Trekking de altura'},
+  {id:'nico.trail', h:'nico.trail', n:'Nico Herrera', hue:140, cat:'Aventura', fol:120000, member:1, bio:'Trekking de altura'},
   {id:'diego.rx', h:'diego.rx', av:'img/av-diego.jpg', n:'Diego Rojas', hue:200, cat:'Fitness', fol:86000, bio:'Fuerza, constancia y buen café'},
   {id:'andres.cmp', h:'andres.cmp', av:'img/av-andres.jpg', n:'Andrés Campos', hue:220, cat:'Fotografía', fol:57000, bio:'La ciudad antes de despertar'},
-  {id:'mateo_v', h:'mateo_v', n:'Mateo Vidal', hue:40, cat:'Comida', fol:31000, bio:'Brunch serio'},
+  {id:'mateo_v', h:'mateo_v', n:'Mateo Vidal', hue:40, cat:'Comida', fol:31000, member:1, bio:'Brunch serio'},
   {id:'lumen.studio', h:'lumen.studio', n:'Lumen Studio', hue:350, cat:'Marca · Belleza', fol:330000, ver:1, brand:1, bio:'Cosmética suave'},
   {id:'aurea.joyas', h:'aurea.joyas', n:'Áurea Joyas', hue:45, cat:'Marca · Joyería', fol:96000, ver:1, brand:1, bio:'Piezas finas para todos los días'},
   {id:'brisa.travel', h:'brisa.travel', n:'Brisa Travel', hue:190, cat:'Marca · Viajes', fol:210000, ver:1, brand:1, bio:'Escapadas con calma'},
@@ -907,7 +916,10 @@ const imgSrc = x => { x = String(x || ''); return /^(img\/|data:image\/)/.test(x
 const ACCOUNT = () => window.SERAFINE_ACCOUNT || 'tu cuenta de Claude';
 /* usuario: acepta mayúsculas, espacios, tildes y @, y lo deja en formato válido */
 const normHandle = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@+/, '').trim().replace(/\s+/g, '.').replace(/[^a-z0-9._]/g, '').replace(/\.{2,}/g, '.').slice(0, 30);
-const verMark = u => u && u.ver ? `<svg class="ver${accType(u) === 'marca' ? ' gold' : ''}" data-act="verinfo" data-u="${esc(u.id || '')}" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><use href="#i-ver"/></svg>` : '';
+const verMark = u => { if (!u) return ''; const d = `data-act="verinfo" data-u="${esc(u.id || '')}" role="img"`;
+  if (u.ver) { const t = vtOf(u), gold = t === 'marca' || t === 'organizacion'; return `<svg class="ver ${gold ? 'gold' : 'nota'}" ${d} aria-label="Verificado: ${esc(vtLabel(t))}"><title>Verificado · ${esc(vtLabel(t))}</title><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg>`; }
+  if (u.member) return `<svg class="ver mem" ${d} aria-label="Verificado: miembro de Serafine"><title>Verificado · Miembro de Serafine</title><use href="#i-vmem"/></svg>`;
+  return ''; };
 const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span>` : '';
 const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|opalo|equipo)/;
 const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
@@ -1571,7 +1583,7 @@ document.addEventListener('click', e => {
     case 'menu': { const p = P(id), own = p.u === 'yo';
       sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],['Copiar enlace','copylink'],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
         : [['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink'],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
-    case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación' : 'Verificar cuenta','modver',`data-u="${uid}"`]] : [])]); break;
+    case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
     case 'delask': sheet([['Eliminar definitivamente','delpost',`data-id="${id}"`,'danger']]); break;
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
@@ -1590,7 +1602,14 @@ document.addEventListener('click', e => {
       showStory(); clearTimeout(timer); timer = setTimeout(nextStory, 2500); break; }
     case 'modhide': modWrite(m => { (m.hidden = m.hidden || {})[id] = Date.now(); }); hideOv(); toast('Publicación oculta para toda la comunidad'); break;
     case 'modunhide': { const pp = P(id); modWrite(m => { delete (m.hidden||{})[id]; if (pp && m.bad) pp.m.forEach(it => { delete m.bad[it.a]; delete m.bad[it.v]; }); }); toast('Publicación restaurada'); break; }
-    case 'modver': { const k = uidOf(uid), on = !U(uid).ver; modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; if (on) { m.verified[k] = Date.now(); m.vtype[k] = ((U(uid).vr || {}).type) || (accType(U(uid)) === 'marca' ? 'marca' : 'creador'); if (m.vrej) delete m.vrej[k]; } else { delete m.verified[k]; delete m.vtype[k]; } }); hideOv(); toast(on ? 'Cuenta verificada' : 'Verificación retirada'); break; }
+    case 'modver': { const k = uidOf(uid); if (U(uid).ver) { modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
+      const want = VT_OLD[(U(uid).vr || {}).type] || (U(uid).vr || {}).type;
+      sheet([...VER_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + 'Verificar como ' + n.toLowerCase(), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
+    case 'modverset': { const k = uidOf(uid), t = VER_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
+      modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); toast('Cuenta verificada como ' + vtLabel(t).toLowerCase()); break; }
+    case 'modmem': { const k = uidOf(uid), on = !U(uid).member; if (!on) { modWrite(m => { if (m.members) delete m.members[k]; }); hideOv(); toast('Membresía retirada'); break; }
+      sheet([['Dar 1 mes de membresía','modmemset',`data-u="${uid}" data-d="31"`],['Dar 1 año de membresía','modmemset',`data-u="${uid}" data-d="366"`],['Dar membresía sin fecha de fin','modmemset',`data-u="${uid}" data-d="0"`]]); break; }
+    case 'modmemset': { const k = uidOf(uid), d = +b.dataset.d || 0; modWrite(m => { m.members = m.members || {}; m.members[k] = {since:Date.now(), until:d ? Date.now() + d * 864e5 : 0, by:'equipo'}; }); hideOv(); toast('Membresía activada para @' + U(uid).h); break; }
     case 'modok': modWrite(m => { (m.handled = m.handled || {})[b.dataset.k] = Date.now(); }); toast('Listo'); break;
     case 'newcamp': campForm(); break;
     case 'delcamp': sheet([['Eliminar campaña','delcampok',`data-id="${id}"`,'danger']]); break;
@@ -1641,7 +1660,9 @@ document.addEventListener('click', e => {
       let i = S.convos.findIndex(x => x.u === c.b); if (i < 0) { S.convos.push({u:c.b, box:'marcas', read:true, m:[]}); i = S.convos.length-1; }
       S.convos[i].m.push({me:true, t:'Hola, me postulé a «'+c.t+'». Aquí va mi media kit:\n\n'+mediaKit(), ts:Date.now()}); save(); render(); toast('Postulación enviada a ' + U(c.b).h); break; }
     case 'unapply': if (LIVE) { delete (MY.apps.items||{})[id]; putMy('apps'); rebuild(true); } else { delete S.applied[id]; save(); } render(); toast('Retiraste tu postulación'); break;
-    case 'verify': if (!ov.hidden) hideOv(); verForm(); break;
+    case 'verify': { const md = b.dataset.m; if (!ov.hidden) hideOv(); verForm(md); break; }
+    case 'memdemo': S.set.member = true; ME().member = true; save(); hideOv(); toast('¡Ya eres miembro de Serafine Verificado! (demostración)'); render(); break;
+    case 'memwant': if (LIVE && MY.profile) { MY.profile.memReq = Date.now(); putMy('profile'); } hideOv(); toast('¡Listo! Te avisaremos cuando se abran los pagos.'); break;
     case 'legal': { const g = $('#gate').hidden; openOv(`<div class="modal"><div class="in"><p class="legal">${esc(LEGAL[b.dataset.k])}</p><button class="btn block" data-act="${g?'close':'legalok'}">Entendido</button></div></div>`); ov.style.zIndex = 75; break; }
     case 'legalok': hideOv(); ov.style.zIndex = ''; break;
     case 'logout': S.reg = false; save(); showGate(); break;
@@ -1916,8 +1937,8 @@ function rebuild(quiet){
   Object.entries(prof).forEach(([u, p]) => { if (!p || !p.h) return;
     users[idOf(u)] = {id:idOf(u), uid:u, h:str(p.h, 30).toLowerCase(), n:str(p.n, 40) || str(p.h, 30), hue:(+p.hue || 0) % 360, cat:str(p.cat, 40) || 'Creador de contenido', bio:str(p.bio, 150),
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
-      av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0,
-      type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], song:cleanSong(p.song),
+      av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
+      type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], member:memberActive((R.mod.members || {})[u]), song:cleanSong(p.song),
       vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
   if (!users.yo) users.yo = {id:'yo', uid:MEID, h:'tu_usuario', n:'Tú', hue:330, cat:'', bio:'', links:[], fol:0};
   S.users = users;
@@ -2112,6 +2133,12 @@ function panelLive(){
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="mediakit">${ic('copy')} Copiar media kit</button><a class="btn line" href="#colabs">${ic('brief')} Buscar colaboraciones</a></div></div>`;
 }
 
+function memberSection(){
+  const all = Object.values(S.users), mem = all.filter(u => u.member && u.id !== undefined), want = LIVE ? all.filter(u => !u.member && u.memReq) : [];
+  return `<section><h2>Serafine Verificado · miembros (${mem.length})</h2><p class="note" style="margin:0 0 10px">Cuentas con la membresía de pago. Cuando conectes Stripe se activan solas al pagar; mientras tanto puedes darla a mano desde el menú ··· de cualquier perfil.</p>
+    ${mem.map(u => { const m = (R.mod.members || {})[uidOf(u.id)] || {}; return `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b> ${verMark(u)}<br><small>${m.until ? 'Hasta el ' + new Date(+m.until).toLocaleDateString('es') : 'Sin fecha de fin'}${m.by === 'stripe' ? ' · pagada con Stripe' : m.by ? ' · dada por el equipo' : ''}</small></div><button class="btn sm line" data-act="modmem" data-u="${u.id}">Quitar</button></div>`; }).join('') || '<p class="note">Aún no hay miembros.</p>'}
+    ${want.length ? `<p class="note" style="margin:12px 0 6px"><b>${want.length}</b> ${want.length === 1 ? 'persona espera' : 'personas esperan'} a que se abran los pagos: ${want.slice(0, 12).map(u => '@' + esc(u.h)).join(', ')}${want.length > 12 ? '…' : ''}</p>` : ''}</section>`;
+}
 /* equipo de Serafine (staff): solo administradores pueden dar o quitar la distinción */
 function staffSection(){
   const list = Object.keys(R.mod.staff || {}).map(k => S.users[idOf(k)]).filter(Boolean);
@@ -2143,9 +2170,10 @@ function modView(){
     <section><h2>Mensajes de soporte (${tickets.length})</h2>${tickets.length ? tickets.map(x => { const u = U(idOf(x.from));
       return `<div class="modrow">${av(u, 46)}<div><b>${esc(x.kind)}</b> ${slaTag(x.ts)}<br><small>De @${esc(u.h)} · ${ago(x.ts)}</small><p class="note" style="margin:6px 0 0;white-space:pre-wrap">${esc(x.t)}</p></div>
         <div class="modbtns">${DMON() ? `<button class="btn sm" data-act="dm" data-u="${u.id}">Responder</button>` : ''}<button class="btn sm line" data-act="modok" data-k="${esc(x.k)}">Resuelto</button></div></div>`; }).join('') : '<p class="note">No hay mensajes de soporte.</p>'}</section>
-    <section><h2>Solicitudes de verificación (${vreq.length})</h2>${vreq.length ? vreq.map(u => `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b> ${utag(u, 1)}<br><small>Pide verificarse como ${esc((VER_TYPES.find(v => v[0] === u.vr.type) || VER_TYPES[0])[1].toLowerCase())} · ${num(u.fol)} seguidores · ${ago(u.vr.ts)}</small>
-        <br><small>${esc(u.vr.why)}</small>${u.vr.link ? `<br><a class="tag" href="${esc(u.vr.link)}" target="_blank" rel="noopener noreferrer">${esc(u.vr.link.replace(/^https:\/\//, '').slice(0, 50))}</a>` : ''}</div>
+    <section><h2>Solicitudes de verificación (${vreq.length})</h2>${vreq.length ? vreq.map(u => `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b> ${utag(u, 1)}<br><small>Pide verificarse como <b>${esc(vtLabel(u.vr.type).toLowerCase())}</b> · ${num(u.fol)} seguidores · ${ago(u.vr.ts)}</small>
+        <br><small>${esc(u.vr.why)}</small>${u.vr.link ? `<br><a class="tag" href="${esc(u.vr.link)}" target="_blank" rel="noopener noreferrer">${esc(u.vr.link.replace(/^https:\/\//, '').slice(0, 50))}</a>` : ''}${u.vr.link2 && /^https:\/\//.test(u.vr.link2) ? ` · <a class="tag" href="${esc(u.vr.link2)}" target="_blank" rel="noopener noreferrer">${esc(u.vr.link2.replace(/^https:\/\//, '').slice(0, 50))}</a>` : ''}</div>
         <button class="btn sm" data-act="modver" data-u="${u.id}">Verificar</button><button class="btn sm line" data-act="modrejask" data-u="${u.id}">Rechazar</button></div>`).join('') : '<p class="note">No hay solicitudes.</p>'}</section>
+    ${memberSection()}
     <section><h2>Cuentas suspendidas (${susp.length})</h2>${susp.length ? susp.map(([k, s]) => { const u = U(idOf(k));
       return `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b><br><small>${esc(str(s && s.why, 80))} · ${ago(+(s && s.ts) || 0)}</small></div><button class="btn sm line" data-act="modunsusp" data-u="${u.id}">Reactivar</button></div>`; }).join('') : '<p class="note">Ninguna cuenta suspendida.</p>'}</section>
     <section><h2>Publicaciones retiradas (${hidden.length})</h2>${hidden.length ? hidden.map(p => `<div class="modrow"><span class="thumb">${one(p.m[0], p.f)}</span><div><b>${esc(U(p.u).h)}</b><br><small>${esc(p.cap.slice(0, 60))}${p.m.some(it => bad[it.a] || bad[it.v]) ? ' · marcada por la revisión automática' : ''}</small></div><button class="btn sm line" data-act="modunhide" data-id="${p.id}">Restaurar</button></div>`).join('') : '<p class="note">Nada retirado.</p>'}</section></div>`;
@@ -2552,7 +2580,12 @@ document.addEventListener('pointermove', e => { if (!drag || !SD) return; SD.p.o
    14. VERIFICACIÓN DE PERFILES Y ETIQUETAS DE CUENTA
    ========================================================= */
 const ACC_TYPES = [['personal','Personal','Para compartir tu día a día.'],['creador','Creador o influencer','Para crear contenido y colaborar con marcas.'],['marca','Marca o empresa','Para negocios, tiendas y organizaciones.']];
-const VER_TYPES = [['creador','Creador o influencer'],['marca','Marca o empresa'],['publica','Figura pública']];
+const VER_TYPES = [['influencer','Influencer o creador'],['socialite','Socialité'],['periodista','Periodista o medio'],['deportista','Deportista'],['famoso','Artista o famoso'],['politico','Político o cargo público'],['marca','Marca o empresa'],['organizacion','Organización']];
+const VT_OLD = {creador:'influencer', publica:'famoso'};
+const vtOf = u => { const t = VT_OLD[u && u.vtype] || (u && u.vtype); return VER_TYPES.some(v => v[0] === t) ? t : (accType(u) === 'marca' ? 'marca' : 'influencer'); };
+const vtLabel = k => (VER_TYPES.find(v => v[0] === (VT_OLD[k] || k)) || VER_TYPES[0])[1];
+const MEMBER_PRICE = () => ((window.SERAFINE_CONFIG || {}).memberPrice) || '7,99 $ al mes';
+const MEMBER_LINK = () => { const l = String((window.SERAFINE_CONFIG || {}).memberLink || ''); return /^https:\/\/(buy|checkout)\.stripe\.com\//.test(l) ? l : ''; };
 const VER_REJECT = ['Falta información sobre quién eres','No pudimos confirmar tu identidad con el enlace','La cuenta todavía tiene muy poca actividad','El enlace no funciona o no parece tuyo'];
 const accType = u => ['personal','creador','marca'].includes(u.type) ? u.type : u.brand ? 'marca' : 'creador';
 function tier(u){
@@ -2566,6 +2599,11 @@ function tier(u){
   return {k:'creador', n:'Creador'};
 }
 const utag = (u, sm) => { if (!u || !u.h) return ''; const t = tier(u); return `<span class="utag t-${t.k}${sm ? ' sm' : ''}">${t.n}</span>`; };
+function memberActive(m){ if (!m) return false; const until = +(typeof m === 'object' ? m.until : 0) || 0; return !until || until > Date.now(); }
+function memberState(){
+  if (!LIVE) return S.set.member ? {on:true, until:0} : {on:false};
+  const m = (R.mod.members || {})[MEID]; return memberActive(m) ? {on:true, until:+(m && m.until) || 0} : {on:false, req:+((MY.profile || {}).memReq) || 0};
+}
 function verState(){
   if (!LIVE) { const v = S.set.verify; if (!v) return {st:'none'}; if (typeof v === 'string') return {st:'pendiente'}; return v; }
   const me = MY.profile || {}, rej = (R.mod.vrej || {})[MEID], vr = me.vr;
@@ -2581,22 +2619,40 @@ function verReqs(){
   return r;
 }
 function verRow(){
-  const v = verState();
-  const txt = v.st === 'aprobada' ? 'Tu cuenta está verificada.' : v.st === 'pendiente' ? 'Tu solicitud está en revisión. Te avisaremos aquí cuando tengamos respuesta.' : v.st === 'rechazada' ? 'No aprobamos tu solicitud: ' + esc(v.reason || 'sin motivo') + '. Puedes corregirlo y volver a solicitarla.' : 'La insignia confirma que tu cuenta es auténtica.';
-  const btn = v.st === 'none' ? '<button class="btn sm" data-act="verify">Solicitar</button>' : v.st === 'rechazada' ? '<button class="btn sm" data-act="verify">Volver a solicitar</button>' : v.st === 'aprobada' ? `<svg class="ver big"><use href="#i-ver"/></svg>` : '<span class="pill">En revisión</span>';
-  return `<div class="rowline"><div><b>Verificación</b><br><small class="note">${txt}</small></div>${btn}</div>`;
+  const v = verState(), m = memberState();
+  const nt = v.st === 'aprobada' ? 'Tu cuenta está verificada por notoriedad como ' + esc(vtLabel(v.type || 'influencer').toLowerCase()) + '.' : v.st === 'pendiente' ? 'Tu solicitud está en revisión. Te avisaremos aquí cuando tengamos respuesta.' : v.st === 'rechazada' ? 'No aprobamos tu solicitud: ' + esc(v.reason || 'sin motivo') + '. Puedes corregirlo y volver a solicitarla.' : 'Para influencers, periodistas, deportistas, famosos, políticos y marcas. Es gratis y la revisa el equipo.';
+  const nb = v.st === 'none' ? '<button class="btn sm" data-act="verify" data-m="nota">Solicitar</button>' : v.st === 'rechazada' ? '<button class="btn sm" data-act="verify" data-m="nota">Volver a solicitar</button>' : v.st === 'aprobada' ? `<svg class="ver big nota"><use href="#i-vnot"/></svg>` : '<span class="pill">En revisión</span>';
+  const mt = m.on ? 'Tu membresía está activa' + (m.until ? ' hasta el ' + new Date(m.until).toLocaleDateString('es', {day:'numeric', month:'long', year:'numeric'}) : '') + '. Tu insignia de miembro aparece junto a tu nombre.' : 'Insignia de verificado, protección contra suplantación y soporte prioritario por ' + esc(MEMBER_PRICE()) + '.';
+  const mb = m.on ? `<svg class="ver big mem"><use href="#i-vmem"/></svg>` : '<button class="btn sm" data-act="verify" data-m="miembro">Ver membresía</button>';
+  return `<div class="rowline"><div><b>Verificación por notoriedad</b><br><small class="note">${nt}</small></div>${nb}</div><div class="rowline"><div><b>Serafine Verificado (membresía)</b><br><small class="note">${mt}</small></div>${mb}</div>`;
 }
-function verForm(){
-  const reqs = verReqs(), ok = reqs.every(r => r[1]), me = ME();
-  openOv(`<div class="modal"><form id="verf" class="in" novalidate><h2>Solicitar verificación</h2>
-    <p class="lead">La insignia confirma que @${esc(me.h)} es la cuenta auténtica de quien dice ser. No significa que Serafine respalde su contenido.</p>
+function verForm(mode){
+  const me = ME();
+  if (!mode) return openOv(`<div class="modal"><div class="in"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><h2>Verificación en Serafine</h2>
+    <p class="lead">Hay dos formas de tener insignia. Elige la que va contigo.</p>
+    <div class="vchoose"><button data-act="verify" data-m="miembro"><svg class="ver mem"><use href="#i-vmem"/></svg><span><b>Serafine Verificado</b><small>Membresía de pago para cualquier persona o negocio. Insignia de miembro, protección contra suplantación y soporte prioritario.</small><span class="price">${esc(MEMBER_PRICE())}</span></span></button>
+    <button data-act="verify" data-m="nota"><svg class="ver nota"><use href="#i-vnot"/></svg><span><b>Verificación por notoriedad</b><small>Gratis, solo para cuentas de interés público: influencers, socialités, periodistas, deportistas, artistas, políticos, marcas y organizaciones. La revisa el equipo.</small></span></button></div>
+    <p class="note" style="margin:8px 0 0">La insignia de ópalo (notoriedad) y la dorada (marcas) no se pueden comprar.</p></div></div>`);
+  if (mode === 'miembro') { const m = memberState(), link = MEMBER_LINK(), ok = !!(me.n && (LIVE ? me.av : true));
+    return openOv(`<div class="modal"><div class="in"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button>
+      <p style="margin:0 0 6px"><svg class="ver huge mem"><use href="#i-vmem"/></svg></p><h2>Serafine Verificado</h2><p class="lead">${esc(MEMBER_PRICE())}. Cancela cuando quieras.</p>
+      <ul class="perks">${['Insignia de verificado junto a tu nombre en todo Serafine','Protección contra cuentas que se hagan pasar por ti','Soporte prioritario del equipo','Tu @usuario reservado mientras tengas la membresía'].map(t => `<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>
+      ${m.on ? `<p class="note">Tu membresía está activa${m.until ? ' hasta el ' + new Date(m.until).toLocaleDateString('es') : ''}.</p><button class="btn block ghost" data-act="close">Cerrar</button>`
+        : !ok ? `<p class="err">Antes de suscribirte, pon tu foto de perfil y tu nombre en «Editar perfil».</p>`
+        : link ? `<a class="btn block" href="${esc(link + (link.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(LIVE ? MEID : 'demo'))}" target="_blank" rel="noopener">Suscribirme</a><p class="note" style="margin-top:10px">El pago lo procesa Stripe de forma segura. La insignia aparece en cuanto se confirma el pago.</p>`
+        : !LIVE ? `<button class="btn block" data-act="memdemo">Activar (demostración)</button><p class="note" style="margin-top:10px">En la demostración no se cobra nada.</p>`
+        : m.req ? `<p class="note">Ya estás en la lista. Te avisaremos en cuanto se abran los pagos.</p>` : `<button class="btn block" data-act="memwant">Avísame cuando se abra</button><p class="note" style="margin-top:10px">Los pagos se activan muy pronto.</p>`}
+      <p class="note" style="margin-top:12px">La insignia de miembro confirma que la cuenta paga la membresía. No significa que sea una persona famosa ni que Serafine respalde lo que publica.</p></div></div>`); }
+  const reqs = verReqs(), ok = reqs.every(r => r[1]), cur = (VT_OLD[(me.vr || {}).type] || (me.vr || {}).type) || (accType(me) === 'marca' ? 'marca' : 'influencer');
+  openOv(`<div class="modal"><form id="verf" class="in" novalidate><h2>Verificación por notoriedad</h2>
+    <p class="lead">Para cuentas de interés público. Confirma que @${esc(me.h)} es la cuenta auténtica de quien dice ser. Es gratis y la revisa el equipo de Serafine.</p>
     <p class="field" style="margin-bottom:6px"><span>Requisitos</span></p>
     <ul class="reqs">${reqs.map(([n, y]) => `<li class="${y ? 'ok' : 'no'}">${ic(y ? 'check' : 'x')} ${n}</li>`).join('')}</ul>
     ${ok ? '' : '<p class="note" style="margin:0 0 14px">Completa los requisitos que faltan desde «Editar perfil» o publicando, y vuelve aquí.</p>'}
-    <p class="field" style="margin:6px 0 6px"><span>¿Qué tipo de cuenta quieres verificar?</span></p>
-    <div class="radio" role="radiogroup">${VER_TYPES.map(([k, n], i) => `<label><input type="radio" name="vt" value="${k}" ${(accType(me) === 'marca' ? k === 'marca' : i === 0) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
-    <label class="field" style="margin-top:14px"><span>Enlace que confirme quién eres</span><input name="link" inputmode="url" maxlength="200" placeholder="https://tu-web.com o una red social tuya"></label>
-    <label class="field"><span>Cuéntanos por qué deberíamos verificarte</span><textarea name="why" maxlength="300" placeholder="Ej.: soy creadora de moda desde 2021 y colaboro con marcas locales."></textarea></label>
+    <label class="field" style="margin-top:6px"><span>¿Qué eres?</span><select name="vt">${VER_TYPES.map(([k, n]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label class="field"><span>Enlace que demuestre quién eres</span><input name="link" inputmode="url" maxlength="200" placeholder="https://tu-web.com, una red social oficial o tu ficha"></label>
+    <label class="field"><span>Enlaces de prensa o apariciones públicas (opcional)</span><input name="link2" inputmode="url" maxlength="200" placeholder="https://un-periódico.com/noticia-sobre-ti"></label>
+    <label class="field"><span>Cuéntanos por qué tu cuenta es de interés público</span><textarea name="why" maxlength="300" placeholder="Ej.: soy periodista deportiva en un diario nacional desde 2019."></textarea></label>
     <p class="err" id="vererr" hidden></p>
     <div style="display:flex;gap:10px"><button class="btn" style="flex:1" ${ok ? '' : 'disabled'}>Enviar solicitud</button><button type="button" class="btn ghost" data-act="close">Cancelar</button></div></form></div>`);
 }
@@ -2605,17 +2661,23 @@ function verSubmit(f){
   if (!verReqs().every(r => r[1])) { err.textContent = 'Todavía faltan requisitos.'; err.hidden = false; return; }
   if (!link) { err.textContent = 'Escribe un enlace que empiece con https://'; err.hidden = false; return; }
   if (why.length < 20) { err.textContent = 'Cuéntanos un poco más (al menos 20 caracteres).'; err.hidden = false; return; }
-  const vr = {type:fd.get('vt') || 'creador', link, why:why.slice(0, 300), ts:Date.now()};
+  const link2 = safeUrl(fd.get('link2')) || '', vt = VER_TYPES.some(v => v[0] === fd.get('vt')) ? fd.get('vt') : 'influencer';
+  const vr = {type:vt, link, link2, why:why.slice(0, 300), ts:Date.now()};
   if (LIVE) { MY.profile.vr = vr; MY.profile.verReq = vr.ts; putMy('profile'); rebuild(true); }
   else { S.set.verify = {...vr, st:'pendiente'}; save(); }
   closeOv(); toast('Solicitud enviada. La revisaremos pronto.');
 }
 function verInfo(uid){
-  const u = U(uid), me = ME(), vt = u.vtype || (accType(u) === 'marca' ? 'marca' : 'creador'), label = (VER_TYPES.find(v => v[0] === vt) || VER_TYPES[0])[1].toLowerCase();
-  openOv(`<div class="modal"><div class="in" style="text-align:center"><svg class="ver huge ${accType(u) === 'marca' ? 'gold' : ''}"><use href="#i-ver"/></svg>
-    <h2>Cuenta verificada</h2><p class="lead">Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} como ${esc(label)}.</p>
-    <p class="note">La insignia no significa que Serafine respalde lo que publica.</p>
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.ver ? '<button class="btn" data-act="verify">Solicitar la mía</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`);
+  const u = U(uid), me = ME();
+  if (u.ver) { const t = vtOf(u), gold = t === 'marca' || t === 'organizacion';
+    return openOv(`<div class="modal"><div class="in" style="text-align:center"><svg class="ver huge ${gold ? 'gold' : 'nota'}"><use href="#${gold ? 'i-vgold' : 'i-vnot'}"/></svg>
+      <h2>Verificado por notoriedad</h2><p style="margin:0 0 10px"><span class="pill">${esc(vtLabel(t))}</span></p><p class="lead">El equipo de Serafine confirmó que <b>@${esc(u.h)}</b> es la cuenta auténtica de ${uid === 'yo' ? 'ti' : 'este perfil'} y que es de interés público. Esta insignia no se puede comprar.</p>
+      <p class="note">La insignia no significa que Serafine respalde lo que publica.</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.ver && !me.member ? '<button class="btn" data-act="verify">Verificar mi cuenta</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`); }
+  openOv(`<div class="modal"><div class="in" style="text-align:center"><svg class="ver huge mem"><use href="#i-vmem"/></svg>
+    <h2>Miembro de Serafine Verificado</h2><p class="lead"><b>@${esc(u.h)}</b> tiene la membresía Serafine Verificado. Su cuenta está protegida contra suplantaciones y tiene soporte prioritario.</p>
+    <p class="note">La insignia de miembro no significa que sea una persona famosa ni que Serafine respalde lo que publica.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">${uid !== 'yo' && !me.member && !me.ver ? '<button class="btn" data-act="verify" data-m="miembro">Hazte miembro</button>' : ''}<button class="btn ghost" data-act="close">Entendido</button></div></div></div>`);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
