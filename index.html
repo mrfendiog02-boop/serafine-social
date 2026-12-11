@@ -485,10 +485,20 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--sage);background:var(--card)}
 .links a svg.i{width:16px;height:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1}
-.stat small{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.stat{--a:#c3a4ff;--b:#f6efff;position:relative;overflow:hidden;background:linear-gradient(160deg,light-dark(var(--b),color-mix(in srgb,var(--a) 16%,var(--card))),var(--card) 72%);border:1px solid color-mix(in srgb,var(--a) 28%,var(--line));border-radius:22px;padding:16px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;animation:stIn .5s both cubic-bezier(.3,1.3,.5,1)}
+.stat:nth-child(1){--a:#ffa98f;--b:#fff3ee}.stat:nth-child(2){--a:#f58fbd;--b:#fff0f6;animation-delay:.05s}.stat:nth-child(3){--a:#a98bff;--b:#f4efff;animation-delay:.1s}.stat:nth-child(4){--a:#7cc4ff;--b:#eef7ff;animation-delay:.15s}
+.stat::after{content:"✦";position:absolute;top:8px;right:11px;font-size:10px;color:var(--a);opacity:.55}
+.stat .si{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 22%,#fff);color:var(--a);margin-bottom:2px}
+.stat .si svg{width:16px;height:16px;stroke-width:2.2}
+.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.05;letter-spacing:-.01em;background:linear-gradient(135deg,light-dark(#2b1830,#fff),color-mix(in srgb,var(--a) 70%,light-dark(#2b1830,#fff)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.04em}
+.stat.btn-stat:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 10px 22px color-mix(in srgb,var(--a) 22%,transparent)}
+@keyframes stIn{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.stat{animation:none}}
+.handle{display:inline-flex;align-items:center;gap:3px;padding:3px 11px 3px 9px;border-radius:999px;background:linear-gradient(120deg,color-mix(in srgb,#ffa98f 14%,var(--card)),color-mix(in srgb,#a98bff 14%,var(--card)) 55%,color-mix(in srgb,#7cc4ff 14%,var(--card)));border:1px solid light-dark(#ece3fb,var(--line));color:light-dark(#5b4a73,var(--ink));font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.handle i{font-style:normal;background:linear-gradient(135deg,#ffa98f,#a98bff 60%,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+
 .hl{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
 .hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;width:72px}
 .hl .c{width:68px;height:68px;border-radius:50%;overflow:hidden;position:relative;border:2px solid var(--line)}
@@ -738,6 +748,86 @@ a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.pop.go,.kb{animation:none}*{scroll-behavior:auto!important}}
+/* ===== Directos ===== */
+.livepill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);color:#fff;font:800 10.5px/1.3 var(--sans,system-ui);letter-spacing:.09em;box-shadow:0 4px 14px rgba(255,95,143,.35);white-space:nowrap}
+.livepill::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:livePulse 1.2s ease-in-out infinite}
+.livepill.soft{background:rgba(20,14,30,.55);box-shadow:none;backdrop-filter:blur(6px)}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f8f;box-shadow:0 0 0 0 rgba(255,95,143,.6);animation:liveRingP 1.6s infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+@keyframes liveRingP{0%{box-shadow:0 0 0 0 rgba(255,95,143,.55)}100%{box-shadow:0 0 0 10px rgba(255,95,143,0)}}
+.badge.live{background:linear-gradient(120deg,#ff5f8f,#ff8a5b)}
+.dot.live{display:none;background:#ff5f8f}.dot.live.on{display:block;animation:liveRingP 1.6s infinite}
+.liveRing{position:relative;display:inline-grid;place-items:center;padding:4px;border-radius:50%;isolation:isolate}
+.liveRing::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(#ff5f8f,#ff8a5b,#c3a4ff,#7cc4ff,#ff5f8f);animation:srSpin 2.6s linear infinite}
+.liveRing .av{box-shadow:0 0 0 3px var(--bg)}
+.st.stlive{position:relative}
+.st .livetag{position:absolute;left:50%;top:56px;transform:translateX(-50%);padding:1px 7px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);color:#fff;font:800 8.5px/1.5 system-ui;letter-spacing:.08em;box-shadow:0 0 0 2px var(--bg);white-space:nowrap}
+.dir-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 26px 24px;border-radius:28px;margin-bottom:22px;
+  background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,#ffb8a6 38%,var(--card)) 0,transparent 55%),radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,#c3a4ff 38%,var(--card)) 0,transparent 55%),radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#8fd0ff 34%,var(--card)) 0,transparent 60%),var(--card);border:1px solid var(--line)}
+.dir-hero h1{margin:0 0 4px}.dir-hero .lead{margin:0;max-width:440px}
+.dir-spark{position:absolute;color:#c3a4ff;opacity:.8;animation:stTwinkle 2.4s ease-in-out infinite;pointer-events:none}
+.dir-spark.s1{top:14px;right:34%;font-size:14px}.dir-spark.s2{bottom:12px;left:42%;font-size:12px;color:#ffb8a6;animation-delay:-.8s}.dir-spark.s3{top:18px;right:18px;font-size:13px;color:#f58fbd;animation-delay:-1.6s}
+.btn.dir-go{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);border:0;box-shadow:0 8px 20px rgba(255,95,143,.3)}
+.btn.dir-go svg{width:18px;height:18px}
+.dir-h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:4px 0 14px}
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.dir-card{position:relative;display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;padding:0;border:0;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(160deg,hsl(var(--h) 70% 72%),hsl(calc(var(--h) + 50) 65% 60%));transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s}
+.dir-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(60,30,90,.22)}
+.dir-cover{position:absolute;inset:0}.dir-cover img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.dir-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,25,.25) 0,transparent 30%,transparent 50%,rgba(15,10,25,.78) 100%)}
+.dir-card .livepill{position:absolute;top:12px;left:12px;z-index:1}
+.dir-views{position:absolute;top:12px;right:12px;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(20,14,30,.45);backdrop-filter:blur(6px);font:700 12px system-ui}
+.dir-views svg{width:13px;height:13px}
+.dir-meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:9px}
+.dir-meta b{display:block;font-size:14.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dir-meta small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.dir-meta .av{box-shadow:0 0 0 2px #fff}
+.dir-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:26px}
+.dir-empty small{color:var(--mute);max-width:320px}
+.dir-setup .in{max-width:420px}
+.dir-prev{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#2a2148,#141020);margin:6px 0 16px;display:grid;place-items:center}
+.dir-prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir-prev .livepill{position:absolute;top:12px;left:12px}
+.dir-prev-msg{position:relative;color:#f4eefc;text-align:center;padding:0 24px;font-size:14px}
+video.mirror{transform:scaleX(-1)}
+.dir-room{position:fixed;inset:0;z-index:300;background:radial-gradient(90% 70% at 20% 0%,#3a2457 0,transparent 60%),radial-gradient(90% 70% at 90% 100%,#1f3a52 0,transparent 60%),#0d0a14;display:flex;justify-content:center}
+.dir-shell{position:relative;width:min(100%,520px);height:100%;overflow:hidden;color:#fff}
+.dir-stage{position:absolute;inset:0;background:#120e1c}
+.dir-stage::before{content:"";position:absolute;inset:-20px;background:var(--bgimg,none) center/cover;filter:blur(18px) saturate(1.2);opacity:.55}
+.dir-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 30px;color:#efe8fb;font-size:14.5px}
+.dir-ph .av{box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.dir-ph:not(.demo) .av{animation:stFloat 2.4s ease-in-out infinite}
+.dir-shell::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,6,18,.55) 0,transparent 22%,transparent 55%,rgba(10,6,18,.7) 100%)}
+.dir-top{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:9px}
+.dir-who{flex:1;min-width:0;line-height:1.2}.dir-who b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dir-who small{opacity:.8;font-size:12px}
+.dir-count{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);font:700 12.5px system-ui}
+.dir-count svg{width:14px;height:14px}
+.dir-x{width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);color:#fff;cursor:pointer}
+.dir-x svg{width:18px;height:18px}
+.dir-title{position:absolute;z-index:2;top:calc(max(14px,env(safe-area-inset-top)) + 50px);left:14px;right:70px;font-weight:700;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.dir-chat{position:absolute;z-index:2;left:12px;right:72px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:38%;overflow-y:auto;display:flex;flex-direction:column;gap:7px;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
+.dir-msg{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.35;animation:kwPop .35s cubic-bezier(.3,1.4,.5,1) both}
+.dir-msg>span:last-child{background:rgba(20,14,30,.42);backdrop-filter:blur(6px);padding:6px 11px;border-radius:16px 16px 16px 6px;max-width:100%;overflow-wrap:anywhere}
+.dir-msg b{margin-right:4px;color:#ffd1e2}
+.dir-msg.mine>span:last-child{background:linear-gradient(120deg,rgba(255,95,143,.55),rgba(195,164,255,.5))}
+.dir-msg.sys{justify-content:center;font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(195,164,255,.28);align-self:flex-start}
+.dir-hearts{position:absolute;z-index:3;right:22px;bottom:calc(84px + env(safe-area-inset-bottom));width:40px;height:60%;pointer-events:none}
+.dir-hearts span{position:absolute;bottom:0;font-size:26px;animation:dirFly 2.8s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes dirFly{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1;transform:translate(0,-20px) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),-360px) rotate(var(--r)) scale(.9)}}
+.dir-bar{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
+.dir-bar input{flex:1;min-width:0;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(20,14,30,.45);backdrop-filter:blur(8px);color:#fff;padding:0 18px;font:inherit;font-size:14.5px;outline:none}
+.dir-bar input::placeholder{color:rgba(255,255,255,.7)}
+.dir-bar input:focus{border-color:#ffb8d2}
+.dir-heart{width:48px;height:48px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff5f8f,#c3a4ff);box-shadow:0 6px 18px rgba(255,95,143,.4);transition:transform .15s}
+.dir-heart:active{transform:scale(.88)}.dir-heart svg{width:22px;height:22px;fill:currentColor}
+.dir-ctrl{position:absolute;z-index:3;right:12px;top:calc(max(14px,env(safe-area-inset-top)) + 54px);display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.dir-ctrl button{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(20,14,30,.5);backdrop-filter:blur(6px);font-size:18px;color:#fff}
+.dir-ctrl button.off{background:rgba(255,95,143,.7);text-decoration:line-through}
+.dir-ctrl button.end{width:auto;height:auto;padding:8px 14px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);font:800 12.5px system-ui;letter-spacing:.02em}
+.dir-room:not(.host) .dir-ctrl{top:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+.dir-sound{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;padding:12px 18px;background:rgba(255,255,255,.92);color:#2b1830;font:700 14px system-ui;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:reduce){.livepill::before,.livedot,.liveRing::before,.dir-hearts span,.dir-msg,.dir-spark,.dir-ph .av{animation:none!important}}
 /* protección de fotos y videos: sin menú de «Guardar», copiar ni arrastrar */
 img,video,canvas,.av,.media,.imgview{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 img{pointer-events:none}
@@ -747,6 +837,7 @@ img{pointer-events:none}
 <header class="top">
   <a class="brand" href="#inicio" data-me><span data-l3="40" data-mini="1"></span><span><b>Serafine</b></span></a>
   <div style="display:flex">
+    <a href="#directo" aria-label="En directo"><svg class="i"><use href="#i-live"/></svg><span class="dot live" data-livedot></span></a>
     <a href="#mensajes" aria-label="Mensajes"><svg class="i"><use href="#i-chat"/></svg><span class="dot" data-mdot></span></a>
     <a href="#avisos" aria-label="Avisos"><svg class="i"><use href="#i-heart"/></svg><span class="dot" data-dot></span></a>
   </div>
@@ -758,6 +849,7 @@ img{pointer-events:none}
     <a href="#inicio" data-nav="inicio"><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></a>
     <a href="#descubrir" data-nav="descubrir"><svg class="i"><use href="#i-search"/></svg><span>Descubrir</span></a>
     <a href="#reels" data-nav="reels"><svg class="i"><use href="#i-play"/></svg><span>Reels</span></a>
+    <a href="#directo" data-nav="directo"><svg class="i"><use href="#i-live"/></svg><span>En directo</span><em class="badge live" data-livebadge hidden></em></a>
     <a href="#mensajes" data-nav="mensajes"><svg class="i"><use href="#i-chat"/></svg><span>Mensajes</span><em class="badge" data-mbadge></em></a>
     <a href="#avisos" data-nav="avisos"><svg class="i"><use href="#i-heart"/></svg><span>Avisos</span><em class="badge" data-badge></em></a>
     <a href="#crear" data-nav="crear"><svg class="i"><use href="#i-plus"/></svg><span>Crear</span></a>
@@ -801,6 +893,7 @@ img{pointer-events:none}
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></symbol>
@@ -841,8 +934,8 @@ img{pointer-events:none}
 
 <script>window.SERAFINE_LIVE_ONLY=true</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=5b4575e7"></script>
-<script src="auth.js?v=5b4575e7"></script>
+<script src="config.js?v=df1c2281"></script>
+<script src="auth.js?v=df1c2281"></script>
 <script>
 {
 /* =========================================================
@@ -1160,7 +1253,7 @@ const VIEWS = {
   inicio(){
     const list = STORIES(), mine = myActiveStories();
     const st = (mine.length ? `<button class="st" data-act="mystory">${av(ME(),62,false)}<span>Tu historia</span></button>`
-                            : `<button class="st" data-act="newstory">${av(ME(),62,true)}<span class="add">+</span><span>Tu historia</span></button>`) +
+                            : `<button class="st" data-act="newstory">${av(ME(),62,true)}<span class="add">+</span><span>Tu historia</span></button>`) + dirStoryBubbles() +
       list.map((s, i) => { const u = U(s.u); return `<button class="st" data-act="story" data-i="${i}">${av(u,62,S.seen.has(s.u))}<span>${esc(u.h)}</span></button>`; }).join('');
     const base = S.posts.filter(p => p.type === 'post' && visible(p));
     const feed = S.feed === 'para' ? base.sort((a,b) => (b.likes/(1+(NOW-b.ts)/H/24)) - (a.likes/(1+(NOW-a.ts)/H/24)))
@@ -1297,7 +1390,7 @@ const VIEWS = {
     return `<div class="wrap">
       <div class="cover">${u.covA ? `<img src="${esc(imgSrc(u.covA))}" alt="">` : art(+u.cov || u.hue*7+3)}</div>
       <div class="phead">${av(u,124,me ? myActiveStories().length===0 : S.seen.has(id))}
-        <div class="id"><h1>${esc(u.n)} ${ver(u)}</h1><div class="idrow"><small>@${esc(u.h)}${(me ? isPrivMe() : u.priv) ? ` · ${ic('lock')} Cuenta privada` : ''}</small>${utag(u)}${me && verState().st === 'pendiente' ? '<span class="pill">Verificación en revisión</span>' : ''}</div>${songPillHtml(id)}</div>
+        <div class="id"><h1>${esc(u.n)} ${ver(u)}</h1><div class="idrow"><span class="handle"><i>@</i>${esc(u.h)}</span>${(me ? isPrivMe() : u.priv) ? `<small>${ic('lock')} Cuenta privada</small>` : ''}${utag(u)}${me && verState().st === 'pendiente' ? '<span class="pill">Verificación en revisión</span>' : ''}</div>${songPillHtml(id)}</div>
         <div class="pbtns">${me ? `<button class="btn" data-act="edit">Editar perfil</button><button class="btn line" data-act="mediakit">${ic('copy')} Media kit</button><button class="btn line" data-act="shareprof" aria-label="Copiar enlace del perfil">${ic('link')}</button>`
           : `${fbtn(id)}${LIVE && !DMON() ? '' : `<button class="btn line" data-act="dm" data-u="${id}">Mensaje</button>`}<button class="btn line" data-act="umenu" data-u="${id}" aria-label="Más opciones">${ic('more')}</button>`}</div>
       </div>
@@ -1305,10 +1398,10 @@ const VIEWS = {
         ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener noreferrer">${ic('link')} ${esc(l.t || new URL(safeUrl(l.u)).hostname)}</a>`).join('')}</div>` : ''}</div>
       ${!me && u.price && !u.brand ? `<div class="subbox"><div><b>Comunidad de ${esc(u.n.split(' ')[0])}</b><p class="note" style="margin:2px 0 0">Contenido exclusivo para su comunidad. Por ahora no se cobra nada: los pagos se activan con el servidor propio.</p></div><button class="btn ${S.subs.has(id)?'ghost':''}" data-act="sub" data-u="${id}">${S.subs.has(id) ? 'Suscrito' : 'Suscribirme · '+money(u.price)+'/mes'}</button></div>` : ''}
       <div class="pad"><div class="stats">
-        <div class="stat"><b>${locked ? S.posts.filter(p => p.u === id && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
-        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="followers"><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></button>
-        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).length : num(200 + u.hue)}</b><small>seguidos</small></button>
-        <div class="stat"><b>${num(likes)}</b><small>Me gusta</small></div>
+        <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? S.posts.filter(p => p.u === id && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
+        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="followers"><span class="si">${ic('heart')}</span><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></button>
+        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).length : num(200 + u.hue)}</b><small>seguidos</small></button>
+        <div class="stat"><span class="si">${ic('spark')}</span><b>${num(likes)}</b><small>Me gusta</small></div>
       </div>
       ${me && !LIVE ? `<div class="hl">${HIGHLIGHTS.map(([n,s]) => `<button data-act="hl" data-s="${s}" data-n="${n}"><span class="c"><span>${art(s)}</span></span>${n}</button>`).join('')}</div>` : ''}</div>
       ${locked ? '' : `<div class="tabs" role="tablist">`}${locked ? '' : tabs.map(([k,i,n]) => `<button role="tab" class="${tab===k?'on':''}" data-act="tab" data-t="${k}">${ic(i)} ${n}</button>`).join('') + '</div>'}
@@ -2382,6 +2475,7 @@ async function boot(){
     rebuild();
   }, err => { console.warn(col, err); if (key === 'profiles' && !ready) { clearTimeout(slow); bootScreen('No pudimos abrir la comunidad en este momento.', true); } }));
   DB.doc('mod/state').onSnapshot(s => { R.mod = s.exists ? clone(s.data()) : {}; rebuild(); }, e => console.warn('mod', e));
+  dirInit();
 }
 
 /* =========================================================
@@ -3290,6 +3384,268 @@ function thumbBlob(src){
     } catch (e) { ok(null); } }; im.onerror = () => ok(null); im.src = src; });
 }
 
+/* =========================================================
+   DIRECTOS EN VIVO
+   La imagen y el sonido van directos del navegador de quien emite al de cada espectador (WebRTC).
+   Supabase solo lleva los avisos: quién está en directo, las señales para conectar, el chat y los corazones.
+   ========================================================= */
+const DIR_ICE = {iceServers:[{urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}]};
+const DIR_MAX = 25;
+const DIR = {list:[], lobby:null, room:null, host:false, hostId:null, stream:null, facing:'user', peers:new Map(), pc:null, iceQ:[], chat:[], title:'', startTs:0, tick:null, demoT:null, lastHeart:0, live:false};
+const dirApi = () => (LIVE && window.SERAFINE_LIVEAPI) || null;
+const dirMe = () => LIVE ? MEID : 'yo';
+function dirUser(x){ const id = LIVE ? idOf(x.uid) : x.uid; return S.users[id] || {id, n:x.n || 'Creador', h:x.h || 'serafine', hue:+x.hue || 300, av:x.av || null}; }
+function dirBanned(x){ const b = ((R.mod || {}).liveban || {})[x.uid]; return b && b > (x.ts || 0); }
+function dirDemoList(){
+  const pool = USERS.filter(u => u.id !== 'yo' && !u.brand).slice(0, 3);
+  const titles = ['Get ready with me ✨', 'Pintando en directo 🎨', 'Charla y preguntas ♡'];
+  return pool.map((u, i) => ({uid:u.id, demo:true, title:titles[i], viewers:[248, 91, 37][i], ts:Date.now() - (i + 1) * 9e5}));
+}
+function dirList(){ return (dirApi() ? DIR.list : dirDemoList()).filter(x => x.uid !== dirMe() && !S.blocked.has(LIVE ? idOf(x.uid) : x.uid) && !dirBanned(x)); }
+function dirBadges(){
+  const n = dirList().length;
+  document.querySelectorAll('[data-livebadge]').forEach(b => { b.textContent = n || ''; b.hidden = !n; });
+  document.querySelectorAll('[data-livedot]').forEach(d => d.classList.toggle('on', n > 0));
+}
+function dirInit(){
+  const api = dirApi(); if (!api || DIR.lobby) return;
+  DIR.lobby = api.lobby(list => { DIR.list = list; dirBadges(); if (['directo', 'inicio'].includes(currentView()) && ov.hidden) scheduleRender(); });
+}
+function dirStoryBubbles(){
+  return dirList().map(x => { const u = dirUser(x);
+    return `<button class="st stlive" data-act="dirjoin" data-u="${esc(x.uid)}"><span class="liveRing">${av(u, 62)}</span><span class="livetag">EN DIRECTO</span><span>${esc(u.h)}</span></button>`; }).join('');
+}
+function dirCard(x){
+  const u = dirUser(x), mins = Math.max(1, Math.round((Date.now() - (x.ts || Date.now())) / 6e4));
+  return `<button class="dir-card" data-act="dirjoin" data-u="${esc(x.uid)}" style="--h:${+u.hue || 0}">
+    <span class="dir-cover">${u.av ? `<img src="${esc(imgSrc(u.av))}" alt="">` : ''}</span>
+    <span class="livepill">EN DIRECTO</span><span class="dir-views">${ic('user')} ${num(x.viewers || 0)}</span>
+    <span class="dir-meta">${av(u, 40)}<span><b>${esc(x.title || 'En directo')}</b><small>@${esc(u.h)} · hace ${mins} min</small></span></span></button>`;
+}
+VIEWS.directo = function(){
+  const list = dirList();
+  return `<div class="wrap"><div class="pad">
+    <div class="dir-hero"><span class="dir-spark s1">✦</span><span class="dir-spark s2">✧</span><span class="dir-spark s3">♡</span>
+      <div><h1>En directo</h1><p class="lead">Conecta en tiempo real con tu comunidad: chat, corazones y tu cámara.</p></div>
+      <button class="btn dir-go" data-act="dirsetup">${ic('live')} Empezar un directo</button></div>
+    ${list.length ? `<h2 class="dir-h2"><span class="livedot"></span> Ahora en directo · ${list.length}</h2><div class="dir-grid">${list.map(dirCard).join('')}</div>`
+      : `<div class="dir-empty">${logo3d(84)}<b>Ahora mismo nadie está en directo</b><small>Cuando alguien empiece, aparecerá aquí y al principio de las historias.</small></div>`}
+    ${dirApi() ? '' : '<p class="note" style="text-align:center;margin-top:18px">Versión de prueba: los directos de esta lista son de demostración. Los directos reales funcionan en serafinesocial.com.</p>'}
+  </div></div>`;
+};
+
+/* ---------- preparar el directo ---------- */
+async function dirSetup(){
+  if (DIR.live) return dirShow();
+  openOv(`<div class="modal kw dir-setup"><div class="in"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>
+    <div class="dir-prev"><video id="dirprev" playsinline autoplay muted class="mirror"></video><span class="livepill soft">VISTA PREVIA</span><p class="dir-prev-msg">Pidiendo permiso para la cámara y el micrófono…</p></div>
+    <form id="dirsetf" novalidate><label class="field"><span>Título del directo</span><input name="title" maxlength="80" placeholder="Ej.: Get ready with me ✨" autocomplete="off"></label>
+    <p class="err" id="direrr" hidden></p>
+    <p class="note">Tu directo es público para la comunidad. Nada de violencia, contenido sexual, acoso ni datos personales: el equipo de Serafine puede terminarlo.</p>
+    <button class="kw-btn">${ic('live')} Empezar directo</button></form></div></div>`);
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}}, audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
+    if (!$('#dirprev')) { st.getTracks().forEach(t => t.stop()); return; }
+    DIR.stream = st; DIR.facing = 'user';
+    const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove();
+  } catch (e) { const m = $('.dir-prev-msg'); if (m) m.textContent = 'No pudimos usar la cámara. Revisa los permisos de cámara y micrófono del navegador.'; }
+}
+function dirStopStream(){ if (DIR.stream) DIR.stream.getTracks().forEach(t => t.stop()); DIR.stream = null; }
+function dirSetupSubmit(f){
+  const err = $('#direrr'), fail = m => { err.textContent = m; err.hidden = false; };
+  const title = f.title.value.trim() || 'En directo con ' + ME().n.split(' ')[0];
+  const tg = textGuard(title); if (tg.block) return fail(blockMsg(tg.block));
+  if (!DIR.stream) return fail('Primero permite el uso de la cámara y el micrófono.');
+  hideOv(); dirGoLive(title);
+}
+
+/* ---------- sala del directo (pantalla completa) ---------- */
+function dirRoomOpen(u, title, host){
+  dirRoomClose();
+  const r = document.createElement('div'); r.id = 'dirroom'; r.className = 'dir-room' + (host ? ' host' : '');
+  r.innerHTML = `<div class="dir-shell">
+    <div class="dir-stage"><video id="dirvid" playsinline autoplay></video><div class="dir-ph">${av(u, 96)}<p>${host ? 'Encendiendo tu cámara…' : 'Conectando con el directo…'}</p></div></div>
+    <div class="dir-top">${av(u, 38)}<div class="dir-who"><b>${esc(u.n)}</b><small>@${esc(u.h)}</small></div>
+      <span class="livepill">EN DIRECTO</span><span class="dir-count">${ic('user')} <b data-dircount>0</b></span>
+      <button class="dir-x" data-act="dirclose" aria-label="${host ? 'Terminar directo' : 'Salir'}">${ic('x')}</button></div>
+    <div class="dir-title">${esc(title)}</div>
+    <div class="dir-chat" id="dirchat" aria-live="polite"></div>
+    <div class="dir-hearts" id="dirhearts" aria-hidden="true"></div>
+    <form class="dir-bar" id="dirform" autocomplete="off"><input name="t" maxlength="200" placeholder="Escribe un comentario…" aria-label="Comentario">
+      <button class="dir-heart" type="button" data-act="dirheart" aria-label="Enviar corazón">${ic('heart')}</button></form>
+    ${host ? `<div class="dir-ctrl"><button data-act="dirmic" aria-label="Micrófono">🎙️</button><button data-act="dircam" aria-label="Cámara">📷</button><button data-act="dirflip" aria-label="Cambiar de cámara">🔄</button><button class="end" data-act="dirend">Terminar</button></div>`
+      : (ADMIN || (ME() || {}).staff) && LIVE ? `<div class="dir-ctrl"><button class="end" data-act="dirban">Terminar este directo (STAFF)</button></div>` : ''}
+  </div>`;
+  document.body.appendChild(r); document.body.style.overflow = 'hidden';
+}
+function dirRoomClose(){ const r = $('#dirroom'); if (r) r.remove(); if (ov.hidden) document.body.style.overflow = ''; }
+function dirShow(){ const r = $('#dirroom'); if (r) r.hidden = false; }
+function dirStageOn(){ const p = $('.dir-ph'); if (p) p.hidden = true; }
+function dirCount(n){ document.querySelectorAll('[data-dircount]').forEach(b => b.textContent = num(n || 0)); }
+
+/* ---------- emitir ---------- */
+function dirGoLive(title){
+  DIR.host = true; DIR.live = true; DIR.hostId = dirMe(); DIR.title = title; DIR.startTs = Date.now(); DIR.chat = []; DIR.peers = new Map();
+  dirRoomOpen(ME(), title, true);
+  const v = $('#dirvid'); v.srcObject = DIR.stream; v.muted = true; v.classList.toggle('mirror', DIR.facing === 'user'); v.play().catch(() => {}); dirStageOn();
+  const api = dirApi();
+  if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
+  else dirDemoHost();
+  dirSys('Estás en directo ♡ Saluda a tu comunidad.');
+}
+function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
+  DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size}); }
+function dirHostTick(){
+  dirAnnounce(); if (DIR.room) DIR.room.send({t:'stats', v:DIR.peers.size}); dirCount(DIR.peers.size);
+  const ban = ((R.mod || {}).liveban || {})[MEID]; if (ban && ban > DIR.startTs) { dirEnd(); toast('El equipo de Serafine terminó tu directo por no cumplir las normas.'); }
+}
+const dirIce = (pc, c) => { if (!c) return; if (pc._ready) pc.addIceCandidate(c).catch(() => {}); else (pc._q = pc._q || []).push(c); };
+const dirFlush = pc => { pc._ready = true; (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {})); pc._q = []; };
+function dirOnHost(m){
+  if (m.to && m.to !== DIR.hostId) return;
+  if (m.t === 'join') { if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from); }
+  else if (m.t === 'answer') { const pc = DIR.peers.get(m.from); if (pc) pc.setRemoteDescription(m.sdp).then(() => dirFlush(pc)).catch(() => {}); }
+  else if (m.t === 'ice') { const pc = DIR.peers.get(m.from); if (pc) dirIce(pc, m.c); }
+  else if (m.t === 'leave') { dirDrop(m.from); dirCount(DIR.peers.size); }
+  else if (m.t === 'chat') dirChatAdd(m);
+  else if (m.t === 'heart') dirHeart();
+}
+async function dirPeer(id){
+  dirDrop(id);
+  const pc = new RTCPeerConnection(DIR_ICE); DIR.peers.set(id, pc);
+  DIR.stream.getTracks().forEach(t => pc.addTrack(t, DIR.stream));
+  pc.onicecandidate = e => { if (e.candidate) DIR.room.send({t:'ice', to:id, c:e.candidate.toJSON()}); };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') dirDrop(id); dirCount(DIR.peers.size); };
+  try { const off = await pc.createOffer(); await pc.setLocalDescription(off);
+    DIR.room.send({t:'offer', to:id, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) { dirDrop(id); }
+  dirCount(DIR.peers.size);
+}
+function dirDrop(id){ const pc = DIR.peers.get(id); if (pc) { try { pc.close(); } catch (e) {} DIR.peers.delete(id); } }
+function dirEnd(){
+  const n = DIR.peers.size || DIR.demoViews || 0;
+  if (DIR.room) { DIR.room.send({t:'end'}); const rm = DIR.room; setTimeout(() => rm.close(), 800); }
+  DIR.peers.forEach((pc, id) => dirDrop(id)); clearInterval(DIR.tick); clearInterval(DIR.demoT);
+  if (DIR.lobby) DIR.lobby.announce({live:false});
+  dirStopStream(); Object.assign(DIR, {room:null, host:false, live:false, hostId:null, demoViews:0});
+  dirRoomClose(); toast(`Directo terminado ♡ ${num(n)} ${n === 1 ? 'persona te vio' : 'personas te vieron'} al mismo tiempo como máximo.`);
+}
+async function dirFlip(){
+  try { const face = DIR.facing === 'user' ? 'environment' : 'user';
+    const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false});
+    const nt = ns.getVideoTracks()[0], old = DIR.stream.getVideoTracks()[0];
+    DIR.peers.forEach(pc => pc.getSenders().forEach(s => { if (s.track && s.track.kind === 'video') s.replaceTrack(nt); }));
+    DIR.stream.removeTrack(old); old.stop(); DIR.stream.addTrack(nt); DIR.facing = face;
+    const v = $('#dirvid'); v.srcObject = DIR.stream; v.classList.toggle('mirror', face === 'user');
+  } catch (e) { toast('Este dispositivo no tiene otra cámara.'); }
+}
+function dirToggle(kind, btn){
+  const tr = DIR.stream && DIR.stream[kind === 'mic' ? 'getAudioTracks' : 'getVideoTracks']()[0]; if (!tr) return;
+  tr.enabled = !tr.enabled; btn.classList.toggle('off', !tr.enabled);
+  toast(kind === 'mic' ? (tr.enabled ? 'Micrófono encendido' : 'Micrófono silenciado') : (tr.enabled ? 'Cámara encendida' : 'Cámara apagada'));
+}
+
+/* ---------- ver un directo ---------- */
+function dirJoin(hostUid){
+  if (DIR.live) return dirShow();
+  const x = dirList().find(l => l.uid === hostUid); if (!x) { toast('Este directo ya terminó.'); return render(); }
+  const u = dirUser(x), api = dirApi();
+  DIR.host = false; DIR.hostId = hostUid; DIR.chat = []; DIR.iceQ = [];
+  dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
+  if (!api) return dirDemoView(u, x);
+  DIR.room = api.room(hostUid, dirOnViewer); DIR.room.send({t:'join'});
+  clearTimeout(DIR.joinT); DIR.joinT = setTimeout(() => { if (!DIR.pc || DIR.pc.connectionState !== 'connected') { const p = $('.dir-ph p'); if (p) p.textContent = 'Está tardando en conectar. Si no aparece la imagen, puede que tu red la bloquee: prueba con otra conexión.'; } }, 15000);
+}
+function dirOnViewer(m){
+  if (m.to && m.to !== MEID) return;
+  const fromHost = m.from === DIR.hostId;
+  if (m.t === 'offer' && fromHost) dirAnswer(m);
+  else if (m.t === 'ice' && fromHost) { if (DIR.pc) dirIce(DIR.pc, m.c); else DIR.iceQ.push(m.c); }
+  else if (m.t === 'stats' && fromHost) dirCount(m.v);
+  else if (m.t === 'end' && fromHost) dirEnded();
+  else if (m.t === 'full' && fromHost) { const p = $('.dir-ph p'); if (p) p.textContent = 'Este directo está lleno ahora mismo. Inténtalo en un ratito ♡'; }
+  else if (m.t === 'chat') dirChatAdd(m);
+  else if (m.t === 'heart') dirHeart();
+}
+async function dirAnswer(m){
+  if (DIR.pc) try { DIR.pc.close(); } catch (e) {}
+  const pc = DIR.pc = new RTCPeerConnection(DIR_ICE);
+  pc.ontrack = e => { const v = $('#dirvid'); if (!v || v.srcObject === e.streams[0]) return; v.srcObject = e.streams[0]; v.muted = false;
+    v.play().then(dirStageOn).catch(() => { v.muted = true; v.play().catch(() => {}); dirStageOn(); dirSoundBtn(); }); };
+  pc.onicecandidate = e => { if (e.candidate && DIR.room) DIR.room.send({t:'ice', to:DIR.hostId, c:e.candidate.toJSON()}); };
+  try { await pc.setRemoteDescription(m.sdp); dirFlush(pc); DIR.iceQ.forEach(c => pc.addIceCandidate(c).catch(() => {})); DIR.iceQ = [];
+    const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+    DIR.room.send({t:'answer', to:DIR.hostId, sdp:{type:pc.localDescription.type, sdp:pc.localDescription.sdp}}); } catch (e) {}
+}
+function dirSoundBtn(){ const s = $('.dir-stage'); if (!s || $('#dirsound')) return;
+  const b = document.createElement('button'); b.id = 'dirsound'; b.className = 'dir-sound'; b.textContent = '🔈 Toca para activar el sonido';
+  b.onclick = () => { const v = $('#dirvid'); v.muted = false; v.play().catch(() => {}); b.remove(); }; s.appendChild(b); }
+function dirEnded(){ const ph = $('.dir-ph'); if (ph) { ph.hidden = false; ph.querySelector('p').textContent = 'El directo terminó ♡ Gracias por acompañar.'; }
+  const v = $('#dirvid'); if (v) v.srcObject = null; if (DIR.pc) try { DIR.pc.close(); } catch (e) {} DIR.pc = null; }
+function dirLeave(){
+  if (DIR.room) { DIR.room.send({t:'leave'}); const rm = DIR.room; setTimeout(() => rm.close(), 400); }
+  if (DIR.pc) try { DIR.pc.close(); } catch (e) {} clearTimeout(DIR.joinT); clearInterval(DIR.demoT);
+  Object.assign(DIR, {room:null, pc:null, hostId:null}); dirRoomClose();
+}
+
+/* ---------- chat y corazones ---------- */
+function dirSys(t){ const c = $('#dirchat'); if (!c) return; const d = document.createElement('div'); d.className = 'dir-msg sys'; d.textContent = t; c.appendChild(d); c.scrollTop = c.scrollHeight; }
+function dirChatAdd(m){
+  const text = String(m.text || '').slice(0, 200); if (!text || textGuard(text).block) return;
+  DIR.chat.push(m); if (DIR.chat.length > 80) DIR.chat.shift();
+  const c = $('#dirchat'); if (!c) return;
+  const d = document.createElement('div'); d.className = 'dir-msg' + (m.mine ? ' mine' : '');
+  d.innerHTML = `${av({n:m.n, hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null}, 26)}<span><b>${esc(String(m.h || '').slice(0, 30))}</b> ${esc(text)}</span>`;
+  c.appendChild(d); while (c.children.length > 40) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
+}
+function dirSend(f){
+  const text = f.t.value.trim(); if (!text) return;
+  const tg = textGuard(text); if (tg.block) return toast(blockMsg(tg.block));
+  const me = ME(), m = {t:'chat', text, n:me.n, h:me.h, hue:me.hue, av:me.av || null};
+  dirChatAdd({...m, mine:true}); if (DIR.room) DIR.room.send(m); f.t.value = '';
+}
+function dirHeart(){
+  const h = $('#dirhearts'); if (!h) return;
+  const s = document.createElement('span'); s.textContent = ['💗', '💜', '💙', '🩷', '✨', '🤍'][Math.random() * 6 | 0];
+  s.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px'); s.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg'); s.style.left = (Math.random() * 26) + 'px';
+  h.appendChild(s); setTimeout(() => s.remove(), 2800);
+}
+function dirSendHeart(){ if (Date.now() - DIR.lastHeart < 250) return; DIR.lastHeart = Date.now(); dirHeart(); if (DIR.room) DIR.room.send({t:'heart'}); }
+
+/* ---------- demostración (versión de prueba) ---------- */
+const DIR_DEMO_MSGS = ['¡Hola! 💕', 'Qué bonito se ve todo ✨', 'Saludos desde México 🇲🇽', '¿Qué base de maquillaje usas?', 'Me encanta tu energía ♡', 'Primera vez aquí, ¡hola!', 'Jajaja te amo 😂', '¿Harás otro directo mañana?'];
+function dirDemoTalk(){ const pool = USERS.filter(u => u.id !== 'yo' && !u.brand), u = pool[Math.random() * pool.length | 0];
+  dirChatAdd({n:u.n, h:u.h, hue:u.hue, av:u.av, text:DIR_DEMO_MSGS[Math.random() * DIR_DEMO_MSGS.length | 0]}); if (Math.random() < .7) dirHeart(); }
+function dirDemoHost(){ DIR.demoViews = 0; DIR.demoT = setInterval(() => { DIR.demoViews += Math.random() < .7 ? 1 + (Math.random() * 3 | 0) : 0; dirCount(DIR.demoViews); if (Math.random() < .55) dirDemoTalk(); }, 1800); }
+function dirDemoView(u, x){
+  const ph = $('.dir-ph'); if (ph) { ph.classList.add('demo'); ph.querySelector('p').textContent = 'Vista de demostración: en serafinesocial.com aquí se ve la cámara en vivo.'; }
+  const st = $('.dir-stage'); if (st && u.av) st.style.setProperty('--bgimg', `url("${imgSrc(u.av)}")`);
+  let v = x.viewers || 0; DIR.demoT = setInterval(() => { v += Math.random() < .6 ? 1 : 0; dirCount(v); if (Math.random() < .6) dirDemoTalk(); }, 1500);
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'close' && $('#dirprev') && !DIR.live) { dirStopStream(); return; }
+  if (!a.startsWith('dir')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (a === 'dirsetup') dirSetup();
+  else if (a === 'dirjoin') dirJoin(b.dataset.u);
+  else if (a === 'dirclose') { if (DIR.host) { if (confirm('¿Terminar tu directo?')) dirEnd(); } else dirLeave(); }
+  else if (a === 'dirend') { if (confirm('¿Terminar tu directo?')) dirEnd(); }
+  else if (a === 'dirheart') dirSendHeart();
+  else if (a === 'dirmic') dirToggle('mic', b);
+  else if (a === 'dircam') dirToggle('cam', b);
+  else if (a === 'dirflip') dirFlip();
+  else if (a === 'dirban') { if (!confirm('¿Terminar este directo por no cumplir las normas?')) return;
+    modWrite(m => { (m.liveban = m.liveban || {})[DIR.hostId] = Date.now(); }); toast('Directo terminado por el equipo de Serafine'); dirLeave(); }
+}, true);
+document.addEventListener('submit', e => {
+  if (e.target.id === 'dirsetf') { e.preventDefault(); e.stopImmediatePropagation(); dirSetupSubmit(e.target); }
+  else if (e.target.id === 'dirform') { e.preventDefault(); e.stopImmediatePropagation(); dirSend(e.target); }
+}, true);
+document.addEventListener('dblclick', e => { if (e.target.closest('.dir-stage')) dirSendHeart(); });
+window.addEventListener('pagehide', () => { if (DIR.host && DIR.live) { if (DIR.room) DIR.room.send({t:'end'}); if (DIR.lobby) DIR.lobby.announce({live:false}); } else if (DIR.room) DIR.room.send({t:'leave'}); });
+
 /* Logo de Serafine: la «S con halo» animada y sin fondo. logo3d(tamaño en px, 'mini' para tamaños pequeños) devuelve el HTML. */
 let LOGO_N = 0;
 function logo3d(size, mode){
@@ -3311,6 +3667,7 @@ ${mode === 'mini' ? '' : '<path class="sl-shine" d="M64 33A15 15 0 1 0 50 52" fi
 applyTheme();
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.vanim').forEach(n => n.remove());
 document.querySelectorAll('[data-l3]').forEach(el => el.outerHTML = logo3d(+el.dataset.l3, el.dataset.mini ? 'mini' : ''));
+setTimeout(dirBadges, 0);
 if (window.SERAFINE_RT && typeof window.SERAFINE_RT.use === 'function') boot();
 else if (window.SERAFINE_LIVE_ONLY) {
   bootScreen('No pudimos conectar con Serafine. Revisa tu conexión y vuelve a cargar la página.');

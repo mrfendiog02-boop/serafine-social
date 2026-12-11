@@ -133,6 +133,26 @@
 
   window.SERAFINE_RT = {use: async name => { await ready; return ({db, user, assets})[name] || null; }};
 
+  /* ---------- directos: avisos en tiempo real (la imagen va directa entre navegadores) ---------- */
+  window.SERAFINE_LIVEAPI = {
+    me: () => uid(),
+    /* sala común: quién está en directo ahora */
+    lobby(onList){
+      const ch = sb.channel('serafine-directos', {config:{presence:{key: uid() || 'anon-' + Math.random().toString(36).slice(2)}}});
+      const sync = () => { const list = []; Object.values(ch.presenceState()).forEach(arr => arr.forEach(p => { if (p && p.live && p.uid) list.push(p); })); onList(list); };
+      ch.on('presence', {event:'sync'}, sync).subscribe();
+      return {announce: info => ch.track(info || {live:false}), close: () => sb.removeChannel(ch)};
+    },
+    /* sala de un directo: señales para conectar la imagen, chat y corazones */
+    room(hostId, onMsg){
+      const ch = sb.channel('serafine-directo-' + hostId, {config:{broadcast:{self:false}}});
+      let ok; const joined = new Promise(r => ok = r);
+      ch.on('broadcast', {event:'m'}, ({payload}) => { if (payload && payload.from !== uid()) onMsg(payload); })
+        .subscribe(st => { if (st === 'SUBSCRIBED') ok(); });
+      return {send: async m => { await joined; return ch.send({type:'broadcast', event:'m', payload:{...m, from: uid()}}); }, close: () => sb.removeChannel(ch)};
+    }
+  };
+
   /* ---------- mensajes privados: dms/<idA>_<idB>/m/<autor>, solo los leen esas dos personas ---------- */
   window.SERAFINE_DM = {
     rows: {},
