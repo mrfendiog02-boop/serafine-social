@@ -24,7 +24,9 @@
     const owner = String(id).split('_')[0];
     return sb.storage.from(BUCKET).getPublicUrl(owner + '/' + id).data.publicUrl;
   };
-  window.SERAFINE_SIGNOUT = async () => { try { await sb.auth.signOut(); } catch (e) {} location.replace(location.pathname); };
+  /* al cerrar sesión, este dispositivo deja de recibir los avisos de esa cuenta */
+  const dropPush = async () => { try { const tk = localStorage.getItem('serafine-push-token'); if (tk) await sb.from('push_tokens').delete().eq('token', tk); localStorage.removeItem('serafine-push'); localStorage.removeItem('serafine-push-token'); } catch (e) {} };
+  window.SERAFINE_SIGNOUT = async () => { await dropPush(); try { await sb.auth.signOut(); } catch (e) {} location.replace(location.pathname); };
   /* eliminar la cuenta: lo exigen la App Store y Google Play */
   window.SERAFINE_DELETE = async () => {
     const id = uid(); if (!id) return;
@@ -138,6 +140,7 @@
   async function closeRoomCh(c){ let st; try { st = await sb.removeChannel(c); } catch (e) {} if (st !== 'ok') { try { c.teardown(); } catch (e) {} }
     try { sb.realtime.channels = sb.realtime.channels.filter(x => x !== c); } catch (e) {} }
   /* mejores amigos: claves secretas de mi lista (las calcula el servidor) */
+  window.SERAFINE_STAFF = {async banLive(host){ const {error} = await sb.rpc('ban_live', {host}); return !error; }};
   window.SERAFINE_CF = {async keys(uids){ if (!uids.length) return []; const {data, error} = await sb.rpc('cf_keys', {viewers:uids}); if (error) throw error; return data || []; }};
   window.SERAFINE_LIVEAPI = {
     me: () => uid(),
@@ -185,17 +188,24 @@
       setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000);
     },
     /* cambia solo MI documento de la conversación: dms/<conv>/m/<yo> */
+    /* cambia solo MI documento; si aún no se había cargado, primero se lee del servidor (así no se pierden mensajes anteriores)
+       y los envíos a una misma conversación van en fila */
     async mut(other, fn){
       const me = uid(); if (!me || !other || other === me) throw new Error('destino no válido');
       const conv = [me, other].sort().join('_'), path = 'dms/' + conv + '/m/' + me;
-      const cur = this.rows[path] || {items:{}};
-      const data = fn({items:{...(cur.items || {})}, rx:{...(cur.rx || {})}, seen:+cur.seen || 0});
-      const keep = Object.entries(data.items).sort((x, y) => x[1].ts - y[1].ts).slice(-300);
-      data.items = Object.fromEntries(keep);
-      const rxk = Object.keys(data.rx); if (rxk.length > 400) rxk.slice(0, rxk.length - 400).forEach(k => delete data.rx[k]);
-      this.rows[path] = data;
-      const {error} = await sb.from(TABLE).upsert({path, parent:'dms/' + conv + '/m', data, updated_at:new Date().toISOString()});
-      if (error) throw error;
+      this._q = this._q || {};
+      const job = (this._q[path] || Promise.resolve()).catch(() => {}).then(async () => {
+        let cur = this.rows[path];
+        if (!cur) { const {data, error} = await sb.from(TABLE).select('data').eq('path', path).maybeSingle(); if (error) throw error; cur = (data && data.data) || {items:{}}; }
+        const data = fn({items:{...(cur.items || {})}, rx:{...(cur.rx || {})}, seen:+cur.seen || 0});
+        const keep = Object.entries(data.items).sort((x, y) => x[1].ts - y[1].ts).slice(-300);
+        data.items = Object.fromEntries(keep);
+        const rxk = Object.keys(data.rx); if (rxk.length > 400) rxk.slice(0, rxk.length - 400).forEach(k => delete data.rx[k]);
+        this.rows[path] = data;
+        const {error} = await sb.from(TABLE).upsert({path, parent:'dms/' + conv + '/m', data, updated_at:new Date().toISOString()});
+        if (error) throw error;
+      });
+      this._q[path] = job; return job;
     },
     send(other, msg){
       const m = typeof msg === 'string' ? {t:msg} : (msg || {}), x = {ts:Date.now()};
@@ -234,9 +244,10 @@
   const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
   async function saveToken(token, platform){
     if (!uid() || !token) return false;
-    const {error} = await sb.from('push_tokens').upsert({token, user_id:uid(), platform, updated_at:new Date().toISOString()});
+    let {error} = await sb.rpc('claim_push_token', {p_token:token, p_platform:platform});
+    if (error) ({error} = await sb.from('push_tokens').upsert({token, user_id:uid(), platform, updated_at:new Date().toISOString()}));
     if (error) { console.warn('push token', error); return false; }
-    try { localStorage.setItem('serafine-push', '1'); } catch (e) {}
+    try { localStorage.setItem('serafine-push', '1'); localStorage.setItem('serafine-push-token', token); } catch (e) {}
     return true;
   }
   let pnWait = null, pnReady = false;
@@ -434,7 +445,7 @@
     const ident = (s.user.app_metadata && s.user.app_metadata.provider) || '';
     window.SERAFINE_ACCOUNT = ident === 'google' ? 'tu cuenta de Google' : ident === 'phone' ? 'tu número de teléfono' : s.user.email ? s.user.email : 'tu cuenta';
     window.SERAFINE_PASSWORD = ident === 'email' ? async pw => { const {error} = await sb.auth.updateUser({password:pw}); return error ? friendly(error) : ''; } : null;
-    window.SERAFINE_SIGNOUT_ALL = async () => { try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
+    window.SERAFINE_SIGNOUT_ALL = async () => { await dropPush(); try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
     box.hidden = true; box.innerHTML = '';
     resolveReady();
     resumePush();

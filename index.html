@@ -1059,10 +1059,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='ecc6c887'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='e58f58d1'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=ecc6c887"></script>
-<script src="auth.js?v=ecc6c887"></script>
+<script src="config.js?v=e58f58d1"></script>
+<script src="auth.js?v=e58f58d1"></script>
 <script>
 {
 /* =========================================================
@@ -1233,7 +1233,7 @@ const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|op
 const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
 const ver = u => verMark(u) + (u && u.staff ? ' ' + staffMark(u) : '');
 const uname = u => `<a href="#perfil" class="uname" data-act="prof" data-u="${u.id}">${esc(u.h)}</a>`;
-const num = n => n >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : n.toLocaleString('es');
+const num = n => (n = +n || 0) >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : n.toLocaleString('es');
 const money = n => n.toLocaleString('es', {style:'currency', currency:'USD'});
 const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
   return m < 1 ? 'ahora' : m < 60 ? 'hace '+Math.floor(m)+' min' : m < 1440 ? 'hace '+Math.floor(m/60)+' h' : m < 10080 ? 'hace '+Math.floor(m/1440)+' d' : 'hace '+Math.floor(m/10080)+' sem'; };
@@ -1326,8 +1326,8 @@ function comment(c, p){
   if (S.set.filter && BAD.test(c.t) && !S.showHid.has(key)) return `<div class="cm hid">Comentario oculto por el filtro de respeto<button class="link" data-act="showc" data-k="${esc(key)}">Ver</button></div>`;
   const mine = c.u === 'yo', postMine = p.u === 'yo';
   return `<div class="cm" data-cid="${esc(c.id)}"><div class="ctext">${uname(u)} ${rich(c.t)}
-    <span class="cmeta">${c.ts ? ago(c.ts).replace('hace ', '') : ''}${c.lk ? ` · ${num(c.lk)} Me gusta` : ''} · <button data-act="creply" data-id="${p.id}" data-c="${esc(c.r || c.id)}" data-h="${esc(u.h)}">Responder</button>${mine || postMine ? ` · <button data-act="cdel" data-id="${p.id}" data-c="${esc(c.id)}">${mine ? 'Eliminar' : 'Ocultar'}</button>` : ''}</span></div>
-    <button class="clike ${c.liked ? 'liked' : ''}" data-act="clike" data-id="${p.id}" data-c="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="Me gusta el comentario">${ic('heart')}</button></div>`;
+    <span class="cmeta">${c.ts ? ago(c.ts).replace('hace ', '') : ''}${c.lk ? ` · ${num(c.lk)} Me gusta` : ''} · <button data-act="creply" data-id="${esc(p.id)}" data-c="${esc(c.r || c.id)}" data-h="${esc(u.h)}">Responder</button>${mine || postMine ? ` · <button data-act="cdel" data-id="${esc(p.id)}" data-c="${esc(c.id)}">${mine ? 'Eliminar' : 'Ocultar'}</button>` : ''}</span></div>
+    <button class="clike ${c.liked ? 'liked' : ''}" data-act="clike" data-id="${esc(p.id)}" data-c="${esc(c.id)}" aria-pressed="${!!c.liked}" aria-label="Me gusta el comentario">${ic('heart')}</button></div>`;
 }
 function commentsHtml(p){
   p.c.forEach((c, i) => { if (!c.id) c.id = p.id + 'c' + i; });
@@ -1335,7 +1335,7 @@ function commentsHtml(p){
   const top = p.c.filter(c => !c.r || !ids.has(c.r)), reps = id => p.c.filter(c => c.r === id);
   const shown = open ? top : top.slice(-2);
   const hiddenCount = p.c.length - shown.reduce((a, c) => a + 1 + (open ? reps(c.id).length : Math.min(1, reps(c.id).length)), 0);
-  return (hiddenCount > 0 ? `<button class="more" data-act="expand" data-id="${p.id}">Ver los ${p.c.length} comentarios</button>` : '') +
+  return (hiddenCount > 0 ? `<button class="more" data-act="expand" data-id="${esc(p.id)}">Ver los ${p.c.length} comentarios</button>` : '') +
     shown.map(c => { const rs = reps(c.id), vis = open ? rs : rs.slice(-1);
       return comment(c, p) + (rs.length ? `<div class="replies">${vis.map(x => comment(x, p)).join('')}</div>` : ''); }).join('');
 }
@@ -1344,28 +1344,28 @@ function postCard(p){
   const follow = p.u !== 'yo' && !S.fol.has(p.u) ? `<button class="link" data-act="follow" data-u="${p.u}">Seguir</button>` : '';
   const likers = (p.likers || ['valeria.mar','camila.qz','lunaferrer'].filter(x => x !== p.u)).slice(0,2).map(U);
   const tags = (p.tags||[]).map(U).filter(Boolean);
-  return `<article class="post" data-id="${p.id}">
-    <header class="ph">${av(u,40,!(S.seen.has(p.u)))}<div class="who">${uname(u)} ${ver(u)}<small>${tags.length ? `<span class="tags">con ${tags.map(t => '@'+esc(t.h)).join(', ')}</span> · ` : ''}${p.loc ? esc(p.loc)+' · ' : ''}${esc(p.cat)}${p.excl ? ' · Exclusivo' : ''}</small></div>${follow}<button class="dots3" data-act="menu" data-id="${p.id}" aria-label="Opciones">${ic('more')}</button></header>
+  return `<article class="post" data-id="${esc(p.id)}">
+    <header class="ph">${av(u,40,!(S.seen.has(p.u)))}<div class="who">${uname(u)} ${ver(u)}<small>${tags.length ? `<span class="tags">con ${tags.map(t => '@'+esc(t.h)).join(', ')}</span> · ` : ''}${p.loc ? esc(p.loc)+' · ' : ''}${esc(p.cat)}${p.excl ? ' · Exclusivo' : ''}</small></div>${follow}<button class="dots3" data-act="menu" data-id="${esc(p.id)}" aria-label="Opciones">${ic('more')}</button></header>
     ${p.ad ? `<p class="adl">Colaboración pagada${tags.find(t => t.brand) ? ' con <b>'+esc(tags.find(t => t.brand).h)+'</b>' : ''}</p>` : ''}
-    <div class="media" data-id="${p.id}">${media(p)}</div>
+    <div class="media" data-id="${esc(p.id)}">${media(p)}</div>
     <div class="acts">
-      <button class="${p.liked?'liked':''}" data-act="like" data-id="${p.id}" aria-pressed="${p.liked}" aria-label="Me gusta">${ic('heart')}</button>
+      <button class="${p.liked?'liked':''}" data-act="like" data-id="${esc(p.id)}" aria-pressed="${p.liked}" aria-label="Me gusta">${ic('heart')}</button>
       <button data-act="cfocus" aria-label="Comentar">${ic('chat')}</button>
-      <button data-act="sendto" data-id="${p.id}" aria-label="Enviar por mensaje">${ic('send')}</button>
+      <button data-act="sendto" data-id="${esc(p.id)}" aria-label="Enviar por mensaje">${ic('send')}</button>
       <span class="sp"></span>
-      <button class="${saved?'saved':''}" data-act="save" data-id="${p.id}" aria-pressed="${saved}" aria-label="Guardar en colección">${ic('save')}</button>
+      <button class="${saved?'saved':''}" data-act="save" data-id="${esc(p.id)}" aria-pressed="${saved}" aria-label="Guardar en colección">${ic('save')}</button>
     </div>
     <div class="pb">
-      <p class="likes"><button data-act="llist" data-id="${p.id}" class="likes"${p.likes ? '' : ' disabled'}><span class="stack">${likers.map(l => av(l,22)).join('')}</span><span>${p.likes ? (likers.length ? `Le gusta a <b>${esc(likers[0].h)}</b>${p.likes > 1 ? ` y <b>${num(p.likes-1)} más</b>` : ''}` : `<b>${num(p.likes)}</b> Me gusta`) : 'Sé la primera persona en darle Me gusta'}</span></button></p>
+      <p class="likes"><button data-act="llist" data-id="${esc(p.id)}" class="likes"${p.likes ? '' : ' disabled'}><span class="stack">${likers.map(l => av(l,22)).join('')}</span><span>${p.likes ? (likers.length ? `Le gusta a <b>${esc(likers[0].h)}</b>${p.likes > 1 ? ` y <b>${num(p.likes-1)} más</b>` : ''}` : `<b>${num(p.likes)}</b> Me gusta`) : 'Sé la primera persona en darle Me gusta'}</span></button></p>
       ${p.cap ? `<p class="cap">${uname(u)} ${rich(p.cap)}</p>` : ''}
       ${commentsHtml(p)}
       <p class="when">${ago(p.ts)}${p.ed ? '<span class="ed">· Editado</span>' : ''}</p>
     </div>
     <div class="replying" hidden><span></span><button class="link" data-act="creplyx">Cancelar</button></div>
-    <form class="cform" data-id="${p.id}">${av(ME(),26)}<input name="t" maxlength="300" placeholder="Añade un comentario…" aria-label="Comentario" autocomplete="off"><button disabled>Publicar</button></form>
+    <form class="cform" data-id="${esc(p.id)}">${av(ME(),26)}<input name="t" maxlength="300" placeholder="Añade un comentario…" aria-label="Comentario" autocomplete="off"><button disabled>Publicar</button></form>
   </article>`;
 }
-const cell = (p, big) => `<button class="cell ${big?'big':''} ${p.type==='reel'?'tall':''}" data-act="open" data-id="${p.id}" aria-label="Abrir publicación de ${esc(U(p.u).h)}">${one(p.m[0], p.f, true)}
+const cell = (p, big) => `<button class="cell ${big?'big':''} ${p.type==='reel'?'tall':''}" data-act="open" data-id="${esc(p.id)}" aria-label="Abrir publicación de ${esc(U(p.u).h)}">${one(p.m[0], p.f, true)}
   ${!canSee(p) ? `<span class="lk">${ic('lock')}</span>` : p.m.length > 1 ? `<span class="multi">${ic('layers')}</span>` : p.type==='reel' ? `<span class="multi">${ic('play')}</span>` : ''}
   <span class="ovl"><span>${ic('heart')}${num(p.likes)}</span><span>${ic('chat')}${p.c.length}</span></span></button>`;
 
@@ -1401,16 +1401,16 @@ const VIEWS = {
   reels(){
     const rs = S.posts.filter(p => p.type === 'reel' && visible(p)).sort((a,b) => b.likes - a.likes);
     return `<div class="reels" id="reels">${rs.map(p => { const u = U(p.u), saved = isSaved(p.id), vid = S.blobs[p.id] || (p.m[0].v ? esc(blobUrl(p.m[0].v)) : null);
-      return `<section class="reel" data-id="${p.id}">${vid ? `<video src="${vid}" loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
+      return `<section class="reel" data-id="${esc(p.id)}">${vid ? `<video src="${vid}" loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
         ${vid ? `<button class="snd" data-act="mute" aria-label="Sonido">${ic(S.muted?'mute':'vol')}</button>` : ''}
         <div class="info"><div class="ph">${av(u,36)}<div class="who" style="color:#fff">${uname(u)} ${ver(u)}</div>${p.u!=='yo' && !S.fol.has(p.u) ? `<button class="btn sm line" style="color:#fff;border-color:rgb(255 255 255/.6)" data-act="follow" data-u="${p.u}">Seguir</button>` : ''}</div>
           <p>${rich(p.cap)}</p><span class="aud">${ic('music')} ${esc(p.audio || 'Audio original')}</span></div>
         <div class="side-acts">
-          <button class="${p.liked?'liked':''}" data-act="like" data-id="${p.id}" aria-label="Me gusta">${ic('heart')}${num(p.likes)}</button>
-          <button data-act="open" data-id="${p.id}" aria-label="Comentarios">${ic('chat')}${p.c.length}</button>
-          <button data-act="sendto" data-id="${p.id}" aria-label="Enviar">${ic('send')}</button>
-          <button class="${saved?'saved':''}" data-act="save" data-id="${p.id}" aria-label="Guardar">${ic('save')}</button>
-          <button data-act="menu" data-id="${p.id}" aria-label="Opciones">${ic('more')}</button>
+          <button class="${p.liked?'liked':''}" data-act="like" data-id="${esc(p.id)}" aria-label="Me gusta">${ic('heart')}${num(p.likes)}</button>
+          <button data-act="open" data-id="${esc(p.id)}" aria-label="Comentarios">${ic('chat')}${p.c.length}</button>
+          <button data-act="sendto" data-id="${esc(p.id)}" aria-label="Enviar">${ic('send')}</button>
+          <button class="${saved?'saved':''}" data-act="save" data-id="${esc(p.id)}" aria-label="Guardar">${ic('save')}</button>
+          <button data-act="menu" data-id="${esc(p.id)}" aria-label="Opciones">${ic('more')}</button>
         </div></section>`; }).join('') || `<div class="feed" style="padding-top:40px">${LIVE ? welcomeCard('reel') : '<p class="empty">No hay reels todavía.</p>'}</div>`}</div>`;
   },
   mensajes(){
@@ -1496,7 +1496,7 @@ const VIEWS = {
         ${S.colab ? '' : `<div class="nbtns" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="colab" data-v="aceptada">Aceptar</button><button class="btn sm line" data-act="colab" data-v="rechazada">Rechazar</button></div>`}</div>`;
       return `<div class="nt">${av(u,46)}<p>${uname(u)} ${ver(u)} ${esc(n.t)} <small>${ago(n.ts)}</small></p>
       ${n.f ? fbtn(n.u, 1)
-            : p ? `<button class="thumb" data-act="open" data-id="${p.id}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : ''}</div>`; };
+            : p ? `<button class="thumb" data-act="open" data-id="${esc(p.id)}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : ''}</div>`; };
     return `<div class="feed pad"><h1>Avisos</h1><p class="lead">Lo que pasó con tu cuenta.</p>${requestsBlock()}
       ${NS.length ? [['Hoy',0,24*H],['Esta semana',24*H,7*24*H],['Antes',7*24*H,Infinity]].map(([t,a,b]) => { const g = NS.filter(n => Date.now()-n.ts >= a && Date.now()-n.ts < b); return g.length ? `<h2 class="grp">${t}</h2>${g.map(row).join('')}` : ''; }).join('')
         : '<p class="empty">Aún no hay avisos. Cuando alguien te siga, comente o le guste algo tuyo, aparecerá aquí.</p>'}</div>`;
@@ -1515,7 +1515,7 @@ const VIEWS = {
         body = `<div class="sect pad"><h2>${esc(S.colOpen)}</h2><button class="link" data-act="colback">Todas las colecciones</button></div>${ps.length ? `<div class="grid">${ps.map(p => cell(p)).join('')}</div>` : '<p class="empty">Esta colección está vacía.</p>'}`; }
       else body = `<div class="cols pad">${Object.entries(S.cols).map(([n, ids]) => { const ps = ids.map(P).filter(Boolean);
         return `<button class="col" data-act="colopen" data-n="${esc(n)}"><span class="mos">${[0,1,2].map(k => `<span>${ps[k] ? one(ps[k].m[0], ps[k].f) : ''}</span>`).join('')}</span><b>${esc(n)}</b><small>${ps.length} ${ps.length===1?'elemento':'elementos'}</small></button>`; }).join('')}</div>`;
-    } else if (tab === 'sched') body = sched.length ? `<div class="pad">${sched.map(p => `<div class="sched"><span class="thumb">${one(p.m[0],p.f)}</span><div><b>${esc(p.cap.slice(0,60) || 'Sin descripción')}</b><small>${ic('clock')} ${esc(fdate(p.ts))}</small></div><button class="btn sm" data-act="pubnow" data-id="${p.id}">Publicar ya</button><button class="btn sm line" data-act="delpost" data-id="${p.id}">Cancelar</button></div>`).join('')}</div>` : '<p class="empty">No tienes publicaciones programadas. Elige fecha y hora al crear una.</p>';
+    } else if (tab === 'sched') body = sched.length ? `<div class="pad">${sched.map(p => `<div class="sched"><span class="thumb">${one(p.m[0],p.f)}</span><div><b>${esc(p.cap.slice(0,60) || 'Sin descripción')}</b><small>${ic('clock')} ${esc(fdate(p.ts))}</small></div><button class="btn sm" data-act="pubnow" data-id="${esc(p.id)}">Publicar ya</button><button class="btn sm line" data-act="delpost" data-id="${esc(p.id)}">Cancelar</button></div>`).join('')}</div>` : '<p class="empty">No tienes publicaciones programadas. Elige fecha y hora al crear una.</p>';
     else if (locked) body = privLock(u);
     else { const list = tab === 'reels' ? reels : tab === 'excl' ? excl : posts;
       body = list.length ? `<div class="grid">${paged('prof:' + id + '|' + tab, list, p => cell(p), 18)}</div>` : `<p class="empty">${me && tab==='posts' ? 'Todavía no has publicado nada. <a class="tag" href="#crear">Crea tu primera publicación</a>' : 'Nada por aquí todavía.'}</p>`; }
@@ -1534,7 +1534,7 @@ const VIEWS = {
       <div class="pad"><div class="stats">
         <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? S.posts.filter(p => p.u === id && !p.arch && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
         <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="followers"><span class="si">${ic('heart')}</span><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></button>
-        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).length : num(200 + u.hue)}</b><small>seguidos</small></button>
+        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).filter(t => (LV.followers[t] || []).some(f => f[0] === u.uid)).length : num(200 + u.hue)}</b><small>seguidos</small></button>
         <div class="stat"><span class="si">${ic('spark')}</span><b>${num(likes)}</b><small>Me gusta</small></div>
       </div>
       ${me && !LIVE ? `<div class="hl">${HIGHLIGHTS.map(([n,s]) => `<button data-act="hl" data-s="${s}" data-n="${n}"><span class="c"><span>${art(s)}</span></span>${n}</button>`).join('')}</div>` : ''}</div>
@@ -1687,7 +1687,7 @@ let ST = null, timer = null;
 const ov = $('#overlay');
 function openOv(html){ ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden'; }
 function hideOv(){ clearTimeout(timer); ST = null; ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; if (pend) scheduleRender(); }
-function closeOv(){ hideOv(); render(); }
+function closeOv(){ if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); render(); }
 const openPost = id => openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>${postCard(P(id))}</div>`);
 const sheet = items => openOv(`<div class="sheet" role="menu">${items.map(([t,a,extra,cls]) => `<button role="menuitem" class="${cls||''}" data-act="${a}" ${extra||''}>${t}</button>`).join('')}<button data-act="close">Cancelar</button></div>`);
 
@@ -2097,9 +2097,9 @@ document.addEventListener('change', e => {
   else if (t.id === 'slocon') { d.st.locOn = t.checked; render(); }
   else if (t.id === 'sclose') { d.st.close = t.checked; if (t.checked && !closeList().length) { d.st.close = false; render(); closeOpen(); return toast('Primero elige quién está en tu lista ★'); } render(); }
   else if (t.id === 'dmphoto' && t.files[0]) { const f = t.files[0]; t.value = ''; if (!/^image\//.test(f.type)) return toast('Elige una imagen.');
-    readImage(f, LIVE ? 1440 : 900, async url => { if (!url) return toast('No se pudo leer la imagen.'); const chk = await screenMedia([url]); if (!chk) return;
-      if (!LIVE) return dmSendMsg({a:url});
-      toast('Enviando foto…'); const id = await upload(blobFromDataURL(url)); if (id) dmSendMsg({a:id}); }); }
+    const c0 = curChat(); readImage(f, LIVE ? 1440 : 900, async url => { if (!url) return toast('No se pudo leer la imagen.'); const chk = await screenMedia([url]); if (!chk) return;
+      if (!LIVE) return dmSendMsg({a:url}, c0);
+      toast('Enviando foto…'); const id = await upload(blobFromDataURL(url)); if (id) dmSendMsg({a:id}, c0); }); }
   else if (t.name === 'theme') { S.set.theme = t.value; save(); applyTheme(); }
   else if (t.name === 'acc') { if (t.value === 'propio') { $('#acccol') && $('#acccol').click(); } S.set.acc = t.value; save(); applyTheme(); }
   else if (t.id === 'acccol' && okHex(t.value)) { S.set.acc = 'propio'; S.set.accC = t.value; save(); applyTheme(); const own = t.closest('.own'); if (own) { own.style.setProperty('--c', t.value); own.querySelector('input[type=radio]').checked = true; } }
@@ -2223,6 +2223,7 @@ const idOf = u => u === MEID ? 'yo' : u;
 const uid36 = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const clone = o => JSON.parse(JSON.stringify(o || {}));
 const str = (v, n) => String(v ?? '').slice(0, n);
+const okKey = k => typeof k === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(k);   // ids que vienen de otras personas: solo letras, números, - y _
 const okId = x => typeof x === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(x) ? x : undefined;
 const cleanMedia = m => ({s: +(m && m.s) || 1, a: okId(m && m.a), v: okId(m && m.v), t: okId(m && m.t)});
 const cleanPoll = pl => pl && typeof pl === 'object' ? {q:str(pl.q, 60), a:str(pl.a, 20) || 'Sí', b:str(pl.b, 20) || 'No'} : null;
@@ -2245,10 +2246,19 @@ function put(path, data){
     q.busy = false;
   })();
 }
-function putMy(k){ dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k]); }
+/* nunca se escribe un documento propio antes de haberlo leído del servidor: así no se borra lo que ya había (seguidos, me gusta…) */
+const pendingMy = new Set();
+function putMy(k){ if (LIVE && !loaded.has(k)) { pendingMy.add(k); return; } dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k]); }
+let PRIV_OK = false;
 let pvt = null;
-function savePrivate(){ clearTimeout(pvt); pvt = setTimeout(() => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}}), 700); }
-function modWrite(fn){ const m = clone(R.mod); fn(m); R.mod = m; put('mod/state', m); rebuild(); }
+function savePrivate(){ if (LIVE && !PRIV_OK) return; clearTimeout(pvt); pvt = setTimeout(() => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}}), 700); }
+function modWrite(fn){
+  const apply = cur => { const m = clone(cur); fn(m); R.mod = m; put('mod/state', m); rebuild(); scheduleRender(); };
+  if (!LIVE) return apply(R.mod);
+  /* se aplica una sola vez sobre la versión más reciente del servidor, para no pisar cambios de otras personas del equipo */
+  Promise.race([DB.doc('mod/state').get(), new Promise((_, rj) => setTimeout(() => rj(0), 4000))])
+    .then(snap => apply(snap && snap.exists ? snap.data() || {} : {}), () => apply(R.mod));
+}
 
 /* archivos */
 const imgBlob = async u => { try { return String(u).startsWith('data:') ? blobFromDataURL(u) : await fetch(u).then(r => { if (!r.ok) throw new Error('img'); return r.blob(); }); } catch (e) { return null; } };
@@ -2281,20 +2291,20 @@ function rebuild(quiet){
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
       av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
       type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], member:memberActive((R.mod.members || {})[u]), song:cleanSong(p.song),
-      vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
+      vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), link2:safeUrl(p.vr.link2), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
   if (!users.yo) users.yo = {id:'yo', uid:MEID, h:'tu_usuario', n:'Tú', hue:330, cat:'', bio:'', links:[], fol:0};
   S.users = users;
   const likes = {};
   Object.entries(acts).forEach(([u, x]) => { if (!users[idOf(u)]) return; Object.entries((x && x.likes) || {}).forEach(([pid, ts]) => (likes[pid] = likes[pid] || []).push([u, +ts || 0])); });
   const cm = {};
-  Object.entries(coms).forEach(([u, d]) => { if (!users[idOf(u)] || (susp[u] && u !== MEID)) return; Object.entries((d && d.items) || {}).forEach(([cid, x]) => { if (!x || !x.p || (R.mod.hiddenC || {})[cid]) return;
+  Object.entries(coms).forEach(([u, d]) => { if (!users[idOf(u)] || (susp[u] && u !== MEID)) return; Object.entries((d && d.items) || {}).forEach(([cid, x]) => { if (!x || !okKey(cid) || !okKey(x.p) || (x.r && !okKey(x.r)) || (R.mod.hiddenC || {})[cid]) return;
     (cm[x.p] = cm[x.p] || []).push({u:idOf(u), uid:u, t:str(x.t, 300), ts:+x.ts || 0, id:cid, r:x.r ? str(x.r, 40) : null}); }); });
   const clk = {};
   Object.entries(acts).forEach(([u, x]) => { if (!users[idOf(u)]) return; Object.keys((x && x.clikes) || {}).forEach(cid => (clk[cid] = clk[cid] || []).push(u)); });
   Object.values(cm).forEach(arr => arr.forEach(c => { c.lk = (clk[c.id] || []).length; c.liked = !!((MY.acts.clikes || {})[c.id]); }));
   const list = [];
   Object.entries(posts).forEach(([u, d]) => { if (!users[idOf(u)]) return;
-    Object.entries((d && d.items) || {}).forEach(([pid, x]) => { if (!x) return; const lk = (likes[pid] || []).sort((a, b) => b[1] - a[1]);
+    Object.entries((d && d.items) || {}).forEach(([pid, x]) => { if (!x || !okKey(pid)) return; const lk = (likes[pid] || []).sort((a, b) => b[1] - a[1]);
       list.push({id:pid, type:x.type === 'reel' ? 'reel' : 'post', u:idOf(u), m:(Array.isArray(x.m) && x.m.length ? x.m : [{s:1}]).slice(0, 10).map(cleanMedia), f:okFilter(x.f),
         cap:str(x.cap, 2200), cat:str(x.cat, 40), loc:str(x.loc, 60), ad:!!x.ad, excl:!!x.excl, audio:str(x.audio, 60),
         tags:(Array.isArray(x.tags) ? x.tags : []).map(idOf).filter(t => users[t]), ts:+x.ts || 0,
@@ -2345,7 +2355,7 @@ function dmDelete(k){ const c = curChat(), m = dmMsg(k); if (!c || !m || !m.me) 
   c.m = c.m.filter(x => x !== m);
   if (LIVE && DMON()) window.SERAFINE_DM.del(uidOf(c.u), m.k).catch(() => toast('No se pudo eliminar.')); else save();
   hideOv(); toast('Mensaje eliminado'); render(); }
-function dmSendMsg(msg){ const c = curChat(); if (!c) return;
+function dmSendMsg(msg, c0){ const c = c0 || curChat(); if (!c) return;
   const rp = S.dmReply && S.dmReply.conv === (c.conv || c.u) ? S.dmReply : null;
   if (rp) msg.r = {k:rp.k, me:rp.me, w:rp.w, t:rp.t}; S.dmReply = null;
   if (LIVE && DMON()) return dmSend(c.u, msg);
@@ -2357,13 +2367,13 @@ async function dmRecStart(){
   let st; try { st = await navigator.mediaDevices.getUserMedia({audio:true}); } catch (e) { return toast('Permite el micrófono para grabar notas de voz.'); }
   const mime = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
   const r = new MediaRecorder(st, mime ? {mimeType:mime, audioBitsPerSecond:32000} : undefined), parts = [];
-  REC = {r, st, parts, t0:Date.now(), send:false, timer:setInterval(() => { if (!REC) return; const el = $('#rect'), sec = (Date.now() - REC.t0) / 1000; if (el) el.textContent = fmtDur(sec); if (sec >= (LIVE ? 60 : 30)) dmRecStop(true); }, 250)};
+  REC = {r, st, parts, conv:curChat(), t0:Date.now(), send:false, timer:setInterval(() => { if (!REC) return; const el = $('#rect'), sec = (Date.now() - REC.t0) / 1000; if (el) el.textContent = fmtDur(sec); if (sec >= (LIVE ? 60 : 30)) dmRecStop(true); }, 250)};
   r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
   r.onstop = () => { const rec = REC; REC = null; if (!rec) return; clearInterval(rec.timer); rec.st.getTracks().forEach(t => t.stop()); render();
     if (!rec.send || !parts.length) return; const d = Math.round((Date.now() - rec.t0) / 1000); if (d < 1) return toast('La nota de voz es muy corta.');
     const blob = new Blob(parts, {type:(r.mimeType || 'audio/webm').split(';')[0]});
-    if (LIVE) { toast('Enviando nota de voz…'); upload(blob).then(id => { if (id) dmSendMsg({v:id, d}); }); }
-    else { const fr = new FileReader(); fr.onload = () => dmSendMsg({v:fr.result, d}); fr.readAsDataURL(blob); } };
+    if (LIVE) { toast('Enviando nota de voz…'); upload(blob).then(id => { if (id) dmSendMsg({v:id, d}, rec.conv); }); }
+    else { const fr = new FileReader(); fr.onload = () => dmSendMsg({v:fr.result, d}, rec.conv); fr.readAsDataURL(blob); } };
   r.start(); render();
 }
 function dmRecStop(send){ if (!REC) return; REC.send = send; try { REC.r.stop(); } catch (e) { clearInterval(REC.timer); REC = null; render(); } }
@@ -2410,7 +2420,7 @@ function dmSend(uid, t, silent){
 function liveStories(){
   const out = [];
   Object.entries(LV.sts || {}).forEach(([u, d]) => { const id = idOf(u); if (u === MEID || !S.users[id] || S.blocked.has(id) || S.users[id].susp || !canView(id)) return;
-    const fr = Object.entries((d && d.items) || {}).filter(([sid, x]) => x && Date.now() - x.ts < 24*H && !(R.mod.hiddenS || {})[sid]).sort((a, b) => a[1].ts - b[1].ts)
+    const fr = Object.entries((d && d.items) || {}).filter(([sid, x]) => x && okKey(sid) && Date.now() - x.ts < 24*H && !(R.mod.hiddenS || {})[sid]).sort((a, b) => a[1].ts - b[1].ts)
       .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), loc:str(x.loc, 60) || null, close:x.close ? 1 : 0, ts:+x.ts}));
     if (fr.length) out.push({u:id, fr, ts:fr[fr.length-1].ts}); });
   return out;
@@ -2503,7 +2513,7 @@ function staffSection(){
 function modView(){
   if (!LIVE || !ADMIN) return `<div class="set"><h1>Moderación</h1><p class="lead">Esta sección es solo para quienes administran la comunidad.</p></div>`;
   const handled = R.mod.handled || {}, reps = [], tickets = [];
-  Object.entries(R.reports).forEach(([u, d]) => Object.entries((d && d.items) || {}).forEach(([rid, x]) => { const k = u + ':' + rid; if (!x || handled[k]) return;
+  Object.entries(R.reports).forEach(([u, d]) => Object.entries((d && d.items) || {}).forEach(([rid, x]) => { const k = rid; if (!x || handled[k] || handled[u + ':' + rid]) return;
     if (x.sup) tickets.push({k, from:u, kind:str(x.k, 60), t:str(x.t, 1000), ts:+x.ts || 0});
     else reps.push({k, p:x.p, u:x.u, r:str(x.r, 60), auto:!!x.auto, ts:+x.ts || 0}); }));
   reps.sort((a, b) => a.ts - b.ts); tickets.sort((a, b) => a.ts - b.ts);
@@ -2515,20 +2525,20 @@ function modView(){
     ${selfSection()}
     ${staffSection()}
     <div class="kpis modk"><div class="kpi"><small>Reportes pendientes</small><b>${reps.length}</b></div><div class="kpi"><small>Mensajes de soporte</small><b>${tickets.length}</b></div><div class="kpi"><small>Fuera de plazo</small><b class="${late ? 'warnc' : ''}">${late}</b></div><div class="kpi"><small>Cuentas suspendidas</small><b>${susp.length}</b></div></div>
-    <section><h2>Reportes pendientes (${reps.length})</h2>${reps.length ? reps.map(x => { const p = x.p && P(x.p), tu = x.u ? U(idOf(x.u)) : p ? U(p.u) : null, au = p ? p.u : tu && tu.id;
-      return `<div class="modrow">${p ? `<button class="thumb" data-act="open" data-id="${p.id}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : tu ? av(tu, 46) : ''}
+    <section><h2>Reportes pendientes (${reps.length})</h2>${reps.length ? reps.map(x => { const p = x.p && P(x.p), tu = x.u && S.users[idOf(x.u)] ? U(idOf(x.u)) : p ? U(p.u) : null, au = p ? p.u : tu && tu.id;
+      return `<div class="modrow">${p ? `<button class="thumb" data-act="open" data-id="${esc(p.id)}" aria-label="Ver publicación">${one(p.m[0], p.f)}</button>` : tu ? av(tu, 46) : ''}
         <div><b>${x.auto ? 'Revisión automática · ' : ''}${esc(x.r)}</b> ${slaTag(x.ts)}<br><small>${p ? 'Publicación de ' + esc(U(p.u).h) : tu ? 'Cuenta ' + esc(tu.h) : 'Contenido eliminado'} · ${ago(x.ts)}</small></div>
-        <div class="modbtns">${p && !p.modHidden ? `<button class="btn sm" data-act="modrm" data-id="${p.id}" data-k="${esc(x.k)}">Retirar</button>` : ''}${au && au !== 'yo' && !U(au).susp ? `<button class="btn sm line" data-act="modsuspask" data-u="${au}" data-k="${esc(x.k)}" style="color:var(--warn)">Suspender</button>` : ''}<button class="btn sm line" data-act="modok" data-k="${esc(x.k)}">Descartar</button></div></div>`; }).join('') : '<p class="note">No hay reportes pendientes.</p>'}</section>
-    <section><h2>Mensajes de soporte (${tickets.length})</h2>${tickets.length ? tickets.map(x => { const u = U(idOf(x.from));
+        <div class="modbtns">${p && !p.modHidden ? `<button class="btn sm" data-act="modrm" data-id="${esc(p.id)}" data-k="${esc(x.k)}">Retirar</button>` : ''}${au && au !== 'yo' && !U(au).susp ? `<button class="btn sm line" data-act="modsuspask" data-u="${au}" data-k="${esc(x.k)}" style="color:var(--warn)">Suspender</button>` : ''}<button class="btn sm line" data-act="modok" data-k="${esc(x.k)}">Descartar</button></div></div>`; }).join('') : '<p class="note">No hay reportes pendientes.</p>'}</section>
+    <section><h2>Mensajes de soporte (${tickets.length})</h2>${tickets.length ? tickets.map(x => { const u = S.users[idOf(x.from)] || {id:'', h:'cuenta eliminada', n:'?', hue:0};
       return `<div class="modrow">${av(u, 46)}<div><b>${esc(x.kind)}</b> ${slaTag(x.ts)}<br><small>De @${esc(u.h)} · ${ago(x.ts)}</small><p class="note" style="margin:6px 0 0;white-space:pre-wrap">${esc(x.t)}</p></div>
-        <div class="modbtns">${DMON() ? `<button class="btn sm" data-act="dm" data-u="${u.id}">Responder</button>` : ''}<button class="btn sm line" data-act="modok" data-k="${esc(x.k)}">Resuelto</button></div></div>`; }).join('') : '<p class="note">No hay mensajes de soporte.</p>'}</section>
+        <div class="modbtns">${DMON() && u.id ? `<button class="btn sm" data-act="dm" data-u="${esc(u.id)}">Responder</button>` : ''}<button class="btn sm line" data-act="modok" data-k="${esc(x.k)}">Resuelto</button></div></div>`; }).join('') : '<p class="note">No hay mensajes de soporte.</p>'}</section>
     <section><h2>Solicitudes de verificación (${vreq.length})</h2>${vreq.length ? vreq.map(u => `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b> ${utag(u, 1)}<br><small>Pide verificarse como <b>${esc(vtLabel(u.vr.type).toLowerCase())}</b> · ${num(u.fol)} seguidores · ${ago(u.vr.ts)}</small>
         <br><small>${esc(u.vr.why)}</small>${u.vr.link ? `<br><a class="tag" href="${esc(u.vr.link)}" target="_blank" rel="noopener noreferrer">${esc(u.vr.link.replace(/^https:\/\//, '').slice(0, 50))}</a>` : ''}${u.vr.link2 && /^https:\/\//.test(u.vr.link2) ? ` · <a class="tag" href="${esc(u.vr.link2)}" target="_blank" rel="noopener noreferrer">${esc(u.vr.link2.replace(/^https:\/\//, '').slice(0, 50))}</a>` : ''}</div>
         <button class="btn sm" data-act="modver" data-u="${u.id}">Verificar</button><button class="btn sm line" data-act="modrejask" data-u="${u.id}">Rechazar</button></div>`).join('') : '<p class="note">No hay solicitudes.</p>'}</section>
     ${memberSection()}
     <section><h2>Cuentas suspendidas (${susp.length})</h2>${susp.length ? susp.map(([k, s]) => { const u = U(idOf(k));
       return `<div class="modrow">${av(u, 46)}<div><b>${esc(u.h)}</b><br><small>${esc(str(s && s.why, 80))} · ${ago(+(s && s.ts) || 0)}</small></div><button class="btn sm line" data-act="modunsusp" data-u="${u.id}">Reactivar</button></div>`; }).join('') : '<p class="note">Ninguna cuenta suspendida.</p>'}</section>
-    <section><h2>Publicaciones retiradas (${hidden.length})</h2>${hidden.length ? hidden.map(p => `<div class="modrow"><span class="thumb">${one(p.m[0], p.f)}</span><div><b>${esc(U(p.u).h)}</b><br><small>${esc(p.cap.slice(0, 60))}${p.m.some(it => bad[it.a] || bad[it.v]) ? ' · marcada por la revisión automática' : ''}</small></div><button class="btn sm line" data-act="modunhide" data-id="${p.id}">Restaurar</button></div>`).join('') : '<p class="note">Nada retirado.</p>'}</section></div>`;
+    <section><h2>Publicaciones retiradas (${hidden.length})</h2>${hidden.length ? hidden.map(p => `<div class="modrow"><span class="thumb">${one(p.m[0], p.f)}</span><div><b>${esc(U(p.u).h)}</b><br><small>${esc(p.cap.slice(0, 60))}${p.m.some(it => bad[it.a] || bad[it.v]) ? ' · marcada por la revisión automática' : ''}</small></div><button class="btn sm line" data-act="modunhide" data-id="${esc(p.id)}">Restaurar</button></div>`).join('') : '<p class="note">Nada retirado.</p>'}</section></div>`;
 }
 function campForm(){
   openOv(`<div class="modal"><form id="camp" class="in"><h2>Publicar campaña</h2><p class="lead">La verán todos los creadores de Serafine.</p>
@@ -2588,7 +2598,7 @@ async function livePublishStory(s, btn, review){
 function liveDelete(id){
   const x = (MY.posts.items || {})[id]; if (!x) return;
   delete MY.posts.items[id]; putMy('posts'); rebuild(true);
-  if (AST) (x.m || []).forEach(it => [it.a, it.v].forEach(a => a && AST.delete(a).catch(() => {})));
+  if (AST) (x.m || []).forEach(it => [it.a, it.v, it.t].forEach(a => a && AST.delete(a).catch(() => {})));
 }
 
 /* render sin interrumpir a quien escribe */
@@ -2632,14 +2642,24 @@ async function boot(){
       S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : [];
       if (d.cols && typeof d.cols === 'object') S.cols = clone(d.cols); if (!S.cols.General) S.cols.General = [];
       if (d.set && typeof d.set === 'object') S.set = {...S.set, ...d.set, n:{...S.set.n, ...(d.set.n || {})}}; applyTheme(); }
-  } catch (e) {}
+    PRIV_OK = true;
+  } catch (e) {
+    /* si tarda, se sigue intentando leer en segundo plano; mientras tanto no se guarda nada privado para no borrar lo que hay */
+    const retry = () => DB.doc('data/users/' + MEID + '/state').get().then(snap => { const d = snap && snap.exists ? snap.data() || {} : {};
+      S.blocked = new Set([...(d.blocked || []), ...S.blocked]); S.hidden = new Set([...(d.hidden || []), ...S.hidden]); S.seen = new Set([...(d.seen || []), ...S.seen]);
+      S.readAt = Math.max(+d.readAt || 0, S.readAt || 0); S.dmRead = {...((d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {}), ...(S.dmRead || {})};
+      S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : (S.archS || []); if (d.cols && typeof d.cols === 'object') S.cols = {...clone(d.cols), ...S.cols};
+      if (d.set && typeof d.set === 'object') S.set = {...d.set, ...S.set, n:{...(d.set.n || {}), ...S.set.n}};
+      PRIV_OK = true; applyTheme(); rebuild(); scheduleRender(); }, () => setTimeout(retry, 5000));
+    setTimeout(retry, 2000);
+  }
   let ready = false;
   const slow = setTimeout(() => { if (!ready) bootScreen('Tardamos en conectar. Revisa tu conexión: seguimos intentándolo.', true); }, 10000);
   const keys = [['profiles','profiles','profile'],['posts','posts','posts'],['acts','acts','acts'],['comments','comments','comments'],['stories','stories','stories'],['cstories','cstories','cstories'],['campaigns','camps',null],['reports','reports','reports'],['apps','apps','apps']];
   keys.forEach(([col, key, my]) => DB.collection(col).onSnapshot(snap => {
     const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); }); R[key] = o;
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
-    if (my && !snap.metadata.fromCache) loaded.add(my);
+    if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); }
     if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || '');
       if (DMON()) { window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); if (window.SERAFINE_DM.onTyping) window.SERAFINE_DM.onTyping(onTyping); } return; }
     rebuild();
@@ -3598,7 +3618,8 @@ function dirInvPop(){
     <span class="dir-ip-b"><button class="pill yes" data-act="dirjoin" data-u="${esc(x.uid)}">Ver directo</button><button class="pill no" data-act="dirinvdismiss" data-k="${esc(d.dataset.k)}">Ahora no</button></span>`;
   document.body.appendChild(d);
 }
-function dirList(){ return (dirApi() ? DIR.list : dirDemoList()).filter(x => x.uid !== dirMe() && !S.blocked.has(LIVE ? idOf(x.uid) : x.uid) && !dirBanned(x)); }
+const dirReal = x => !LIVE || +(((R.profiles[x.uid] || {}).live || {}).ts) === +x.ts;   // el directo tiene que estar anotado en el perfil de quien emite
+function dirList(){ return (dirApi() ? DIR.list : dirDemoList()).filter(x => x.uid !== dirMe() && dirReal(x) && !S.blocked.has(LIVE ? idOf(x.uid) : x.uid) && !dirBanned(x)); }
 function dirBadges(){
   const n = dirList().length;
   document.querySelectorAll('[data-livebadge]').forEach(b => { b.textContent = n || ''; b.hidden = !n; });
@@ -4006,7 +4027,9 @@ function dirTiles(){
 
 /* ---------- emitir ---------- */
 function dirGoLive(title){
-  Object.assign(DIR, {host:true, live:true, hostId:dirMe(), title, startTs:Date.now(), chat:[], peers:new Map(), vinfo:new Map(), reqs:new Map(), guests:new Map(), gsend:new Map(), invited:new Set()});
+  Object.assign(DIR, {host:true, live:true, hostId:dirMe(), title, startTs:Date.now(), chat:[], peers:new Map(), vinfo:new Map(), reqs:new Map(), guests:new Map(), gsend:new Map(), invited:new Set()})
+  /* el directo queda anotado en tu perfil (solo tú puedes escribirlo): así nadie puede hacerse pasar por ti en la lista de directos */
+  ;if (LIVE && MY.profile) { MY.profile.live = {ts:DIR.startTs}; putMy('profile'); };
   dirRoomOpen(ME(), title, true);
   if (!DIR.camTrack) DIR.camTrack = DIR.stream.getVideoTracks()[0];
   dirFxMount('.dir-tile.main');
@@ -4155,6 +4178,7 @@ function dirPanelDraw(){
 }
 function dirEnd(){
   const n = DIR.peers.size || DIR.demoViews || 0;
+  if (LIVE && MY.profile && MY.profile.live) { delete MY.profile.live; putMy('profile'); }
   [...(DIR.guests || new Map()).keys()].forEach(id => dirGuestOff(id, true));
   if (DIR.room) { DIR.room.send({t:'end'}); const rm = DIR.room; setTimeout(() => rm.close(), 800); }
   DIR.peers.forEach((pc, id) => dirDrop(id)); clearInterval(DIR.tick); clearInterval(DIR.demoT);
@@ -4407,7 +4431,9 @@ document.addEventListener('click', e => {
   else if (a === 'dirfxtab') { DIR.fxTab = b.dataset.i; dirFxRedraw(); }
   else if (a === 'dirfxbtn') { const pn = $('#dirfxp'), pp = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; if (!pn.hidden && pp) pp.hidden = true; } }
   else if (a === 'dirban') { if (!confirm('¿Terminar este directo por no cumplir las normas?')) return;
-    modWrite(m => { (m.liveban = m.liveban || {})[DIR.hostId] = Date.now(); }); toast('Directo terminado por el equipo de Serafine'); dirLeave(); }
+    const host = DIR.hostId, viaMod = () => ADMIN ? modWrite(m => { (m.liveban = m.liveban || {})[host] = Date.now(); }) : toast('No se pudo terminar el directo. Inténtalo otra vez.');
+    (window.SERAFINE_STAFF ? window.SERAFINE_STAFF.banLive(host).then(ok => { if (!ok) viaMod(); }) : Promise.resolve(viaMod())).then(() => {});
+    toast('Directo terminado por el equipo de Serafine'); dirLeave(); }
 }, true);
 document.addEventListener('submit', e => {
   if (e.target.id === 'dirsetf') { e.preventDefault(); e.stopImmediatePropagation(); dirSetupSubmit(e.target); }
@@ -4439,7 +4465,7 @@ VIEWS.archivo = function(){
   const posts = S.posts.filter(p => p.u === 'yo' && p.arch).sort((a, b) => b.arch - a.arch), sts = archStories();
   const fecha = ts => new Date(ts).toLocaleDateString('es', {day:'numeric', month:'short', year:'numeric'});
   const body = t === 'posts'
-    ? (posts.length ? `<div class="arch-grid">${posts.map(p => `<div class="arch-it"><button class="cell" data-act="open" data-id="${p.id}" aria-label="Abrir publicación archivada">${one(p.m[0], p.f, true)}</button><button class="pill yes" data-act="archpost" data-id="${p.id}">Mostrar en el perfil</button></div>`).join('')}</div>`
+    ? (posts.length ? `<div class="arch-grid">${posts.map(p => `<div class="arch-it"><button class="cell" data-act="open" data-id="${esc(p.id)}" aria-label="Abrir publicación archivada">${one(p.m[0], p.f, true)}</button><button class="pill yes" data-act="archpost" data-id="${esc(p.id)}">Mostrar en el perfil</button></div>`).join('')}</div>`
       : archEmpty('Aún no has archivado publicaciones', 'En el menú ··· de cualquiera de tus publicaciones elige «Archivar». Desaparece de tu perfil sin borrarse y la recuperas cuando quieras.'))
     : (sts.length ? `<div class="arch-grid st">${sts.map(s => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}</div>`).join('')}</div>`
       : archEmpty('Tu archivo de historias está vacío', 'Cuando tus historias cumplen 24 horas se guardan aquí solas, para que no pierdas ningún recuerdo.'));

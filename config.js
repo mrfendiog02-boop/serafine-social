@@ -10,7 +10,7 @@ window.SERAFINE_CONFIG = {
   // Correo de pagos y facturación (se muestra en la membresía y es el de la cuenta de Stripe de OPALO. INC).
   billing: 'cruxiardev@opaloinc.com',
   // Notificaciones en el navegador: clave PÚBLICA VAPID (ver LEEME.md → Notificaciones push). Déjala vacía si no las usas.
-  vapidPublicKey: '',
+  vapidPublicKey: 'BCJW9-X4EOqMgABDOzojKKhdvn273A8v_bhD-hIwrHpC6QmnDAdUq2nBijFgpf3z-1tJkzxZuwfy7lsP1UhvREo',
   // Membresía «Serafine Verificado»: precio que se muestra y enlace de pago de Stripe (Payment Link, empieza por https://buy.stripe.com/).
   // Mientras memberLink esté vacío, la app ofrece «Avísame cuando se abra».
   memberPrice: '7,99 $ al mes',
