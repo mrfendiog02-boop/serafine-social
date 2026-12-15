@@ -1059,10 +1059,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='e58f58d1'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='c38bb271'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=e58f58d1"></script>
-<script src="auth.js?v=e58f58d1"></script>
+<script src="config.js?v=c38bb271"></script>
+<script src="auth.js?v=c38bb271"></script>
 <script>
 {
 /* =========================================================
@@ -4037,7 +4037,7 @@ function dirGoLive(title){
   else { const v = $('#dirvid'); v.srcObject = DIR.stream; v.muted = true; v.classList.toggle('mirror', DIR.facing === 'user'); v.play().catch(() => {}); }
   dirStageOn();
   const api = dirApi();
-  if (api) { DIR.room = api.room(DIR.hostId, dirOnHost); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
+  if (api) { DIR.room = api.room(DIR.hostId, dirOnHost, {host:true}); dirChatOpen(api, DIR.hostId); dirAnnounce(); DIR.tick = setInterval(dirHostTick, 4000); }
   else dirDemoHost();
   dirSys('Estás en directo ♡ Saluda a tu comunidad. Con el botón de invitar puedes sumar a alguien a tu directo ✨');
 }
@@ -4049,8 +4049,8 @@ function dirHostTick(){
 }
 const dirIce = (pc, c) => { if (!c) return; if (pc._ready) pc.addIceCandidate(c).catch(() => {}); else (pc._q = pc._q || []).push(c); };
 const dirFlush = pc => { pc._ready = true; (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {})); pc._q = []; };
-function dirOnHost(m){
-  if (m.to && m.to !== DIR.hostId) return;
+function dirOnHost(m, src){
+  if (src === 'h' || (m.to && m.to !== DIR.hostId)) return;
   const g = DIR.guests.get(m.from);
   if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from);
     if (DIR.invited.has(m.from) && !dirFull() && !g) setTimeout(() => DIR.room && DIR.room.send({t:'invite', to:m.from, ...dirInfo()}), 1200); dirPanelDraw(); }
@@ -4064,7 +4064,7 @@ function dirOnHost(m){
   else if (m.t === 'gofer' && g) dirGuestAnswer(g, m);
   else if (m.t === 'gice' && g && g.pc) dirIce(g.pc, m.c);
   else if (m.t === 'gleave' && g) dirGuestOff(m.from, false);
-  else if (m.t === 'chat') dirChatAdd(m);
+  else if (m.t === 'chat') { if (!DIR.chatDb) dirChatAdd(m); }   // con chat verificado, se ignora el chat sin firmar
   else if (m.t === 'heart') dirHeart();
 }
 async function dirOffer(id, pc, re){
@@ -4181,6 +4181,7 @@ function dirEnd(){
   if (LIVE && MY.profile && MY.profile.live) { delete MY.profile.live; putMy('profile'); }
   [...(DIR.guests || new Map()).keys()].forEach(id => dirGuestOff(id, true));
   if (DIR.room) { DIR.room.send({t:'end'}); const rm = DIR.room; setTimeout(() => rm.close(), 800); }
+  if (DIR.chatDb) { DIR.chatDb.close(); DIR.chatDb = null; }
   DIR.peers.forEach((pc, id) => dirDrop(id)); clearInterval(DIR.tick); clearInterval(DIR.demoT);
   if (DIR.lobby) DIR.lobby.announce({live:false});
   dirStopStream(); Object.assign(DIR, {room:null, host:false, live:false, hostId:null, demoViews:0});
@@ -4209,14 +4210,14 @@ function dirJoin(hostUid){
   Object.assign(DIR, {host:false, hostId:hostUid, hostInfo:{n:u.n, h:u.h}, chat:[], iceQ:[], hostSid:null, gmeta:[], gstreams:new Map(), asked:false, up:null, myCam:null, amGuest:false});
   dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
   if (!api) return dirDemoView(u, x);
-  DIR.room = api.room(hostUid, dirOnViewer); DIR.room.send({t:'join', ...dirInfo()});
+  DIR.room = api.room(hostUid, dirOnViewer); dirChatOpen(api, hostUid); DIR.room.send({t:'join', ...dirInfo()});
   const pop = $('#dirinvpop'); if (pop) pop.remove();
   if (dirInvitesMe(x)) { DIR.invSeen = DIR.invSeen || new Set(); DIR.invSeen.add(x.uid + ':' + x.ts); setTimeout(() => { if (DIR.hostId === hostUid && !DIR.amGuest && !$('.dir-ask-card')) dirInvited(); }, 1500); }
   clearTimeout(DIR.joinT); DIR.joinT = setTimeout(() => { if (!DIR.pc || DIR.pc.connectionState !== 'connected') { const p = $('.dir-ph p'); if (p) p.textContent = 'Está tardando en conectar. Si no aparece la imagen, puede que tu red la bloquee: prueba con otra conexión.'; } }, 15000);
 }
-function dirOnViewer(m){
+function dirOnViewer(m, src){
   if (m.to && m.to !== MEID) return;
-  const fromHost = m.from === DIR.hostId;
+  const fromHost = m.from === DIR.hostId && src !== 'v';   // en el modo seguro, lo de quien emite solo llega por su canal
   if (m.t === 'offer' && fromHost) dirAnswer(m);
   else if (m.t === 'ice' && fromHost) { if (DIR.pc) dirIce(DIR.pc, m.c); else DIR.iceQ.push(m.c); }
   else if (m.t === 'stats' && fromHost) dirCount(m.v);
@@ -4231,7 +4232,7 @@ function dirOnViewer(m){
   else if (m.t === 'ganswer' && fromHost && DIR.up) DIR.up.setRemoteDescription(m.sdp).then(() => dirFlush(DIR.up)).catch(() => {});
   else if (m.t === 'gice' && fromHost && DIR.up) dirIce(DIR.up, m.c);
   else if (m.t === 'kick' && fromHost) { dirStopGuest(false); toast('@' + (DIR.hostInfo || {}).h + ' terminó tu participación en el directo'); }
-  else if (m.t === 'chat') dirChatAdd(m);
+  else if (m.t === 'chat') { if (!DIR.chatDb) dirChatAdd(m); }   // con chat verificado, se ignora el chat sin firmar
   else if (m.t === 'heart') dirHeart();
 }
 async function dirAnswer(m){
@@ -4301,6 +4302,7 @@ function dirLeave(){
   if (DIR.amGuest) dirStopGuest(true);
   if (DIR.asked && DIR.room) DIR.room.send({t:'reqno'});
   if (DIR.room) { DIR.room.send({t:'leave'}); const rm = DIR.room; setTimeout(() => rm.close(), 400); }
+  if (DIR.chatDb) { DIR.chatDb.close(); DIR.chatDb = null; }
   if (DIR.pc) try { DIR.pc.close(); } catch (e) {} clearTimeout(DIR.joinT); clearInterval(DIR.demoT);
   Object.assign(DIR, {room:null, pc:null, hostId:null, asked:false}); dirRoomClose();
   if (['directo', 'inicio'].includes(currentView()) && ov.hidden) scheduleRender(); setTimeout(dirInvPop, 600);
@@ -4318,11 +4320,20 @@ function dirChatAdd(m){
   d.innerHTML = `${av(who || {n:m.n, hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null}, 26)}<span><b>${esc(String((who && who.h) || m.h || '').slice(0, 30))}${badge}</b> ${esc(text)}</span>`;
   c.appendChild(d); while (c.children.length > 40) c.firstChild.remove(); c.scrollTop = c.scrollHeight;
 }
+/* chat verificado: si la sala está en modo seguro, los comentarios se guardan con la identidad real de quien escribe */
+function dirChatOpen(api, host){
+  if (DIR.chatDb) { DIR.chatDb.close(); DIR.chatDb = null; }
+  const room = DIR.room; if (!api.chat || !room || !room.ready) return;
+  room.ready.then(() => { if (DIR.room !== room || room.mode !== 'priv') return;
+    DIR.chatDb = api.chat(host, list => list.forEach(x => { if (x.from === MEID) return; const u = S.users[idOf(x.from)];
+      dirChatAdd({from:x.from, text:x.text, n:u ? u.n : '', h:u ? u.h : 'alguien', hue:u ? u.hue : 0}); })); });
+}
 function dirSend(f){
   const text = f.t.value.trim(); if (!text) return;
   const tg = textGuard(text); if (tg.block) return toast(blockMsg(tg.block));
   const me = ME(), m = {t:'chat', text, n:me.n, h:me.h, hue:me.hue, av:me.av || null};
-  dirChatAdd({...m, mine:true}); if (DIR.room) DIR.room.send(m); f.t.value = '';
+  dirChatAdd({...m, mine:true}); f.t.value = '';
+  if (DIR.chatDb) DIR.chatDb.send(text).then(ok => { if (!ok && DIR.room) DIR.room.send(m); }); else if (DIR.room) DIR.room.send(m);
 }
 function dirHeart(){
   const h = $('#dirhearts'); if (!h) return;
