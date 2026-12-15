@@ -154,19 +154,60 @@
     /* sala de un directo: señales para conectar la imagen, chat y corazones */
     /* La librería reutiliza un canal con el mismo nombre: si alguien sale y vuelve a entrar al mismo directo,
        primero se cierra del todo el canal anterior y luego se abre uno nuevo (si no, se quedaba «conectando» para siempre). */
-    room(hostId, onMsg){
-      const topic = 'serafine-directo-' + hostId; let ch = null, dead = false, ok; const joined = new Promise(r => ok = r);
-      const ready = (async () => {
-        await ROOM_CLOSING[topic];
-        const old = sb.getChannels().find(c => c.topic === 'realtime:' + topic); if (old) await closeRoomCh(old);
-        if (dead) return;
-        ch = sb.channel(topic, {config:{broadcast:{self:false}}});
-        ch.on('broadcast', {event:'m'}, ({payload}) => { if (payload && payload.from !== uid()) onMsg(payload); })
-          .subscribe(st => { if (st === 'SUBSCRIBED') ok(); });
+    /* Sala de un directo.
+       Modo seguro (si la base de datos tiene las reglas de directos): dos canales privados,
+         dirh:<host> → solo quien emite puede escribir (nadie puede hacerse pasar por ella)
+         dirv:<host> → quienes miran le escriben a quien emite
+       Si esas reglas aún no existen, se usa el canal público de siempre (modo «pub»).
+       onMsg(payload, src) → src = 'h' (seguro, de quien emite), 'v' (de alguien que mira) o 'pub' */
+    room(hostId, onMsg, opt){
+      const amHost = !!(opt && opt.host), r = {mode:null};
+      const open = (topic, priv, src) => {
+        let ch = null, dead = false, okf, st0 = null; const joined = new Promise(res => okf = res);
+        const ready = (async () => {
+          await ROOM_CLOSING[topic];
+          const old = sb.getChannels().find(c => c.topic === 'realtime:' + topic); if (old) await closeRoomCh(old);
+          if (dead) return;
+          ch = sb.channel(topic, {config:{private:priv, broadcast:{self:false}}});
+          ch.on('broadcast', {event:'m'}, ({payload}) => { if (payload && payload.from !== uid() && !dead) onMsg(payload, src); })
+            .subscribe(st => { if (st === 'SUBSCRIBED') { st0 = 'ok'; okf('ok'); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { if (!st0) okf('err'); } });
+        })();
+        return {joined, send: async m => { await ready; if (!ch) return; if (await joined !== 'ok') return; return ch.send({type:'broadcast', event:'m', payload:{...m, from:uid()}}); },
+          close: () => { dead = true; const p = ROOM_CLOSING[topic] = ready.then(() => ch && closeRoomCh(ch)).catch(() => {}).then(() => { if (ROOM_CLOSING[topic] === p) delete ROOM_CLOSING[topic]; }); return p; }};
+      };
+      const settle = (async () => {
+        const h = open('dirh:' + hostId, true, 'h'), v = open('dirv:' + hostId, true, 'v');
+        const res = await Promise.race([Promise.all([h.joined, v.joined]), new Promise(res => setTimeout(() => res(['err']), 7000))]);
+        if (res.every(x => x === 'ok')) { r.mode = 'priv'; r.out = amHost ? h : v; r.parts = [h, v]; return; }
+        h.close(); v.close();
+        const p = open('serafine-directo-' + hostId, false, 'pub'); r.mode = 'pub'; r.out = p; r.parts = [p];
       })();
       return {
-        send: async m => { await ready; if (!ch) return; await joined; return ch.send({type:'broadcast', event:'m', payload:{...m, from: uid()}}); },
-        close: () => { dead = true; const p = ROOM_CLOSING[topic] = ready.then(() => ch && closeRoomCh(ch)).catch(() => {}).then(() => { if (ROOM_CLOSING[topic] === p) delete ROOM_CLOSING[topic]; }); return p; }
+        get mode(){ return r.mode; },
+        ready: settle,
+        send: async m => { await settle; return r.out && r.out.send(m); },
+        close: async () => { await settle; return Promise.all((r.parts || []).map(x => x.close())); }
+      };
+    },
+    /* chat del directo guardado en la base de datos (lchat/<host>/<autor>): la identidad de quien escribe la garantiza el servidor */
+    chat(hostId, onMsgs){
+      const parent = 'lchat/' + hostId, seen = {};
+      const emit = rows => { const out = []; rows.forEach(r => { const author = r.path.split('/')[2]; Object.entries((r.data && r.data.items) || {}).forEach(([k, x]) => {
+        const key = author + ':' + k; if (seen[key] || !x || Date.now() - (+x.ts || 0) > 4 * 3600 * 1000) return; seen[key] = 1; out.push({from:author, k, text:String(x.t || '').slice(0, 200), ts:+x.ts || 0}); }); });
+        out.sort((a, b) => a.ts - b.ts); if (out.length) onMsgs(out); };
+      sb.from(TABLE).select('path,data').eq('parent', parent).then(({data}) => emit(data || []), () => {});
+      const ch = sb.channel('lc' + (++chanN)).on('postgres_changes', {event:'*', schema:'public', table:TABLE, filter:'parent=eq.' + parent}, pl => { if (pl.new && pl.new.path) emit([pl.new]); }).subscribe();
+      let mine = null;
+      return {
+        async send(text){
+          const me = uid(); if (!me) return false; const path = parent + '/' + me;
+          if (!mine) { const {data} = await sb.from(TABLE).select('data').eq('path', path).maybeSingle(); mine = (data && data.data) || {items:{}}; }
+          const items = Object.entries(mine.items || {}).filter(([, x]) => x && Date.now() - x.ts < 4 * 3600 * 1000).sort((a, b) => a[1].ts - b[1].ts).slice(-19);
+          const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 5); items.push([k, {t:String(text).slice(0, 200), ts:Date.now()}]);
+          mine = {items:Object.fromEntries(items)}; seen[me + ':' + k] = 1;
+          const {error} = await sb.from(TABLE).upsert({path, parent, data:mine, updated_at:new Date().toISOString()}); return !error;
+        },
+        close(){ try { sb.removeChannel(ch); } catch (e) {} }
       };
     }
   };
