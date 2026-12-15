@@ -137,6 +137,8 @@
   const ROOM_CLOSING = {};
   async function closeRoomCh(c){ let st; try { st = await sb.removeChannel(c); } catch (e) {} if (st !== 'ok') { try { c.teardown(); } catch (e) {} }
     try { sb.realtime.channels = sb.realtime.channels.filter(x => x !== c); } catch (e) {} }
+  /* mejores amigos: claves secretas de mi lista (las calcula el servidor) */
+  window.SERAFINE_CF = {async keys(uids){ if (!uids.length) return []; const {data, error} = await sb.rpc('cf_keys', {viewers:uids}); if (error) throw error; return data || []; }};
   window.SERAFINE_LIVEAPI = {
     me: () => uid(),
     /* sala común: quién está en directo ahora */
