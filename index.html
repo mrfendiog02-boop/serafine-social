@@ -67,12 +67,13 @@ svg.ver{width:17px;height:17px;color:var(--roset);flex:none;vertical-align:-3px;
 .nav a.on{background:var(--soft);font-weight:700;color:var(--roset)}
 .badge{background:var(--rosek);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-left:auto;font-style:normal}
 .side .sp{flex:1;min-height:12px}
+.sideout{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;margin-top:6px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--mute);font:600 14px/1 inherit;cursor:pointer}.sideout:hover{background:var(--soft);color:var(--ink)}.sideout svg.i{width:20px;height:20px}
 .ngrp{margin:10px 14px 2px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}.side .brand+.ngrp{margin-top:0}
 .nav a{min-height:43px}
 .bottom a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px!important}.bottom a span{font-size:10.5px;font-weight:600;line-height:1}.bottom a.on span{font-weight:800}
 .tmenu{width:44px;height:44px;display:grid;place-items:center;position:relative;border:0;background:none;color:inherit;cursor:pointer}.tmenu .dot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--rose)}
 .allnav .anh{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:16px 0 2px}.allnav .anh:first-of-type{margin-top:6px}
-.allnav .setrow{width:100%}.allnav .setrow.on{background:var(--soft)}.allnav .setrow em.badge{position:static;color:#fff;min-width:22px;height:22px;display:grid;place-items:center;border-radius:999px;font-size:12px;padding:0 6px}
+.allnav .setrow{width:100%}.allnav .outrow{margin-top:14px;color:var(--warn)}.allnav .outrow .sri{color:var(--warn)}.allnav .setrow.on{background:var(--soft)}.allnav .setrow em.badge{position:static;color:#fff;min-width:22px;height:22px;display:grid;place-items:center;border-radius:999px;font-size:12px;padding:0 6px}
 .mini{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;border:1px solid var(--line)}
 .mini div{flex:1;line-height:1.3}.mini small{display:block;color:var(--mute);font-size:13px}
 #view{padding:26px 24px 90px}
@@ -282,7 +283,15 @@ svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.
 .link{color:var(--roset);font-weight:700;font-size:14px;min-height:44px;padding:0 8px}
 .dots3{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}
 .dots3:hover{background:var(--soft)}
-.adl{font-size:13px;color:var(--mute);padding:0 14px 8px;margin-top:-4px}
+.feedtabs{display:flex;align-items:center;gap:10px}.feedtabs .seg{flex:1}.algobtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap}.algobtn svg.i{width:18px;height:18px}@media (max-width:420px){.algobtn span{display:none}}
+.algocats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.algoc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-align:left;cursor:pointer;min-height:52px}.algoc small{font-weight:500;color:var(--mute);font-size:12px}.algoc.mas{border-color:var(--rose);background:var(--soft)}.algoc.mas small{color:var(--roset);font-weight:700}.algoc.menos{opacity:.75}.algoc.menos small{font-weight:700}.whyl{padding-left:20px;line-height:1.6;margin:0 0 12px}
+.tstat{display:flex;gap:12px;margin-bottom:12px}.tstat div{flex:1;background:var(--soft);border-radius:16px;padding:12px 14px}.tstat b{display:block;font-size:22px;font-family:var(--serif)}.tstat small{color:var(--mute)}
+.tbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:110px;align-items:end;margin:4px 0 16px}.tb{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}.tb i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:color-mix(in srgb,var(--rose) 35%,var(--soft))}.tb.hoy i{background:var(--rose)}.tb small{color:var(--mute);font-size:12px;text-transform:uppercase}
+.wbpop .in{text-align:center}.wbpop .wbi{font-size:44px;display:block;margin-bottom:4px}
+.cfilters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 12px}
+.crs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.crcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}.crh{display:flex;gap:12px;align-items:center}.crh small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}.crst div{background:var(--soft);border-radius:12px;padding:8px}.crst dt{font-size:11px;color:var(--mute);line-height:1.2}.crst dd{margin:2px 0 0;font-weight:700;font-size:16px}.crb{display:flex;gap:8px}.crb .btn{flex:1}
+.adl{font-size:13px;color:var(--mute);padding:0 14px 8px;margin-top:-4px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.aitag{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 10px;font:600 12px/1.6 inherit;cursor:pointer;min-height:26px}.st-ai{position:absolute;top:64px;left:14px;z-index:3;background:rgb(20 10 16/.6);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
 .adl b{color:var(--ink);font-weight:600}
 .media{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--soft);user-select:none;touch-action:pan-x pan-y}
 .car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -511,7 +520,8 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .hl{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
 .hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:500;width:72px}
 .hl .c{width:68px;height:68px;border-radius:50%;overflow:hidden;position:relative;border:2px solid var(--line)}
-.hl .c span{position:absolute;inset:3px;border-radius:50%;overflow:hidden}
+.hl .c span{position:absolute;inset:3px;border-radius:50%;overflow:hidden}.hl .c span img,.hl .c span svg{width:100%;height:100%;object-fit:cover}.hl .c.add span{display:grid;place-items:center;background:var(--soft);color:var(--roset)}.hl .c.add span svg{width:26px;height:26px}.hl button{min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hlpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}.hlpick label{position:relative;display:flex;flex-direction:column;gap:4px;cursor:pointer;font-size:12px;color:var(--mute)}.hlpick .hp{display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:2px solid transparent;position:relative}.hlpick .hp img,.hlpick .hp svg{width:100%;height:100%;object-fit:cover}.hlpick input{position:absolute;top:8px;right:8px;width:22px;height:22px;z-index:2;accent-color:var(--rose)}.hlpick input:checked+.hp{border-color:var(--rose)}.hlpick input:focus-visible+.hp{outline:2px solid var(--rose);outline-offset:2px}
 .hl .c svg{width:100%;height:100%}
 .tabs{display:flex;justify-content:center;gap:30px;border-top:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;min-height:50px;display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:var(--mute);border-top:2px solid transparent;margin-top:-1px}
@@ -649,6 +659,26 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .legal{white-space:pre-line;font-size:15px;color:var(--ink)}
 .gate{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 .gate .card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 60px -30px rgb(120 30 70/.35)}
+
+/* Entrada: portada + tarjeta */
+.gate:has(.gwrap){display:block;padding:0}
+.gwrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,460px);gap:clamp(24px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+.gwrap .card{width:100%;justify-self:center}
+.ghero{display:flex;flex-direction:column;gap:18px;min-width:0}
+.gh-brand{display:flex;align-items:center;gap:12px}.gh-brand b{font:italic 700 30px/1 var(--serif,Georgia,serif)}.gh-brand small{display:block;color:var(--mute);font-size:12px;letter-spacing:.2em;text-transform:lowercase}
+.gh-t{font:700 clamp(38px,5.4vw,64px)/1.02 var(--serif,Georgia,serif);margin:4px 0 0;letter-spacing:-.01em}.gh-t em{font-style:italic;background:linear-gradient(90deg,var(--rose),#a36bff 60%,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gh-l{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:0;max-width:520px;line-height:1.5}
+.gh-pics{position:relative;height:clamp(220px,26vw,300px);margin:6px 0 4px}
+.gh-pics figure{position:absolute;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 22px 40px -22px rgb(80 20 50/.55);border:4px solid var(--card);background:var(--soft)}
+.gh-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.gh-pics .p1{left:0;top:18px;width:36%;aspect-ratio:4/5;transform:rotate(-6deg)}.gh-pics .p2{left:30%;top:0;width:40%;aspect-ratio:4/5;z-index:2}.gh-pics .p3{left:64%;top:26px;width:34%;aspect-ratio:4/5;transform:rotate(5deg)}
+.gh-chip{position:absolute;left:10px;bottom:10px;background:rgb(255 255 255/.92);color:#2a0f1e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}.gh-chip.live{background:#c8133c;color:#fff}
+@media (prefers-reduced-motion:no-preference){.gh-pics .p1{animation:ghf 7s ease-in-out infinite}.gh-pics .p3{animation:ghf 8s ease-in-out -3s infinite}@keyframes ghf{50%{translate:0 -8px}}}
+.gh-who{list-style:none;padding:0;margin:0;display:grid;gap:12px}.gh-who li{display:flex;gap:12px;align-items:flex-start}.gh-who li>span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--roset)}.gh-who svg.i{width:20px;height:20px}.gh-who b{display:block}.gh-who small{color:var(--mute);font-size:14px;line-height:1.4}
+.gh-f{font-size:13px;color:var(--mute);margin:4px 0 0}
+.gwrap .card .credit,.gwrap .card p.credit{display:none}.gwrap .card .brand>svg,.gwrap .card .brand .sl{display:none}.gwrap .card .brand b{font-size:34px}.gh-chip{white-space:nowrap}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr;gap:18px;padding:14px 16px 28px;max-width:520px}.ghero{gap:10px;text-align:center;align-items:center}.gh-brand b{font-size:24px}.gh-brand .sl{--s:40px!important}.gh-chip{font-size:11px;padding:3px 8px;left:6px;bottom:6px}.gh-who,.gh-f{display:none}.gwrap .card .brand{display:none}.gh-t{font-size:34px}.gh-l{font-size:15px}.gh-pics{width:100%;height:170px;margin:2px 0}.gwrap .card .brand>svg,.gwrap .card .brand .sl{display:none}.gwrap .card .brand b{font-size:30px}.gwrap .card .credit{display:block}}
+.pwwrap{position:relative;display:block}.pwwrap input{padding-right:52px!important}.pweye{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;border-radius:12px}.pweye:hover{color:var(--ink)}.pweye svg{width:20px;height:20px}
 .gate .brand{justify-content:center;flex-direction:column;gap:0;text-align:center;margin-bottom:14px}
 .gate .brand>svg{width:84px;height:84px}
 .gate .brand b{font-size:44px}
@@ -738,7 +768,7 @@ a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
 .btn,.chip,.seg button,.nav a,.bottom a,.setrow{transition:transform .12s,background .15s,filter .15s}.chip:active,.seg button:active,.bottom a:active,.setrow:active{transform:scale(.97)}@media (prefers-reduced-motion:reduce){.chip:active,.seg button:active,.bottom a:active,.setrow:active,.btn:active{transform:none}}
 
 @media (max-width:1180px){.shell{grid-template-columns:240px minmax(0,1fr)}.right{display:none}}
-@media (max-width:1000px){.shell,.shell.wide{grid-template-columns:84px minmax(0,1fr)}.side span,.side .badge,.side .brand b,.side .brand small,.mini div{display:none}.ngrp{font-size:0;height:1px;background:var(--line);margin:8px 14px}.side .brand{padding:0 10px 24px}.mini{border:0;padding:6px}
+@media (max-width:1000px){.shell,.shell.wide{grid-template-columns:84px minmax(0,1fr)}.side span,.side .badge,.side .brand b,.side .brand small,.mini div{display:none}.sideout{justify-content:center}.ngrp{font-size:0;height:1px;background:var(--line);margin:8px 14px}.side .brand{padding:0 10px 24px}.mini{border:0;padding:6px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dm{grid-template-columns:280px minmax(0,1fr)}}
 @media (max-width:720px){
   .shell,.shell.wide{grid-template-columns:minmax(0,1fr)}.side{display:none}
@@ -1003,6 +1033,7 @@ img{pointer-events:none}
     <a href="#ajustes" data-nav="ajustes" title="Privacidad, notificaciones, apariencia y tu cuenta"><svg class="i"><use href="#i-gear"/></svg><span>Ajustes</span></a>
     <span class="sp"></span>
     <a class="mini" href="#perfil" id="mini" data-me></a>
+    <button class="sideout" type="button" data-act="logoutask" title="Cerrar sesión"><svg class="i"><use href="#i-out"/></svg><span>Cerrar sesión</span></button>
   </nav>
   <main id="view"></main>
   <aside class="right" id="right"></aside>
@@ -1050,6 +1081,7 @@ img{pointer-events:none}
   <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -1076,10 +1108,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='b7caf55e'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='1519c0b6'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=b7caf55e"></script>
-<script src="auth.js?v=b7caf55e"></script>
+<script src="config.js?v=1519c0b6"></script>
+<script src="auth.js?v=1519c0b6"></script>
 <script>
 {
 /* =========================================================
@@ -1152,14 +1184,13 @@ const CONVOS = [
   {u:'diego.rx', box:'principal', m:[[1,'¿Me pasas la rutina?',72],[0,'Te la mando mañana',70]]}
 ];
 const CAMPAIGNS = [
-  {id:'c1', b:'lumen.studio', t:'Lanzamiento del sérum de noche', cat:'Belleza', min:10000, pay:'800–1.200 USD', del:'1 reel + 3 historias', end:'Cierra el 12 dic', s:501},
-  {id:'c2', b:'aurea.joyas', t:'Colección Halo de anillos finos', cat:'Moda', min:5000, pay:'400–700 USD + piezas', del:'2 carruseles', end:'Cierra el 20 dic', s:502},
-  {id:'c3', b:'brisa.travel', t:'Escapadas de invierno', cat:'Viajes', min:50000, pay:'2.000 USD + viaje', del:'1 reel + 5 historias + guía', end:'Cierra el 5 ene', s:503},
-  {id:'c4', b:'nube.athletics', t:'Reto de 21 días', cat:'Fitness', min:20000, pay:'900 USD', del:'3 reels', end:'Cierra el 18 dic', s:504},
-  {id:'c5', b:'casa.olivo', t:'Menú de temporada', cat:'Comida', min:3000, pay:'Cena para dos + 250 USD', del:'1 publicación + 2 historias', end:'Cierra el 30 nov', s:505}
+  {id:'c1', b:'lumen.studio', t:'Lanzamiento del sérum de noche', cat:'Belleza', min:10000, pay:'800–1.200 USD', del:'1 reel + 3 historias', dd:12, s:501},
+  {id:'c2', b:'aurea.joyas', t:'Colección Halo de anillos finos', cat:'Moda', min:5000, pay:'400–700 USD + piezas', del:'2 carruseles', dd:6, s:502},
+  {id:'c3', b:'brisa.travel', t:'Escapadas de invierno', cat:'Viajes', min:50000, pay:'2.000 USD + viaje', del:'1 reel + 5 historias + guía', dd:20, s:503},
+  {id:'c4', b:'nube.athletics', t:'Reto de 21 días', cat:'Fitness', min:20000, pay:'900 USD', del:'3 reels', dd:3, s:504},
+  {id:'c5', b:'casa.olivo', t:'Menú de temporada', cat:'Comida', min:3000, pay:'Cena para dos + 250 USD', del:'1 publicación + 2 historias', dd:-2, s:505}
 ];
 const DEMO_STORY_PHOTOS = {'lunaferrer':'img/cielo-2.jpg', 'mateo_v':'img/cafe-historia.jpg', 'valeria.mar':'img/valeria-playa.jpg', 'camila.qz':'img/camila-lino.jpg', 'diego.rx':'img/diego-gym.jpg', 'andres.cmp':'img/andres-calle.jpg'};
-const HIGHLIGHTS = [['Viajes',300],['Looks',311],['Detrás',322],['Colabs',333],['Favoritos',344]];
 const FILTERS = [
   ['Natural','none'],['Rosé','sepia(.18) saturate(1.2) hue-rotate(-12deg) brightness(1.03)'],['Seda','contrast(.92) brightness(1.07) saturate(.9)'],
   ['Vainilla','sepia(.35) brightness(1.06) contrast(.95)'],['Noir','grayscale(1) contrast(1.12)'],['Vívido','saturate(1.5) contrast(1.08)'],
@@ -1190,8 +1221,8 @@ const K = 'serafine-v3';
 const rand = () => 500 + Math.floor(Math.random()*9000);
 const SAMPLE_PHOTOS = ['img/valeria-playa.jpg','img/camila-lino.jpg','img/sofi-serum.jpg','img/luna-estudio.jpg','img/diego-gym.jpg','img/andres-calle.jpg','img/amigos-terraza.jpg'];
 const pickPhoto = not => { const l = SAMPLE_PHOTOS.filter(x => x !== not); return l[Math.floor(Math.random() * l.length)]; };
-const newDraft = () => ({type:'post', preset:'none', m:[{img:pickPhoto()}], f:'none', cap:'', cat:'Estilo de vida', loc:'', tags:'', ad:false, excl:false, when:'', audio:'', vid:null,
-  st:{s:rand(), img:pickPhoto(), txt:'', poll:false, q:'', a:'Sí', b:'No', loc:'', locOn:null, close:false}});
+const newDraft = () => ({type:'post', preset:'none', m:[{img:pickPhoto()}], f:'none', cap:'', cat:'Estilo de vida', loc:'', tags:'', ad:false, ai:false, excl:false, when:'', audio:'', vid:null,
+  st:{s:rand(), img:pickPhoto(), txt:'', poll:false, q:'', a:'Sí', b:'No', loc:'', locOn:null, close:false, ai:false}});
 let mi = 0;
 const S = {
   users: Object.fromEntries(USERS.map(u => [u.id, {...u}])),
@@ -1210,7 +1241,7 @@ const S = {
   /* estado de la interfaz (no se guarda) */
   tt:{cat:'Moda', topic:'', sel:new Set()}, calM:0, ptype:'todos', q:'', cat:'Todo', tab:'posts', feed:'para', box:'principal', chat:null, pu:null, ctab:'todas', colOpen:null, open:new Set(), showHid:new Set(), muted:true, blobs:{}, draft:newDraft()
 };
-const PERSIST = ['posts','users','fol','subs','seen','hidden','blocked','cols','convos','myStories','applied','readAt','colab','set','reg'];
+const PERSIST = ['posts','users','fol','subs','seen','hidden','blocked','cols','convos','myStories','applied','readAt','colab','set','reg','hl'];
 /* modo comunidad: datos compartidos entre todas las personas con acceso */
 let LIVE = false, DB = null, USR = null, AST = null, MEID = null, ADMIN = false;
 try {
@@ -1234,7 +1265,7 @@ const visible = p => !p.arch && !p.modHidden && !S.hidden.has(p.id) && !S.blocke
    ========================================================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich = s => esc(s).replace(/#([\wáéíóúñü]+)/gi, '<a href="#descubrir" class="tag" data-act="tag" data-tag="$1">#$1</a>').replace(/@([a-z0-9._]+)/gi, (m, h) => { const u = Object.values(S.users).find(x => x.h === h.toLowerCase()); return u ? `<a href="#perfil" class="tag" data-act="prof" data-u="${u.id}">@${esc(h)}</a>` : m; });
+const rich = s => esc(s).replace(/(?<!&)#([\wáéíóúñü]+)/gi, '<a href="#descubrir" class="tag" data-act="tag" data-tag="$1">#$1</a>').replace(/@([a-z0-9._]*[a-z0-9_])/gi, (m, h) => { const u = Object.values(S.users).find(x => x.h === h.toLowerCase()); return u ? `<a href="#perfil" class="tag" data-act="prof" data-u="${esc(u.id)}">@${esc(h)}</a>` : m; });
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const blobUrl = id => typeof window.SERAFINE_BLOB === 'function' ? window.SERAFINE_BLOB(id) : '/_blob/' + id;
 const imgSrc = x => { x = String(x || ''); return /^(img\/|icon-\d+\.png$|data:image\/)/.test(x) ? x : blobUrl(x); };
@@ -1373,11 +1404,11 @@ function commentsHtml(p){
 function postCard(p){
   const u = U(p.u), saved = isSaved(p.id);
   const follow = p.u !== 'yo' && !S.fol.has(p.u) ? `<button class="link" data-act="follow" data-u="${p.u}">Seguir</button>` : '';
-  const likers = (p.likers || ['valeria.mar','camila.qz','lunaferrer'].filter(x => x !== p.u)).slice(0,2).map(U);
-  const tags = (p.tags||[]).map(U).filter(Boolean);
+  const likers = (p.likers || ['valeria.mar','camila.qz','lunaferrer'].filter(x => x !== p.u)).filter(x => !S.blocked.has(x) && S.users[x]).slice(0,2).map(U);
+  const tags = (p.tags||[]).filter(t => !S.blocked.has(t)).map(U).filter(Boolean);
   return `<article class="post" data-id="${esc(p.id)}">
     <header class="ph">${av(u,40,!(S.seen.has(p.u)))}<div class="who">${uname(u)} ${ver(u)}<small>${tags.length ? `<span class="tags">con ${tags.map(t => '@'+esc(t.h)).join(', ')}</span> · ` : ''}${p.loc ? esc(p.loc)+' · ' : ''}${esc(p.cat)}${p.excl ? ' · Exclusivo' : ''}</small></div>${follow}<button class="dots3" data-act="menu" data-id="${esc(p.id)}" aria-label="Opciones">${ic('more')}</button></header>
-    ${p.ad ? `<p class="adl">Colaboración pagada${tags.find(t => t.brand) ? ' con <b>'+esc(tags.find(t => t.brand).h)+'</b>' : ''}</p>` : ''}
+    ${p.ad || p.ai ? `<p class="adl">${p.ad ? `<span>Colaboración pagada${tags.find(t => t.brand) ? ' con <b>'+esc(tags.find(t => t.brand).h)+'</b>' : ''}</span>` : ''}${p.ai ? `<button type="button" class="aitag" data-act="aiinfo">✦ Hecho con IA</button>` : ''}</p>` : ''}
     <div class="media" data-id="${esc(p.id)}">${media(p)}</div>
     <div class="acts">
       <button class="${p.liked?'liked':''}" data-act="like" data-id="${esc(p.id)}" aria-pressed="${p.liked}" aria-label="Me gusta">${ic('heart')}</button>
@@ -1404,7 +1435,7 @@ const cell = (p, big) => `<button class="cell ${big?'big':''} ${p.type==='reel'?
    6. VISTAS
    ========================================================= */
 const myStItems = () => ({...(MY.stories.items || {}), ...Object.fromEntries(Object.entries(MY.cstories.items || {}).map(([k, x]) => [k, x && {...x, close:1}]))});
-const myActiveStories = () => LIVE ? Object.entries(myStItems()).filter(([,x]) => x && Date.now() - x.ts < 24*H).sort((a,b) => a[1].ts - b[1].ts).map(([sid,x]) => ({sid, ...cleanMedia(x.m), txt:String(x.txt||''), poll:cleanPoll(x.poll), loc:str(x.loc, 60) || null, locHid:x.loc ? null : str((S.set.stLoc || {})[sid], 60) || null, close:x.close ? 1 : 0, ts:+x.ts}))
+const myActiveStories = () => LIVE ? Object.entries(myStItems()).filter(([,x]) => x && Date.now() - x.ts < 24*H).sort((a,b) => a[1].ts - b[1].ts).map(([sid,x]) => ({sid, ...cleanMedia(x.m), txt:String(x.txt||''), poll:cleanPoll(x.poll), ai:!!x.ai, loc:str(x.loc, 60) || null, locHid:x.loc ? null : str((S.set.stLoc || {})[sid], 60) || null, close:x.close ? 1 : 0, ts:+x.ts}))
   : S.myStories.filter(s => Date.now() - s.ts < 24*H).map((x, i) => ({...x, k:i, loc:x.locOn ? x.loc : null, locHid:x.locOn ? null : x.loc || null}));
 const myStoryList = () => { const fr = myActiveStories(); return fr.length ? [{u:'yo', fr, ts:fr[fr.length-1].ts}] : []; };
 const STORIES = () => (LIVE ? liveStories() : USERS.filter(u => u.id !== 'yo' && !u.brand && !S.blocked.has(u.id)).map((u, i) => ({u:u.id, fr:[200+i*13, 207+i*13, 211+i*13].slice(0, 1+i%3).map(s => ({s})).concat(DEMO_STORY_PHOTOS[u.id] ? [{img:DEMO_STORY_PHOTOS[u.id]}] : []), ts:NOW-(i+1)*1.7*H})))
@@ -1417,10 +1448,10 @@ const VIEWS = {
                             : `<button class="st" data-act="newstory">${av(ME(),62,true)}<span class="add">+</span><span>Tu historia</span></button>`) + dirStoryBubbles() +
       list.map((s, i) => { const u = U(s.u); return `<button class="st${s.fr.some(f => f.close) ? ' cf' : ''}" data-act="story" data-i="${i}">${av(u,62,S.seen.has(s.u))}<span>${esc(u.h)}</span></button>`; }).join('');
     const base = S.posts.filter(p => p.type === 'post' && visible(p));
-    const feed = S.feed === 'para' ? base.sort((a,b) => (b.likes/(1+(NOW-b.ts)/H/24)) - (a.likes/(1+(NOW-a.ts)/H/24)))
+    const feed = S.feed === 'para' ? base.filter(algoOk).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1])
       : base.filter(p => S.fol.has(p.u) || p.u === 'yo').sort((a,b) => b.ts - a.ts);
     return `<div class="stories">${st}</div>
-      <div class="seg" role="tablist"><button role="tab" class="${S.feed==='para'?'on':''}" data-act="feed" data-f="para">Para ti</button><button role="tab" class="${S.feed==='sig'?'on':''}" data-act="feed" data-f="sig">Siguiendo</button></div>
+      <div class="feedtabs"><div class="seg" role="tablist"><button role="tab" class="${S.feed==='para'?'on':''}" data-act="feed" data-f="para">Para ti</button><button role="tab" class="${S.feed==='sig'?'on':''}" data-act="feed" data-f="sig">Siguiendo</button></div>${S.feed === 'para' ? `<a class="algobtn" href="#ajustes" data-ajto="algoritmo" title="Elige qué quieres ver más o menos en Para ti">${ic('wand')}<span>Tu algoritmo</span></a>` : ''}</div>
       <div class="feed">${feed.length ? paged('feed:' + S.feed, feed, postCard, 6) : LIVE && !base.length ? welcomeCard() : (S.feed === 'sig' ? emptyBox('user', 'Aún no sigues a nadie', 'Aquí verás, en orden, lo que publican las personas que sigues. Encuentra creadores en Descubrir.', ['#descubrir', 'Descubrir creadores']) : emptyBox('home', 'Todavía no hay publicaciones', 'Cuando la comunidad publique, lo verás aquí. Puedes empezar tú.', ['#crear', 'Crear una publicación']))}</div>`;
   },
   descubrir(){
@@ -1430,7 +1461,7 @@ const VIEWS = {
       <div id="res">${results()}</div></div>`;
   },
   reels(){
-    const rs = S.posts.filter(p => p.type === 'reel' && visible(p)).sort((a,b) => b.likes - a.likes);
+    const rs = S.posts.filter(p => p.type === 'reel' && visible(p) && algoOk(p)).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     return `<div class="reels" id="reels">${rs.map(p => { const u = U(p.u), saved = isSaved(p.id), vid = S.blobs[p.id] || (p.m[0].v ? esc(blobUrl(p.m[0].v)) : null);
       return `<section class="reel" data-id="${esc(p.id)}">${vid ? `<video src="${vid}" loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
         ${vid ? `<button class="snd" data-act="mute" aria-label="Sonido">${ic(S.muted?'mute':'vol')}</button>` : ''}
@@ -1491,6 +1522,7 @@ const VIEWS = {
           ${(s.loc || '').trim() ? `<label class="switch"><input type="checkbox" id="slocon" ${(s.locOn ?? stLocDef()) ? 'checked' : ''}><span>Mostrar la ubicación en la historia</span></label><p class="note" style="margin:-4px 0 12px">${(s.locOn ?? stLocDef()) ? 'Todos los que vean tu historia verán dónde fue tomada.' : 'Oculta: solo tú la verás y podrás mostrarla después desde tu historia.'}</p>` : ''}
           <div class="cfpick${s.close ? ' on' : ''}"><label class="switch"><input type="checkbox" id="sclose" ${s.close ? 'checked' : ''}><span><span class="cfstar">★</span> Solo mejores amigos</span></label>
             <button type="button" class="linkbtn" data-act="cfopen">${closeList().length ? closeList().length + (closeList().length === 1 ? ' persona' : ' personas') + ' · Editar lista' : 'Crear tu lista'}</button></div>
+          <label class="switch"><input type="checkbox" id="sai" ${s.ai?'checked':''}><span>Hecho o editado con IA</span></label>
           <label class="switch"><input type="checkbox" id="spoll" ${s.poll?'checked':''}><span>Añadir encuesta</span></label>
           ${s.poll ? `<label class="field"><span>Pregunta</span><input id="sq" maxlength="60" value="${esc(s.q)}" placeholder="¿Qué look prefieres?"></label><div class="row2"><label class="field"><span>Opción 1</span><input id="sa" maxlength="20" value="${esc(s.a)}"></label><label class="field"><span>Opción 2</span><input id="sb" maxlength="20" value="${esc(s.b)}"></label></div>` : ''}
           <button class="btn block${s.close ? ' cfbtn' : ''}" data-act="pubstory">${s.close ? '★ Compartir con mejores amigos' : 'Compartir historia'}</button></div></div>`;
@@ -1511,10 +1543,11 @@ const VIEWS = {
           <label class="field"><span>Ubicación</span><input id="dloc" maxlength="60" placeholder="Opcional" value="${esc(d.loc)}"></label></div>
         <label class="field"><span>Texto alternativo (opcional)</span><input id="dalt" maxlength="200" placeholder="Describe la foto para quien usa lector de pantalla" value="${esc(d.alt || '')}"></label>
         <label class="field"><span>Etiquetar personas o marcas</span><input id="dtags" maxlength="120" placeholder="@camila.qz, @aurea.joyas" value="${esc(d.tags)}"></label>
-        <label class="switch"><input type="checkbox" id="dad" ${d.ad?'checked':''}><span>Colaboración pagada</span></label>
+        <label class="switch"><input type="checkbox" id="dad" ${d.ad?'checked':''}><span>Colaboración pagada<small class="swd">Si una marca te paga o te regala algo por publicarlo. Se muestra «Colaboración pagada con @marca» (etiqueta la marca arriba).</small></span></label>
         <label class="switch"><input type="checkbox" id="dexcl" ${d.excl?'checked':''}><span>Solo para suscriptores</span></label>
         <label class="field"><span>Programar (opcional)</span><input type="datetime-local" id="dwhen" value="${esc(d.when)}"></label>
         <p class="note" style="margin:-8px 0 14px">Mejor hora según tu audiencia: <b>${bestHour().label}</b> <button class="link" data-act="usebest">Usar</button></p>`}
+        <label class="switch"><input type="checkbox" id="dai" ${d.ai?'checked':''}><span>Hecho o editado con IA<small class="swd">Márcalo si la imagen, el video o la voz los creó o cambió mucho una inteligencia artificial. Así nadie se confunde.</small></span></label>
         <button class="btn block" data-act="publish">${d.when && t==='post' ? ic('clock')+' Programar publicación' : 'Compartir'}</button>
       </div></div>`;
   },
@@ -1568,7 +1601,7 @@ const VIEWS = {
         <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).filter(t => (LV.followers[t] || []).some(f => f[0] === u.uid)).length : num(200 + u.hue)}</b><small>seguidos</small></button>
         <div class="stat"><span class="si">${ic('spark')}</span><b>${num(likes)}</b><small>Me gusta</small></div>
       </div>
-      ${me && !LIVE ? `<div class="hl">${HIGHLIGHTS.map(([n,s]) => `<button data-act="hl" data-s="${s}" data-n="${n}"><span class="c"><span>${art(s)}</span></span>${n}</button>`).join('')}</div>` : ''}</div>
+      ${hlRow(id, me, locked)}</div>
       ${locked ? '' : `<div class="tabs" role="tablist">`}${locked ? '' : tabs.map(([k,i,n]) => `<button role="tab" class="${tab===k?'on':''}" data-act="tab" data-t="${k}">${ic(i)} ${n}</button>`).join('') + '</div>'}
       ${body}</div>`;
   },
@@ -1590,13 +1623,14 @@ const VIEWS = {
     const CS = camps(), me = ME(), mine = CS.filter(c => S.applied[c.id]);
     const list = S.ctab === 'mias' ? mine : CS.filter(c => S.cat === 'Todo' || c.cat === S.cat);
     return `<div class="wrap pad"><div class="sect"><h1>Colaboraciones</h1>${LIVE && ADMIN ? `<button class="btn" data-act="newcamp">${ic('plus')} Publicar campaña</button>` : ''}</div><p class="lead">${LIVE ? 'Marcas que buscan creadores como tú. Postúlate y el equipo de Serafine verá tu perfil.' : 'Marcas que buscan creadores como tú. Postúlate y conversa con ellas desde Mensajes. Campañas y marcas de ejemplo.'}</p>
-      <div class="seg" style="max-width:420px;margin:0 0 16px"><button class="${S.ctab==='todas'?'on':''}" data-act="ctab" data-t="todas">Campañas abiertas</button><button class="${S.ctab==='mias'?'on':''}" data-act="ctab" data-t="mias">Mis postulaciones${mine.length ? ' ('+mine.length+')' : ''}</button></div>
+      <div class="seg" style="max-width:600px;margin:0 0 16px"><button class="${S.ctab==='todas'?'on':''}" data-act="ctab" data-t="todas">Campañas abiertas</button><button class="${S.ctab==='crea'?'on':''}" data-act="ctab" data-t="crea">Buscar creadores</button><button class="${S.ctab==='mias'?'on':''}" data-act="ctab" data-t="mias">Mis postulaciones${mine.length ? ' ('+mine.length+')' : ''}</button></div>
+      ${S.ctab === 'crea' ? creatorSearch() : ''}
       ${S.ctab==='todas' ? `<div class="chips">${CATS.filter(c => ['Todo','Moda','Belleza','Viajes','Fitness','Comida'].includes(c)).map(c => `<button class="chip ${S.cat===c?'on':''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div>` : ''}
-      ${list.length ? `<div class="camps">${list.map(c => { const b = c.bname ? {id:'', h:c.bname, n:c.bname, hue:350, brand:1} : U(c.b), ok = me.fol >= c.min, st = S.applied[c.id], napp = LIVE && ADMIN ? Object.values(R.apps).filter(x => x && x.items && x.items[c.id]).length : 0;
+      ${S.ctab === 'crea' ? '' : list.length ? `<div class="camps">${list.map(c => { const b = c.bname ? {id:'', h:c.bname, n:c.bname, hue:350, brand:1} : U(c.b), ok = me.fol >= c.min, st = S.applied[c.id], napp = LIVE && ADMIN ? Object.values(R.apps).filter(x => x && x.items && x.items[c.id]).length : 0;
         return `<article class="camp"><div class="cv">${art(c.s)}</div><div class="bd"><div class="bh">${av(b,54)}<div style="padding-top:30px">${b.id ? uname(b) + ' ' + ver(b) : '<b>' + esc(b.h) + '</b>'}</div></div>
-          <h2 class="hh">${esc(c.t)}</h2><span><span class="pill">${esc(c.cat)}</span> <span class="pill ${ok?'ok':''}">${ok ? 'Cumples el mínimo' : 'Mínimo '+num(c.min)+' seguidores'}</span></span>
+          <h2 class="hh">${esc(c.t)}</h2><span><span class="pill">${esc(c.cat)}</span> <span class="pill ${ok?'ok':''}">${ok ? 'Cumples el mínimo' : 'Mínimo '+num(c.min)+' seguidores'}</span>${c.open ? '' : ' <span class="pill">Cerrada</span>'}</span>
           <dl><dt>Pago</dt><dd>${esc(c.pay)}</dd><dt>Entregables</dt><dd>${esc(c.del)}</dd><dt>Plazo</dt><dd>${esc(c.end)}</dd></dl>
-          <div class="ft">${st ? `<button class="btn block ghost" data-act="unapply" data-id="${c.id}">Postulado · Retirar</button>` : `<button class="btn block" data-act="apply" data-id="${c.id}" ${ok?'':'disabled'}>${ok ? 'Postularme' : 'Aún no cumples el mínimo'}</button>`}
+          <div class="ft">${st ? `<button class="btn block ghost" data-act="unapply" data-id="${c.id}">Postulado · Retirar</button>` : `<button class="btn block" data-act="apply" data-id="${c.id}" ${ok && c.open ? '' : 'disabled'}>${!c.open ? 'Campaña cerrada' : ok ? 'Postularme' : 'Aún no cumples el mínimo'}</button>`}
             ${LIVE && ADMIN ? `<p class="note" style="margin:8px 0 0;display:flex;justify-content:space-between;align-items:center">${napp} ${napp===1?'postulación':'postulaciones'}<button class="link" data-act="delcamp" data-id="${c.id}">Eliminar</button></p>` : ''}</div></div></article>`; }).join('')}</div>`
         : `<p class="empty">${S.ctab==='mias' ? 'Todavía no te has postulado a ninguna campaña.' : LIVE && !CS.length ? 'Aún no hay campañas publicadas.' + (ADMIN ? ' Publica la primera con el botón de arriba.' : '') : 'No hay campañas en esta categoría.'}</p>`}</div>`;
   },
@@ -1606,11 +1640,15 @@ const VIEWS = {
     const blocked = [...S.blocked].map(U);
     return `<div class="set"><h1>Ajustes</h1><p class="lead">Tu cuenta, tu privacidad y tu experiencia.</p>
       <div class="ajtools"><div class="search">${ic('search')}<input id="ajq" type="search" placeholder="Buscar un ajuste: privada, tema, avisos…" aria-label="Buscar en ajustes" autocomplete="off"></div>
-        <nav class="chips ajidx" aria-label="Secciones de ajustes">${[['actividad','Actividad'],['apariencia','Apariencia'],['privacidad','Privacidad'],['historias','Historias'],['notificaciones','Notificaciones'],['ayuda','Ayuda'],['creador','Creador'],['legal','Legal'],['cuenta','Cuenta']].map(([k, n]) => `<button class="chip" type="button" data-ajgo="${k}">${n}</button>`).join('')}</nav></div>
+        <nav class="chips ajidx" aria-label="Secciones de ajustes">${[['actividad','Actividad'],['apariencia','Apariencia'],['algoritmo','Algoritmo'],['privacidad','Privacidad'],['historias','Historias'],['tiempo','Tu tiempo'],['notificaciones','Notificaciones'],['ayuda','Ayuda'],['creador','Creador'],['legal','Legal'],['cuenta','Cuenta']].map(([k, n]) => `<button class="chip" type="button" data-ajgo="${k}">${n}</button>`).join('')}</nav></div>
       <p class="note ajnone" hidden>No hay ningún ajuste con esas palabras.</p>
       <div id="aj-actividad">${actSection()}</div>
       <section id="aj-apariencia"><h2>Apariencia</h2>${why('Cómo se ve Serafine en tu pantalla. Solo cambia para ti.')}<div class="radio" role="radiogroup" aria-label="Tema">${[['sistema','Sistema'],['light','Claro'],['dark','Oscuro']].map(([v,n]) => `<label><input type="radio" name="theme" value="${v}" ${s.theme===v?'checked':''}><span>${n}</span></label>`).join('')}</div>${accPicker()}
         ${sw('pmusic', s.pmusic !== false, 'Reproducir la música de los perfiles al entrar', 'Si un perfil tiene canción, suena al abrirlo. Apágalo para entrar siempre en silencio.')}</section>
+      <section id="aj-algoritmo"><h2>Tu algoritmo</h2>${why('Tú decides qué ves más o menos en «Para ti» y en Reels. Toca un tema para cambiarlo: más → menos → normal.')}
+        <div class="algocats">${CATS.slice(1).map(c => { const v = ALGO().cat[c]; return `<button type="button" class="algoc ${v || ''}" data-act="algocat" data-c="${c}" data-v="cycle" aria-label="${c}: ${v === 'mas' ? 'ver más' : v === 'menos' ? 'ver menos' : 'normal'}">${c}<small>${v === 'mas' ? '▲ Más' : v === 'menos' ? '▼ Menos' : 'Normal'}</small></button>`; }).join('')}</div>
+        <p class="field" style="margin-top:14px"><span>Contenido hecho con IA</span></p><div class="seg" role="radiogroup" aria-label="Contenido hecho con IA" style="max-width:460px">${[['normal','Normal'],['menos','Ver menos'],['ocultar','No mostrar']].map(([k, n]) => `<button role="radio" aria-checked="${ALGO().ai === k}" class="${ALGO().ai === k ? 'on' : ''}" data-act="algoai" data-v="${k}">${n}</button>`).join('')}</div>
+        <div class="rowline" style="margin-top:12px"><div>«No me interesa»<br><small class="note">${Object.keys(ALGO().ni).length} publicaciones marcadas. Se usan para mostrarte menos de esas cuentas.</small></div><button class="btn sm line" data-act="algoreset" ${Object.keys(ALGO().ni).length ? '' : 'disabled'}>Restablecer</button></div></section>
       <section id="aj-privacidad"><h2>Privacidad y seguridad</h2>${why('Quién puede ver lo que compartes y qué no quieres ver tú.')}
         ${sw('filter', s.filter, 'Ocultar comentarios ofensivos', 'Escondemos los comentarios con insultos o acoso para que no los veas.')}${sw('priv', isPrivMe(), 'Cuenta privada', 'Solo tus seguidores aprobados ven tus publicaciones, reels e historias. Quien quiera seguirte te enviará una solicitud.')}
         <p class="field" style="margin:10px 0 6px"><span>Cuentas bloqueadas</span></p>
@@ -1619,6 +1657,7 @@ const VIEWS = {
       <section id="aj-historias"><h2>Historias</h2>${why('Tus historias duran 24 horas. Aquí decides quién las ve y qué muestran.')}
         <button type="button" class="setrow" data-act="cfopen" style="width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer"><span class="sri cfstar" style="font-size:18px">★</span><span class="srt"><b>Lista de mejores amigos</b><small>${closeList().length ? closeList().length + (closeList().length === 1 ? ' persona' : ' personas') + ' · solo ellas ven tus historias de mejores amigos' : 'Elige quién ve tus historias privadas'}</small></span><span class="src">›</span></button>
         ${sw('stloc', s.stloc !== false, 'Mostrar la ubicación en mis historias', 'Puedes ocultarla en cada historia. Cuando la ocultas no se publica: solo tú la ves y puedes mostrarla después.')}</section>
+      ${timeSection()}
       <section id="aj-notificaciones"><h2>Notificaciones</h2>${why('Qué te avisamos. Lo que apagues no aparecerá en Avisos ni en tu celular.')}${sw('n.likes', s.n.likes, 'Me gusta', 'Cuando a alguien le gusta lo que publicas')}${sw('n.comments', s.n.comments, 'Comentarios y menciones', 'Cuando comentan lo tuyo o te nombran con @')}${sw('n.dms', s.n.dms, 'Mensajes', 'Cuando recibes un mensaje privado')}${sw('n.colabs', s.n.colabs, 'Propuestas de marcas', 'Cuando una marca te propone algo o responde a tu postulación')}
         ${pushRow()}</section>
       <section id="aj-ayuda"><h2>Ayuda y seguridad</h2>${why('Si algo va mal, escríbenos. Revisamos cada reporte y cada mensaje en menos de 24 horas.')}
@@ -1701,9 +1740,11 @@ function allNav(){
   openOv(`<div class="modal allnav"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>Todo Serafine</h2><p class="lead" style="margin-bottom:4px">Cada sección y para qué sirve.</p>
     ${NAVG.map(([g, items]) => `<p class="anh">${g}</p>` + items.filter(([k]) => !(k === 'mensajes' && LIVE && !DMON())).map(([k, i, n, d]) =>
       `<a class="setrow${k === v ? ' on' : ''}" href="#${k}" data-navgo${k === v ? ' aria-current="page"' : ''}><span class="sri">${ic(i)}</span><span class="srt"><b>${n}</b><small>${d}</small></span>${cnt[k] ? `<em class="badge">${cnt[k]}</em>` : ''}<span class="src">›</span></a>`).join('')).join('')}
+    <button type="button" class="setrow outrow" data-act="logoutask"><span class="sri">${ic('out')}</span><span class="srt"><b>Cerrar sesión</b><small>${LIVE ? 'Sales de ' + esc(ACCOUNT()) + ' en este dispositivo' : 'Sales de la versión de demostración'}</small></span></button>
   </div></div>`);
 }
 document.addEventListener('click', e => { const a = e.target.closest('a[data-navgo]'); if (!a || ov.hidden) return; hideOv(); if (location.hash === a.getAttribute('href')) { e.preventDefault(); render(); scrollTo(0, 0); } });
+document.addEventListener('click', e => { const l = e.target.closest('[data-ajto]'); if (l) { S.ajTo = l.dataset.ajto; if (!ov.hidden) hideOv(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-ajgo]'); if (!b) return; const t = document.getElementById('aj-' + b.dataset.ajgo);
   if (t) { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'}); const h = t.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); } } });
 let ajSpyQ = 0; addEventListener('scroll', () => { if (ajSpyQ || !document.querySelector('.ajidx')) return; ajSpyQ = requestAnimationFrame(() => { ajSpyQ = 0; const chips = [...document.querySelectorAll('[data-ajgo]')]; let cur = chips[0];
@@ -1743,6 +1784,83 @@ document.addEventListener('keydown', e => {
     el.tabIndex = -1; el.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); el.focus({preventScroll:true}); return; }
   const map = {l:'like', s:'save', c:'cfocus'}; if (map[k]) { const c = curPost(), b = c && c.querySelector(`[data-act="${map[k]}"]`); if (b) { e.preventDefault(); b.click(); } }
 });
+/* ---------- Tu algoritmo: lo que la persona decide ver más o menos en «Para ti» ---------- */
+const ALGO = () => { const a = S.set.algo || (S.set.algo = {}); a.cat = a.cat || {}; a.ni = a.ni || {}; a.niU = a.niU || {}; a.ai = a.ai || 'normal'; return a; };
+function algoOk(p){ const a = ALGO(); if (a.ni[p.id]) return false; if (p.ai && a.ai === 'ocultar' && p.u !== 'yo') return false; return true; }
+function algoScore(p){ const a = ALGO(), base = (p.likes + 1) / (1 + (Date.now() - p.ts) / H / 24);
+  const c = a.cat[p.cat] === 'mas' ? 2.4 : a.cat[p.cat] === 'menos' ? .25 : 1, au = Math.pow(.45, Math.min(3, a.niU[p.u] || 0)), ai = p.ai && a.ai === 'menos' ? .3 : 1, fol = S.fol.has(p.u) ? 1.25 : 1;
+  return base * c * au * ai * fol; }
+function whyThis(p){ const a = ALGO(), r = [];
+  if (S.fol.has(p.u)) r.push('Sigues a ' + U(p.u).h + '.'); else r.push('No sigues a ' + U(p.u).h + ', pero su publicación está gustando.');
+  if (p.cat && a.cat[p.cat] === 'mas') r.push('Pediste ver más de ' + p.cat + '.');
+  else if (p.cat) r.push('Es de ' + p.cat + '.');
+  if (p.likes > 50) r.push('Tiene muchos me gusta recientes.');
+  return r; }
+function algoSave(){ save(); if (LIVE) savePrivate(); }
+/* ---------- Bienestar: cuánto tiempo pasas en Serafine (solo en este dispositivo) ---------- */
+const TK = 'serafine-tiempo';
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function tRead(){ try { const t = JSON.parse(localStorage.getItem(TK) || '{}'); t.days = t.days || {}; t.limit = +t.limit || 0; t.brk = +t.brk || 0; return t; } catch (e) { return {days:{}, limit:0, brk:0}; } }
+function tWrite(t){ const ks = Object.keys(t.days).sort().slice(-14); t.days = Object.fromEntries(ks.map(k => [k, t.days[k]])); try { localStorage.setItem(TK, JSON.stringify(t)); } catch (e) {} }
+let tRun = 0, tShown = {};
+setInterval(() => { if (document.hidden || !document.hasFocus() || !$('#gate').hidden) { tRun = Math.max(0, tRun - 15); return; }
+  const t = tRead(), k = dayKey(); t.days[k] = (t.days[k] || 0) + 15; tRun += 15; tWrite(t);
+  const mins = t.days[k] / 60;
+  if (t.limit && mins >= t.limit && tShown.limit !== k && ov.hidden) { tShown.limit = k; wbPop('limit', Math.round(mins)); }
+  else if (t.brk && tRun >= t.brk * 60 && ov.hidden) { tRun = 0; wbPop('brk', t.brk); } }, 15000);
+function wbPop(kind, n){
+  const msg = kind === 'limit' ? {t:'Llegaste a tu límite de hoy', d:`Hoy llevas ${n} minutos en Serafine, el tiempo que elegiste. Puedes cerrar la app o seguir si de verdad lo necesitas.`}
+    : {t:'¿Un descanso?', d:`Llevas ${n} minutos seguidos. Levántate, estira el cuello, mira algo lejano y toma agua. Aquí seguirá todo cuando vuelvas.`};
+  openOv(`<div class="modal wbpop"><div class="in"><span class="wbi">${kind === 'limit' ? '⏳' : '🌿'}</span><h2>${msg.t}</h2><p>${msg.d}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="close" style="flex:1">${kind === 'limit' ? 'Seguir un rato' : 'Seguir'}</button><a class="btn line" href="#ajustes" data-ajto="tiempo" style="flex:1">Cambiar mis límites</a></div></div></div>`);
+}
+const fmin = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+function timeSection(){
+  const t = tRead(), today = t.days[dayKey()] || 0, days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, t.days[dayKey(d)] || 0]; });
+  const max = Math.max(60, ...days.map(x => x[1])), avg = days.reduce((a, x) => a + x[1], 0) / 7;
+  const sel = (id, cur, opts) => `<select id="${id}">${opts.map(([v, n]) => `<option value="${v}" ${+cur === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  return `<section id="aj-tiempo"><h2>Tu tiempo</h2><p class="why">Cuánto usas Serafine en este dispositivo, para que decidas tú. Nadie más ve estos datos.</p>
+    <div class="tstat"><div><b>${fmin(today)}</b><small>hoy</small></div><div><b>${fmin(avg)}</b><small>promedio diario (7 días)</small></div></div>
+    <div class="tbars" role="img" aria-label="Minutos por día en los últimos 7 días: ${days.map(([d, v]) => d.toLocaleDateString('es', {weekday:'long'}) + ' ' + Math.round(v / 60)).join(', ')}">${days.map(([d, v], i) => `<div class="tb${i === 6 ? ' hoy' : ''}"><i style="height:${Math.max(3, Math.round(v / max * 100))}%"></i><small>${d.toLocaleDateString('es', {weekday:'narrow'})}</small></div>`).join('')}</div>
+    <div class="row2"><label class="field"><span>Límite diario</span>${sel('tlimit', t.limit, [[0, 'Sin límite'], [15, '15 minutos'], [30, '30 minutos'], [45, '45 minutos'], [60, '1 hora'], [90, '1 h 30 min'], [120, '2 horas']])}</label>
+      <label class="field"><span>Recordarme descansar</span>${sel('tbrk', t.brk, [[0, 'Nunca'], [10, 'Cada 10 minutos'], [20, 'Cada 20 minutos'], [30, 'Cada 30 minutos'], [45, 'Cada 45 minutos']])}</label></div>
+    <p class="note" style="margin:-4px 0 0">Al llegar al límite te avisamos una vez al día. El recordatorio cuenta solo el tiempo seguido con Serafine abierta.</p></section>`;
+}
+document.addEventListener('change', e => { if (e.target.id !== 'tlimit' && e.target.id !== 'tbrk') return; const t = tRead(); t[e.target.id === 'tlimit' ? 'limit' : 'brk'] = +e.target.value; tWrite(t); tRun = 0; if (e.target.id === 'tlimit') tShown.limit = null;
+  toast(e.target.id === 'tlimit' ? (+e.target.value ? 'Te avisaremos al llegar a ' + e.target.selectedOptions[0].text : 'Sin límite diario') : (+e.target.value ? 'Te recordaremos descansar ' + e.target.selectedOptions[0].text.toLowerCase() : 'Sin recordatorios de descanso')); });
+/* ---------- Buscador de creadores (para marcas): encuentra perfiles por nicho, tamaño e interacción ---------- */
+const isBrand = u => !!(u && (u.brand || u.type === 'marca'));
+function creatorStats(u){
+  const ps = S.posts.filter(p => p.u === u.id && !p.arch && !p.modHidden && p.ts <= Date.now() && !p.excl);
+  const cats = {}; ps.forEach(p => { if (p.cat) cats[p.cat] = (cats[p.cat] || 0) + 1; });
+  const niche = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+  const inter = ps.reduce((a, p) => a + (p.likes || 0) + (p.c ? p.c.length : 0), 0), avg = ps.length ? inter / ps.length : 0;
+  const fol = Math.max(1, u.fol || 0), eng = ps.length ? Math.min(99, avg / fol * 100) : 0;
+  const month = ps.filter(p => Date.now() - p.ts < 30 * 24 * H).length;
+  const locs = [...new Set(ps.map(p => (p.loc || '').trim()).filter(Boolean))];
+  return {n:ps.length, niche:niche ? niche[0] : (u.cat || ''), eng, month, locs};
+}
+function creatorSearch(){
+  const f = S.cf || (S.cf = {cat:'Todo', min:0, eng:0, ver:false, loc:'', sort:'eng'});
+  let list = Object.values(S.users).filter(u => u && u.id !== 'yo' && !isBrand(u) && u.type !== 'personal' && !S.blocked.has(u.id) && !u.susp).map(u => ({u, st:creatorStats(u)}));
+  list = list.filter(({u, st}) => (f.cat === 'Todo' || st.niche === f.cat) && (u.fol || 0) >= f.min && st.eng >= f.eng && (!f.ver || u.ver || u.member) && (!f.loc || st.locs.some(l => l.toLowerCase().includes(f.loc.toLowerCase()))));
+  const key = {eng:x => x.st.eng, fol:x => x.u.fol || 0, act:x => x.st.month}[f.sort] || (x => x.st.eng);
+  list.sort((a, b) => key(b) - key(a));
+  const sel = (id, cur, opts, lbl) => `<label class="field"><span>${lbl}</span><select data-cf="${id}">${opts.map(([v, n]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  return `<p class="why" style="margin:0 0 12px">${ME() && isBrand(ME()) ? 'Encuentra creadores para tu próxima campaña.' : 'Así ven las marcas a los creadores.'} La interacción es el promedio de me gusta y comentarios por publicación, dividido entre sus seguidores: mide cuánto le responde su comunidad.</p>
+    <div class="chips" style="margin-bottom:10px">${CATS.map(c => `<button class="chip ${f.cat === c ? 'on' : ''}" data-act="cfcat" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="cfilters">${sel('min', f.min, [[0, 'Cualquiera'], [1000, 'Desde 1 mil'], [10000, 'Desde 10 mil'], [50000, 'Desde 50 mil'], [100000, 'Desde 100 mil']], 'Seguidores')}
+      ${sel('eng', f.eng, [[0, 'Cualquiera'], [1, 'Desde 1 %'], [3, 'Desde 3 %'], [6, 'Desde 6 %']], 'Interacción')}
+      ${sel('sort', f.sort, [['eng', 'Más interacción'], ['fol', 'Más seguidores'], ['act', 'Más activos (30 días)']], 'Ordenar por')}
+      <label class="field"><span>Ubicación</span><input data-cf="loc" value="${esc(f.loc)}" maxlength="40" placeholder="Ej.: Madrid" autocomplete="off"></label></div>
+    <label class="switch" style="max-width:420px"><input type="checkbox" data-cf="ver" ${f.ver ? 'checked' : ''}><span>Solo cuentas verificadas</span></label>
+    <p class="note" aria-live="polite" style="margin:8px 0 12px">${list.length} ${list.length === 1 ? 'creador' : 'creadores'}</p>
+    ${list.length ? `<div class="crs">${list.slice(0, 60).map(({u, st}) => `<article class="crcard"><div class="crh">${av(u, 56)}<div style="min-width:0"><div>${uname(u)} ${ver(u)}</div><small>${esc(st.niche || 'Creador')}${st.locs[0] ? ' · ' + esc(st.locs[0]) : ''}</small></div></div>
+      <dl class="crst"><div><dt>Seguidores</dt><dd>${num(u.fol || 0)}</dd></div><div><dt>Interacción</dt><dd>${st.eng ? st.eng.toLocaleString('es', {maximumFractionDigits:st.eng < 10 ? 1 : 0}) + ' %' : '—'}</dd></div><div><dt>Publicaciones al mes</dt><dd>${st.month}</dd></div></dl>
+      <div class="crb"><button class="btn sm" data-act="prof" data-u="${esc(u.id)}">Ver perfil</button>${!LIVE || DMON() ? `<button class="btn sm line" data-act="dm" data-u="${esc(u.id)}">Escribir</button>` : ''}</div></article>`).join('')}</div>`
+      : emptyBox('search', 'Ningún creador con esos filtros', 'Prueba con menos filtros: baja el mínimo de seguidores o elige «Todo».')}`;
+}
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.cf; if (!k) return; const f = S.cf || (S.cf = {});
+  f[k] = k === 'ver' ? e.target.checked : k === 'loc' || k === 'sort' ? e.target.value : +e.target.value; render(); });
 const VNAMES = {inicio:'Inicio', descubrir:'Descubre', reels:'Reels', directo:'En directo', mensajes:'Mensajes', avisos:'Avisos', crear:'Crear', colabs:'Colaboraciones', herramientas:'Herramientas', panel:'Panel de creador', perfil:'Perfil', ajustes:'Ajustes', guardado:'Guardado', archivo:'Archivo', moderar:'Moderación'};
 function a11yPass(){
   document.querySelectorAll('[role=tab]').forEach(t => { const on = t.classList.contains('on') || t.getAttribute('aria-current') === 'page'; t.setAttribute('aria-selected', on ? 'true' : 'false'); });
@@ -1755,6 +1873,11 @@ function a11yPass(){
 let a11yQ = 0; new MutationObserver(() => { if (a11yQ) return; a11yQ = requestAnimationFrame(() => { a11yQ = 0; a11yPass(); }); }).observe(document.documentElement, {subtree:true, childList:true, attributes:true, attributeFilter:['class']});
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button' && !/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
 document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.car'); if (!c || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; e.preventDefault(); slide(c, e.key === 'ArrowRight' ? 1 : -1); });
+// Enlaces compartidos: #p/<publicación> abre la publicación, #u/<usuario> abre el perfil
+function deepLink(){ const h = decodeURIComponent(location.hash.slice(1)); let m;
+  if ((m = h.match(/^p\/([\w-]{1,40})$/))) { const id = m[1]; history.replaceState(null, '', '#inicio'); render(); if (P(id) && visible(P(id))) openPost(id); else if (LIVE && !S.deepTry) { S.deepP = id; S.deepAt = Date.now(); setTimeout(() => rebuild(true), 6500); } else toast('Esa publicación ya no está disponible'); return true; }
+  if ((m = h.match(/^u\/([a-z0-9._]{1,30})$/i))) { const u = Object.values(S.users).find(x => x.h === m[1].toLowerCase()); history.replaceState(null, '', '#perfil'); if (u) goProfile(u.id); else if (LIVE && !S.deepTry) { S.deepU = m[1].toLowerCase(); S.deepAt = Date.now(); setTimeout(() => rebuild(true), 6500); render(); } else { render(); toast('No encontramos a @' + m[1]); } return true; }
+  return false; }
 function currentView(){ return VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio'; }
 function render(){
   const v = currentView();
@@ -1763,7 +1886,10 @@ function render(){
   $('#shell').classList.toggle('wide', WIDE.includes(v));
   $('#right').hidden = WIDE.includes(v);
   document.querySelectorAll('[data-nav=mensajes], .top a[href="#mensajes"]').forEach(a => a.hidden = LIVE && !DMON());
+  const rsc = v === 'reels' && $('#reels') ? $('#reels').scrollTop : null;
   $('#view').innerHTML = suspBanner() + VIEWS[v]();
+  if (rsc && $('#reels')) $('#reels').scrollTop = rsc;
+  if (v === 'ajustes' && S.ajTo) { const k = S.ajTo; S.ajTo = null; setTimeout(() => { const t = document.getElementById('aj-' + k); if (t) t.scrollIntoView({block:'start'}); }, 30); }
   { const nm = VNAMES[v] || 'Serafine'; if (!$('#view h1')) $('#view').insertAdjacentHTML('afterbegin', `<h1 class="vh">${nm}</h1>`);
     const t = nm + ' · Serafine Social'; if (document.title !== t) { document.title = t; const lv = $('#srlive'); if (lv) lv.textContent = nm; } }
   if (!$('#right').hidden) $('#right').innerHTML = right();
@@ -1785,8 +1911,9 @@ const refreshPost = id => { const p = P(id); if (!p) return; if (p.type === 'ree
    ========================================================= */
 let ST = null, timer = null;
 const ov = $('#overlay');
-let ovFrom = null;
-function openOv(html){ const was = ov.hidden; if (was) ovFrom = document.activeElement; ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
+let ovFrom = null, ovTok = 0, ovPopSkip = false;
+addEventListener('popstate', () => { if (ovPopSkip) { ovPopSkip = false; return; } if (!ov.hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); render(); } });
+function openOv(html){ const was = ov.hidden; if (was) { ovFrom = document.activeElement; if ($('#gate').hidden) { ovTok = Date.now(); try { history.pushState({ov:ovTok}, ''); } catch (e) { ovTok = 0; } } } ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
   const h = ov.querySelector('h2,h1,[aria-label]'); ov.setAttribute('aria-label', h ? (h.getAttribute('aria-label') || h.textContent.trim()).slice(0, 80) : 'Ventana');
   if (was) requestAnimationFrame(() => { if (ov.hidden || ov.contains(document.activeElement)) return;
     const f = ov.querySelector('[data-act=close]') || ov.querySelector('button,a[href],[tabindex="0"]');
@@ -1797,6 +1924,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Tab' || ov.hidden) re
   if (e.shiftKey && (document.activeElement === a || !ov.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
   else if (!e.shiftKey && (document.activeElement === z || !ov.contains(document.activeElement))) { e.preventDefault(); a.focus(); } });
 function hideOv(){ clearTimeout(timer); ST = null; ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; if (pend) scheduleRender();
+  if (ovTok) { const t = ovTok; ovTok = 0; setTimeout(() => { if (history.state && history.state.ov === t) { ovPopSkip = true; history.back(); } }, 0); }
   const f = ovFrom; ovFrom = null; if (!f || !f.focus || f === document.body) return;
   const key = f.dataset && f.dataset.act ? `[data-act="${CSS.escape(f.dataset.act)}"]` + (f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : f.dataset.u ? `[data-u="${CSS.escape(f.dataset.u)}"]` : '') : '';
   setTimeout(() => { if (!ov.hidden) return; const t = f.isConnected ? f : key && document.querySelector('#view ' + key + ', #right ' + key); if (t) t.focus({preventScroll:true}); }, 0); }
@@ -1828,30 +1956,67 @@ const PIN = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 const stLocDef = () => S.set.stloc !== false;
 const locSticker = (t, hid) => t ? `<div class="sloc${hid ? ' hid' : ''}">${PIN}<span>${esc(t)}</span>${hid ? '<small>Oculta · solo tú</small>' : ''}</div>` : '';
 const frameBg = fr => fr.img ? `<img src="${esc(fr.img)}" alt="">` : fr.a ? `<img src="${esc(blobUrl(fr.a))}" alt="">` : art(fr.s || 1);
-function curFrame(){ if (!ST || ST.hl) return null; const s = ST.list[ST.i]; return s ? s.fr[ST.k] : null; }
+function curFrame(){ if (!ST) return null; const s = ST.list[ST.i]; return s ? s.fr[ST.k] : null; }
+/* ---------- Historias destacadas: historias que se quedan en el perfil después de 24 horas ---------- */
+let HLPICK = [];
+const hlCap = {n:12, items:30};
+function hlsOf(id){ if (id === 'yo' || id === MEID) return LIVE ? (ME().hl || []) : (S.hl || []); return LIVE ? ((S.users[idOf(id)] || {}).hl || []) : []; }
+const hlFrame = x => LIVE ? {...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0, ai:!!x.ai} : {img:x.img || null, s:x.s || 1, txt:x.txt || '', ts:x.ts || 0, ai:!!x.ai};
+function hlRow(id, me, locked){
+  const hs = hlsOf(id); if (locked || (!me && !hs.length)) return '';
+  return `<div class="hl" role="group" aria-label="Historias destacadas">${me ? `<button data-act="hlnew"><span class="c add"><span>${ic('plus')}</span></span>Nueva</button>` : ''}${hs.map((h, i) => { const c = hlFrame(h.items[0] || {});
+    return `<button data-act="hlopen" data-u="${esc(id)}" data-i="${i}" aria-label="Destacada ${esc(h.t)}, ${h.items.length} historias"><span class="c"><span>${frameBg(c)}</span></span>${esc(h.t)}</button>`; }).join('')}</div>`;
+}
+function hlSave(list){
+  list = list.slice(0, hlCap.n).map(h => ({id:h.id, t:String(h.t || 'Destacada').slice(0, 20), items:h.items.slice(0, hlCap.items)})).filter(h => h.items.length);
+  if (LIVE) { MY.profile.hl = list; putMy('profile'); rebuild(true); } else { S.hl = list; save(); }
+}
+function hlCandidates(){
+  const act = myActiveStories().filter(x => !x.close), arch = archStories();
+  const seen = new Set(), out = [];
+  [...act, ...arch].forEach(x => { const k = (x.a || x.img || 's' + x.s) + '|' + x.ts; if (seen.has(k)) return; seen.add(k); out.push(x); });
+  return out.sort((a, b) => b.ts - a.ts).slice(0, 60);
+}
+const hlStore = x => LIVE ? {m:{s:x.s || 1, ...(x.a ? {a:x.a} : {})}, txt:String(x.txt || '').slice(0, 80), ts:+x.ts || Date.now(), ...(x.ai ? {ai:1} : {})} : {img:x.img || null, s:x.s || 1, txt:String(x.txt || '').slice(0, 80), ts:x.ts || Date.now(), ai:!!x.ai};
+function hlEditor(i){
+  const hs = hlsOf('yo'), h = i == null ? null : hs[i]; HLPICK = hlCandidates();
+  const inH = new Set((h ? h.items : []).map(x => { const f = hlFrame(x); return (f.a || f.img || 's' + f.s) + '|' + f.ts; }));
+  const fecha = ts => new Date(ts).toLocaleDateString('es', {day:'numeric', month:'short'});
+  openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><form class="in hlform" id="hlf" data-i="${i == null ? '' : i}" novalidate>
+    <h2>${h ? 'Editar destacada' : 'Nueva destacada'}</h2><p class="lead" style="margin-bottom:10px">Las destacadas se quedan en tu perfil para siempre, aunque la historia ya tenga más de 24 horas. Las de mejores amigos no se pueden destacar.</p>
+    <label class="field"><span>Nombre</span><input name="t" maxlength="20" required value="${esc(h ? h.t : '')}" placeholder="Viajes, Looks, Detrás de cámara…"></label>
+    ${HLPICK.length ? `<p class="field"><span>Elige las historias (hasta ${hlCap.items})</span></p><div class="hlpick">${HLPICK.map((x, k) => `<label><input type="checkbox" name="k" value="${k}" ${inH.has((x.a || x.img || 's' + x.s) + '|' + x.ts) ? 'checked' : ''}><span class="hp">${frameBg(x)}</span><small>${fecha(x.ts)}</small></label>`).join('')}</div>`
+      : `<p class="note">Todavía no tienes historias para destacar. Comparte una desde Crear; cuando cumplan 24 horas seguirán disponibles aquí.</p>`}
+    <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" ${HLPICK.length ? '' : 'disabled'}>Guardar</button>${h ? `<button type="button" class="btn line" data-act="hldel" data-i="${i}">Borrar</button>` : ''}</div></form></div>`);
+}
+function hlAddTo(x){
+  const hs = hlsOf('yo');
+  openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>Añadir a destacada</h2><p class="lead">Elige dónde guardarla para que siga en tu perfil.</p>
+    <div class="hl" style="flex-wrap:wrap">${hs.map((h, i) => `<button data-act="hlput" data-i="${i}"><span class="c"><span>${frameBg(hlFrame(h.items[0] || {}))}</span></span>${esc(h.t)}</button>`).join('')}<button data-act="hlput" data-i="new"><span class="c add"><span>${ic('plus')}</span></span>Nueva</button></div></div></div>`);
+  HLPICK = [x];
+}
+function hlOpen(id, i){ const h = hlsOf(id)[i]; if (!h) return; ST = {list:[{u:idOf(id), fr:h.items.map(hlFrame)}], i:0, k:0, mine:idOf(id) === 'yo', hlx:{i, t:h.t}}; showStory(); }
 function openStories(list, i, mine){ if (!list.length) return; ST = {list, i, k:0, mine:!!mine}; showStory(); }
 function showStory(){
   clearTimeout(timer);
-  if (ST.hl) { openOv(storyHtml(ME(), art(ST.hl+ST.k), ST.k, 3, esc(ST.name))); timer = setTimeout(nextStory, 5000); return; }
   const s = ST.list[ST.i]; if (!s) return closeOv();
   const fr = s.fr[ST.k]; if (!fr) return closeOv();
-  if (!ST.mine && !S.seen.has(s.u)) { S.seen.add(s.u); save(); }
-  if (LIVE && !ST.mine && fr.sid && !((MY.acts.sv || {})[fr.sid])) { const sv = Object.fromEntries(Object.entries(MY.acts.sv || {}).filter(([, t]) => Date.now() - t < 2*24*H)); sv[fr.sid] = Date.now(); MY.acts.sv = sv; putMy('acts'); }
+  if (!ST.mine && !ST.hlx && !S.seen.has(s.u)) { S.seen.add(s.u); save(); }
+  if (LIVE && !ST.mine && !ST.hlx && fr.sid && !((MY.acts.sv || {})[fr.sid])) { const sv = Object.fromEntries(Object.entries(MY.acts.sv || {}).filter(([, t]) => Date.now() - t < 2*24*H)); sv[fr.sid] = Date.now(); MY.acts.sv = sv; putMy('acts'); }
   const reacted = LIVE ? !!((MY.acts.sr || {})[fr.sid]) : !!((S.sr || {})[fr.sid || 'd']);
   const nViews = ST.mine ? (LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid]).length : 6) : 0;
   const lbtn = ST.mine && (fr.loc || fr.locHid) ? `<button data-act="slocsw">${PIN} ${fr.loc ? 'Ocultar ubicación' : 'Mostrar ubicación'}</button>` : '';
-  const bar = ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button>${lbtn}</div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
-  openOv(storyHtml(U(s.u), frameBg(fr), ST.k, s.fr.length, ago(fr.ts || s.ts), (fr.close ? '<i data-cf hidden></i>' : '') + (fr.txt ? `<div class="stxt">${esc(fr.txt)}</div>` : '') + locSticker(fr.loc || (ST.mine ? fr.locHid : null), !fr.loc) + pollHtml(fr) + bar));
+  const bar = ST.hlx ? (ST.mine ? `<div class="sbar"><button data-act="hledit" data-i="${ST.hlx.i}">${ic('edit')} Editar destacada</button><button data-act="hlrm">Quitar esta historia</button></div>` : '')
+    : ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button>${fr.close ? '' : `<button data-act="hladd">★ Destacar</button>`}${lbtn}</div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
+  openOv(storyHtml(U(s.u), frameBg(fr), ST.k, s.fr.length, ST.hlx ? esc(ST.hlx.t) + ' · ' + ago(fr.ts || s.ts) : ago(fr.ts || s.ts), (fr.close ? '<i data-cf hidden></i>' : '') + (fr.ai ? '<span class="st-ai">✦ Hecho con IA</span>' : '') + (fr.txt ? `<div class="stxt">${esc(fr.txt)}</div>` : '') + locSticker(fr.loc || (ST.mine ? fr.locHid : null), !fr.loc) + pollHtml(fr) + bar));
   if (fr.poll && !pollState(fr).v && !ST.mine) ov.querySelector('.story').classList.add('paused'); else timer = setTimeout(nextStory, 5000);
 }
 function nextStory(){
-  if (ST.hl) { if (ST.k < 2) { ST.k++; return showStory(); } return closeOv(); }
   const s = ST.list[ST.i];
   if (s && ST.k < s.fr.length-1) ST.k++; else if (ST.i < ST.list.length-1) { ST.i++; ST.k = 0; } else return closeOv();
   showStory();
 }
 function prevStory(){
-  if (ST.hl) { if (ST.k > 0) ST.k--; return showStory(); }
   if (ST.k > 0) ST.k--; else if (ST.i > 0) { ST.i--; ST.k = ST.list[ST.i].fr.length-1; }
   showStory();
 }
@@ -1900,6 +2065,7 @@ function editPost(id){
     <div class="row2"><label class="field"><span>Ubicación</span><input name="loc" maxlength="60" value="${esc(p.loc)}"></label>
       <label class="field"><span>Categoría</span><select name="cat">${CATS.slice(1).map(c => `<option ${p.cat === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label></div>
     <label class="field"><span>Texto alternativo</span><input name="alt" maxlength="200" value="${esc(p.alt || '')}" placeholder="Describe la foto para quien usa lector de pantalla"></label>
+    <label class="switch"><input type="checkbox" name="ai" ${p.ai ? 'checked' : ''}><span>Hecho o editado con IA</span></label>
     <div style="display:flex;gap:10px"><button class="btn" style="flex:1">Guardar</button><button type="button" class="btn ghost" data-act="close">Cancelar</button></div></form></div>`);
 }
 function saveTo(id){
@@ -1930,9 +2096,21 @@ const mediaKit = () => { const me = ME(), mine = S.posts.filter(p => p.u === 'yo
   return `${me.n} (@${me.h}) · Serafine Social\n${me.cat}\nSeguidores: ${num(me.fol)}\nInteracción media: ${INSIGHTS.kpi[1][1]}\nAlcance 30 días: ${INSIGHTS.kpi[0][1]}\nReproducciones de reels: ${INSIGHTS.kpi[4][1]}\nPublicaciones: ${mine.length}\nAudiencia principal: ${INSIGHTS.countries.slice(0,3).map(c => c[0]+' '+c[1]+' %').join(', ')}\n${(me.links||[]).map(l => safeUrl(l.u)).filter(Boolean).join('\n')}`; };
 
 /* registro con edad mínima (no se guarda la fecha de nacimiento) */
+// Portada de la entrada: qué es Serafine y para quién (la usan el registro de demostración y el acceso real)
+window.SERAFINE_HERO = () => `<aside class="ghero" aria-label="Qué es Serafine">
+  <div class="gh-brand">${logo3d(64)}<span><b>Serafine</b><small>social</small></span></div>
+  <h1 class="gh-t">Tu mundo, <em>con estilo.</em></h1>
+  <p class="gh-l">La red social para compartir tu día, crecer como creador y conectar con marcas.</p>
+  <div class="gh-pics" aria-hidden="true"><figure class="p1"><img src="img/valeria-playa.jpg" alt=""><span class="gh-chip">♡ 12,5 mil</span></figure><figure class="p2"><img src="img/amigos-terraza.jpg" alt=""><span class="gh-chip live">● En directo</span></figure><figure class="p3"><img src="img/camila-lino.jpg" alt=""><span class="gh-chip">★ Mejores amigos</span></figure></div>
+  <ul class="gh-who">
+    <li><span>${ic('user')}</span><div><b>Para ti y tus amigos</b><small>Historias, mensajes, destacadas y tu lista de mejores amigos.</small></div></li>
+    <li><span>${ic('wand')}</span><div><b>Para creadores</b><small>Directos con invitados, filtros pro, panel y suscripciones.</small></div></li>
+    <li><span>${ic('brief')}</span><div><b>Para marcas</b><small>Colaboraciones con creadores y etiquetas claras de contenido pagado.</small></div></li>
+  </ul>
+  <p class="gh-f">Serafine Social · Creado por <b>OPALO. INC</b></p></aside>`;
 function showGate(prefill){
   const g = $('#gate'); g.hidden = false;
-  g.innerHTML = `<div class="card"><div class="brand">${logo3d(144)}<span><b>Serafine</b><small>social</small></span></div>
+  g.innerHTML = `<div class="gwrap">${window.SERAFINE_HERO()}<div class="card"><div class="brand">${logo3d(144)}<span><b>Serafine</b><small>social</small></span></div>
     <p class="lead">Comparte tu mundo con estilo. Crea tu cuenta para empezar.</p>
     <form id="reg" novalidate><label class="field"><span>Nombre</span><input name="n" maxlength="40" required autocomplete="name" value="${esc(prefill || '')}"></label>
     <label class="field"><span>Usuario</span><input name="h" maxlength="40" placeholder="tu.usuario" autocapitalize="none" autocorrect="off" spellcheck="false" data-handle></label>
@@ -1943,7 +2121,7 @@ function showGate(prefill){
     <p class="err" id="regerr" hidden></p>
     <label class="check"><input type="checkbox" name="ok" required><span>Acepto los <button type="button" class="tag" data-act="legal" data-k="terminos">términos de uso</button> y la <button type="button" class="tag" data-act="legal" data-k="privacidad">política de privacidad</button>.</span></label>
     <button class="btn block">Crear cuenta</button></form>
-    <p class="note" style="text-align:center;margin:14px 0 0">${LIVE ? 'Entras con ' + esc(ACCOUNT()) + '. Tu perfil será público dentro de Serafine. No guardamos tu fecha de nacimiento.' : 'Versión de demostración: tu cuenta vive solo en este navegador. No guardamos tu fecha de nacimiento.'}</p>${credit()}</div>`;
+    <p class="note" style="text-align:center;margin:14px 0 0">${LIVE ? 'Entras con ' + esc(ACCOUNT()) + '. Tu perfil será público dentro de Serafine. No guardamos tu fecha de nacimiento.' : 'Versión de demostración: tu cuenta vive solo en este navegador. No guardamos tu fecha de nacimiento.'}</p>${credit()}</div></div>`;
 }
 
 /* =========================================================
@@ -2009,25 +2187,27 @@ document.addEventListener('click', e => {
     case 'sendto': sendTo(id); break;
     case 'sendpost': if (LIVE && DMON()) { const pp = P(id); dmSend(uid, 'Te compartí una publicación de @' + U(pp.u).h + ': «' + pp.cap.slice(0, 60) + '»', true); b.textContent = 'Enviado'; b.disabled = true; break; }
       { const c = S.convos.find(x => x.u === uid); c.m.push({me:true, t:'Te compartí una publicación de @'+U(P(id).u).h+': «'+P(id).cap.slice(0,60)+'»', ts:Date.now()}); save(); b.textContent = 'Enviado'; b.disabled = true; break; }
-    case 'copylink': case 'share': copy(location.href.split('#')[0] + '#inicio', 'Enlace copiado'); break;
-    case 'shareprof': copy(safeUrl((ME().links||[])[0]?.u) || location.href.split('#')[0] + '#perfil', 'Enlace copiado'); break;
+    case 'copylink': case 'share': { const base = location.href.split('#')[0], p = id && P(id), u = uid ? U(uid) : null;
+      const link = p ? base + '#p/' + encodeURIComponent(p.id) : u && u.h ? base + '#u/' + encodeURIComponent(u.h) : base + '#inicio';
+      if (b.closest('.sheet')) hideOv(); copy(link, p ? 'Enlace de la publicación copiado' : u ? 'Enlace del perfil copiado' : 'Enlace copiado'); break; }
+    case 'shareprof': copy(location.href.split('#')[0] + '#u/' + encodeURIComponent(ME().h), 'Enlace de tu perfil copiado'); break;
     case 'mediakit': copy(mediaKit(), 'Media kit copiado'); break;
     case 'follow': followToggle(uid);
-      if (ov.hidden) render(); else refreshPost(b.closest('.post')?.dataset.id); break;
+      if (b.closest('.sheet')) { hideOv(); render(); } else if (ov.hidden) render(); else refreshPost(b.closest('.post')?.dataset.id); break;
     case 'sub': if (LIVE) { const F = MY.acts.subs || (MY.acts.subs = {}), k = uidOf(uid); if (F[k]) delete F[k]; else F[k] = Date.now(); putMy('acts'); rebuild(true); toast(F[k] ? '¡Bienvenida a la comunidad de ' + U(uid).h + '!' : 'Cancelaste tu suscripción'); }
       else { if (S.subs.has(uid)) { S.subs.delete(uid); toast('Cancelaste tu suscripción'); } else { S.subs.add(uid); toast('¡Bienvenida a la comunidad de ' + U(uid).h + '!'); } }
       save(); if (!ov.hidden) hideOv(); render(); break;
     case 'prof': e.preventDefault(); goProfile(uid); break;
     case 'open': openPost(id); break;
     case 'menu': { const p = P(id), own = p.u === 'yo';
-      sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],[P(id) && P(id).arch ? 'Mostrar en el perfil' : 'Archivar','archpost',`data-id="${id}"`],['Copiar enlace','copylink'],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
-        : [['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink'],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
-    case 'umenu': sheet([['Copiar enlace del perfil','copylink'],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
+      sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],[P(id) && P(id).arch ? 'Mostrar en el perfil' : 'Archivar','archpost',`data-id="${id}"`],['Copiar enlace','copylink',`data-id="${id}"`],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
+        : [['No me interesa','notint',`data-id="${id}"`],['¿Por qué veo esto?','whythis',`data-id="${id}"`],['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink',`data-id="${id}"`],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
+    case 'umenu': sheet([['Copiar enlace del perfil','copylink',`data-u="${uid}"`],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
     case 'delask': sheet([['Eliminar definitivamente','delpost',`data-id="${id}"`,'danger']]); break;
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
     case 'report': report(id, uid); break;
-    case 'block': S.blocked.add(uid); if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
+    case 'block': S.blocked.add(uid); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
     case 'unblock': S.blocked.delete(uid); save(); render(); toast('Desbloqueaste a ' + U(uid).h); break;
     case 'unhide': S.hidden.clear(); save(); render(); break;
     case 'story': openStories(STORIES(), +b.dataset.i); break;
@@ -2039,7 +2219,18 @@ document.addEventListener('click', e => {
       else { const it = S.myStories.filter(x => Date.now() - x.ts < 24*H)[fr.k]; if (it) { it.locOn = !it.locOn; save(); } }
       const k = ST.k; ST.list = myStoryList(); ST.k = Math.min(k, (ST.list[0] || {fr:[]}).fr.length - 1); if (ST.list.length) showStory(); toast(curFrame() && curFrame().loc ? 'Ubicación visible para todos' : 'Ubicación oculta: solo tú la ves'); break; }
     case 'newstory': S.draft.type = 'historia'; location.hash = 'crear'; break;
-    case 'hl': ST = {hl:+b.dataset.s, name:b.dataset.n, k:0}; showStory(); break;
+    case 'hlnew': hlEditor(null); break;
+    case 'hledit': clearTimeout(timer); hlEditor(+b.dataset.i); break;
+    case 'hlopen': hlOpen(b.dataset.u, +b.dataset.i); break;
+    case 'hladd': { const fr = curFrame(); if (!fr) break; clearTimeout(timer); hlAddTo(fr); break; }
+    case 'hladdarch': { const x = archStories()[+b.dataset.k]; if (x) hlAddTo(x); break; }
+    case 'hlput': { const x = HLPICK[0]; if (!x) break; const hs = clone(hlsOf('yo'));
+      if (b.dataset.i === 'new') { if (hs.length >= hlCap.n) { toast('Puedes tener hasta ' + hlCap.n + ' destacadas'); break; }
+        openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><form class="in" id="hlnf" novalidate><h2>Nueva destacada</h2><label class="field"><span>Nombre</span><input name="t" maxlength="20" required placeholder="Viajes, Looks, Detrás de cámara…" autofocus></label><button class="btn block">Crear y añadir</button></form></div>`); setTimeout(() => { const i = $('#hlnf input'); if (i) i.focus(); }, 30); break; }
+      else { const h = hs[+b.dataset.i]; if (!h) break; if (h.items.length >= hlCap.items) { toast('Esa destacada ya tiene ' + hlCap.items + ' historias'); break; } h.items.push(hlStore(x)); }
+      hlSave(hs); closeOv(); toast('Añadida a tus destacadas ★'); break; }
+    case 'hlrm': { const i = ST && ST.hlx ? ST.hlx.i : -1, hs = clone(hlsOf('yo')), h = hs[i]; if (!h) break; h.items.splice(ST.k, 1); hlSave(hs); closeOv(); toast(h.items.length ? 'Historia quitada de la destacada' : 'La destacada quedó vacía y se borró'); break; }
+    case 'hldel': { const i = +b.dataset.i, hs = clone(hlsOf('yo')), h = hs[i]; if (!h) break; hs.splice(i, 1); hlSave(hs); closeOv(); toast('Destacada «' + h.t + '» borrada', () => { const again = clone(hlsOf('yo')); again.splice(i, 0, h); hlSave(again); render(); }); break; }
     case 'snext': nextStory(); break;
     case 'sprev': prevStory(); break;
     case 'vote': { const fr = curFrame(); if (!fr || !fr.poll) break;
@@ -2063,6 +2254,19 @@ document.addEventListener('click', e => {
     case 'delcamp': sheet([['Eliminar campaña','delcampok',`data-id="${id}"`,'danger']]); break;
     case 'delcampok': DB.doc('campaigns/' + id).delete().then(() => toast('Campaña eliminada'), () => toast('No se pudo eliminar')); hideOv(); break;
     case 'allnav': allNav(); break;
+    case 'notint': { const p = P(id); if (!p) break; const a = ALGO(); a.ni[id] = Date.now(); a.niU[p.u] = (a.niU[p.u] || 0) + 1;
+      const keys = Object.keys(a.ni); if (keys.length > 300) keys.sort((x, y) => a.ni[x] - a.ni[y]).slice(0, keys.length - 300).forEach(k => delete a.ni[k]);
+      algoSave(); hideOv(); render(); toast('Verás menos publicaciones como esta', () => { delete a.ni[id]; a.niU[p.u] = Math.max(0, (a.niU[p.u] || 1) - 1); algoSave(); render(); }); break; }
+    case 'whythis': { const p = P(id); if (!p) break; const r = whyThis(p);
+      openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>¿Por qué veo esto?</h2><ul class="whyl">${r.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="note">En «Para ti» mezclamos lo que gusta ahora con lo que tú eliges ver más o menos. Tú tienes el control.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${p.cat ? `<button class="btn sm line" data-act="algocat" data-c="${esc(p.cat)}" data-v="mas">Ver más de ${esc(p.cat)}</button><button class="btn sm line" data-act="algocat" data-c="${esc(p.cat)}" data-v="menos">Ver menos de ${esc(p.cat)}</button>` : ''}<a class="btn sm" href="#ajustes" data-ajto="algoritmo">Ajustar mi algoritmo</a></div></div></div>`); break; }
+    case 'algocat': { const a = ALGO(), c = b.dataset.c, v = b.dataset.v; if (!CATS.includes(c)) break;
+      if (v === 'cycle') { const cur = a.cat[c]; a.cat[c] = cur === 'mas' ? 'menos' : cur === 'menos' ? undefined : 'mas'; if (!a.cat[c]) delete a.cat[c]; }
+      else { a.cat[c] = v; } algoSave(); if (!ov.hidden && v !== 'cycle') { hideOv(); toast(v === 'mas' ? 'Verás más de ' + c : 'Verás menos de ' + c); } render(); break; }
+    case 'algoai': ALGO().ai = b.dataset.v; algoSave(); render(); break;
+    case 'algoreset': { const a = ALGO(); a.ni = {}; a.niU = {}; algoSave(); render(); toast('Restablecimos lo que marcaste como «No me interesa»'); break; }
+    case 'aiinfo': openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>✦ Hecho con IA</h2><p>Quien publicó esto indica que la imagen, el video o la voz los creó o cambió mucho una inteligencia artificial.</p><p class="note">Lo pedimos para que nadie confunda algo generado con algo real. Si ves contenido hecho con IA sin esta etiqueta que pueda engañar, puedes reportarlo.</p><button class="btn block" data-act="close">Entendido</button></div></div>`); break;
     case 'keys': keysHelp(); break;
     case 'close': closeOv(); break;
     case 'cnext': case 'cprev': slide(b.closest('.media').querySelector('.car'), a === 'cnext' ? 1 : -1); break;
@@ -2100,12 +2304,13 @@ document.addEventListener('click', e => {
     case 'dmacc': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); } c.box = 'principal'; S.box = 'principal'; if (DMON()) buildConvos(); save(); toast('Solicitud aceptada'); render(); break; }
     case 'dmhide': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmHid = S.set.dmHid || {})[c.conv] = Date.now(); savePrivate(); } else S.convos.splice(S.chat, 1); S.chat = null; if (DMON()) buildConvos(); save(); toast('Solicitud eliminada'); render(); break; }
     case 'dm': if (LIVE && DMON()) { S.dmDraft = uid; buildConvos(); S.chat = S.convos.findIndex(c => c.u === uid); S.box = S.convos[S.chat].box; location.hash = 'mensajes'; break; }
-      { let i = S.convos.findIndex(c => c.u === uid); if (i < 0) { S.convos.push({u:uid, box:U(uid).brand?'marcas':'principal', read:true, m:[{me:true, t:'¡Hola!', ts:Date.now()}]}); i = S.convos.length-1; save(); }
+      { let i = S.convos.findIndex(c => c.u === uid); if (i < 0) { S.convos.push({u:uid, box:U(uid).brand?'marcas':'principal', read:true, m:[]}); i = S.convos.length-1; save(); }
       S.chat = i; S.box = S.convos[i].box; location.hash = 'mensajes'; break; }
     case 'qr': if (LIVE && DMON()) { const tx = b.dataset.t; dmSend(S.convos[S.chat].u, tx === '¡Gracias por escribir! Te comparto mi media kit.' ? tx + '\n\n' + mediaKit() : tx); break; }
       { const c = S.convos[S.chat]; c.m.push({me:true, t:b.dataset.t === '¡Gracias por escribir! Te comparto mi media kit.' ? b.dataset.t + '\n\n' + mediaKit() : b.dataset.t, ts:Date.now()}); save(); render(); break; }
     case 'ctab': S.ctab = b.dataset.t; render(); break;
-    case 'apply': { if (LIVE) { (MY.apps.items || (MY.apps.items = {}))[id] = {ts:Date.now()}; putMy('apps'); rebuild(true); render(); toast('Postulación enviada'); break; }
+    case 'cfcat': (S.cf = S.cf || {}).cat = b.dataset.c; render(); break;
+    case 'apply': { { const c = camps().find(x => x.id === id); if (c && !c.open) { toast('Esta campaña ya cerró'); break; } } if (LIVE) { (MY.apps.items || (MY.apps.items = {}))[id] = {ts:Date.now()}; putMy('apps'); rebuild(true); render(); toast('Postulación enviada'); break; }
       const c = CAMPAIGNS.find(x => x.id === id); S.applied[id] = Date.now();
       let i = S.convos.findIndex(x => x.u === c.b); if (i < 0) { S.convos.push({u:c.b, box:'marcas', read:true, m:[]}); i = S.convos.length-1; }
       S.convos[i].m.push({me:true, t:'Hola, me postulé a «'+c.t+'». Aquí va mi media kit:\n\n'+mediaKit(), ts:Date.now()}); save(); render(); toast('Postulación enviada a ' + U(c.b).h); break; }
@@ -2115,6 +2320,8 @@ document.addEventListener('click', e => {
     case 'memwant': if (LIVE && MY.profile) { MY.profile.memReq = Date.now(); putMy('profile'); } hideOv(); kawaiiBurst(); toast('🌸 ¡Listo! Te avisaremos cuando se abran los pagos.'); break;
     case 'legal': { const g = $('#gate').hidden; openOv(`<div class="modal"><div class="in"><p class="legal">${esc(LEGAL[b.dataset.k])}</p><button class="btn block" data-act="${g?'close':'legalok'}">Entendido</button></div></div>`); ov.style.zIndex = 75; break; }
     case 'legalok': hideOv(); ov.style.zIndex = ''; break;
+    case 'logoutask': sheet([['Cerrar sesión', 'logoutgo', '', 'danger']]); break;
+    case 'logoutgo': hideOv(); if (LIVE && typeof window.SERAFINE_SIGNOUT === 'function') window.SERAFINE_SIGNOUT(); else { S.reg = false; save(); showGate(); } break;
     case 'logout': S.reg = false; save(); showGate(); break;
     case 'signout': if (typeof window.SERAFINE_SIGNOUT === 'function') window.SERAFINE_SIGNOUT(); break;
     case 'delacct': sheet([['Eliminar mi cuenta y todo mi contenido para siempre','delacctok','','danger']]); break;
@@ -2140,7 +2347,7 @@ async function publishStory(b){
   const chk = await screenMedia([s.img], b); if (!chk) return;
   if (LIVE) return livePublishStory(s, b, chk.review || tg.review);
   const lt = String(s.loc || '').trim().slice(0, 60);
-  S.myStories.push({s:s.s, img:s.img, txt:s.txt.trim(), close:!!s.close && closeList().length > 0 ? 1 : 0, loc:lt || null, locOn:!!lt && (s.locOn ?? stLocDef()), ts:Date.now(), poll: s.poll ? {q:s.q.trim(), a:s.a.trim()||'Sí', b:s.b.trim()||'No', va:12, vb:7, v:null} : null});
+  S.myStories.push({s:s.s, img:s.img, ai:!!s.ai, txt:s.txt.trim(), close:!!s.close && closeList().length > 0 ? 1 : 0, loc:lt || null, locOn:!!lt && (s.locOn ?? stLocDef()), ts:Date.now(), poll: s.poll ? {q:s.q.trim(), a:s.a.trim()||'Sí', b:s.b.trim()||'No', va:12, vb:7, v:null} : null});
   S.draft = newDraft(); save(); toast('Historia compartida'); location.hash = 'inicio';
 }
 async function publishDraft(b){
@@ -2154,7 +2361,7 @@ async function publishDraft(b){
   const chk = await screenMedia(srcs, b); if (!chk) return;
   if (LIVE) return livePublish(d, when, tags, b, chk.review || (tg.review ? 'texto' : false));
   const pid = (d.type === 'reel' ? 'r' : 'm') + Date.now();
-  S.posts.unshift({id:pid, type:d.type, u:'yo', m:d.m.slice(0, d.type==='reel'?1:10), f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, excl:d.excl, tags, audio:d.audio.trim() || 'Audio original · '+ME().h, likes:0, liked:false, c:[], ts: d.type==='post' && when ? when : Date.now()});
+  S.posts.unshift({id:pid, type:d.type, u:'yo', m:d.m.slice(0, d.type==='reel'?1:10), f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ai:!!d.ai, excl:d.excl, tags, audio:d.audio.trim() || 'Audio original · '+ME().h, likes:0, liked:false, c:[], ts: d.type==='post' && when ? when : Date.now()});
   if (d.vid) S.blobs[pid] = d.vid;
   S.draft = newDraft(); save(); afterPublish(d, when);
 }
@@ -2207,6 +2414,8 @@ document.addEventListener('change', e => {
   const t = e.target, d = S.draft;
   if (t.id === 'dcat') d.cat = t.value;
   else if (t.id === 'dad') d.ad = t.checked;
+  else if (t.id === 'dai') d.ai = t.checked;
+  else if (t.id === 'sai') d.st.ai = t.checked;
   else if (t.id === 'dexcl') d.excl = t.checked;
   else if (t.id === 'dwhen') { d.when = t.value; render(); }
   else if (t.id === 'spoll') { d.st.poll = t.checked; render(); }
@@ -2221,7 +2430,7 @@ document.addEventListener('change', e => {
   else if (t.id === 'acccol' && okHex(t.value)) { S.set.acc = 'propio'; S.set.accC = t.value; save(); applyTheme(); const own = t.closest('.own'); if (own) { own.style.setProperty('--c', t.value); own.querySelector('input[type=radio]').checked = true; } }
   else if (t.dataset.set === 'priv') setPriv(t.checked);
   else if (t.dataset.set) { const [k1, k2] = t.dataset.set.split('.'); if (k2) S.set[k1][k2] = t.checked; else S.set[k1] = t.checked; save(); if (k1 === 'filter') toast(t.checked ? 'Filtro activado' : 'Filtro desactivado'); }
-  else if (t.dataset.col) { const arr = S.cols[t.dataset.col], id = t.dataset.id, k = arr.indexOf(id); if (t.checked && k < 0) arr.push(id); if (!t.checked && k > -1) arr.splice(k,1); save(); }
+  else if (t.dataset.col && Object.hasOwn(S.cols, t.dataset.col) && Array.isArray(S.cols[t.dataset.col])) { const arr = S.cols[t.dataset.col], id = t.dataset.id, k = arr.indexOf(id); if (t.checked && k < 0) arr.push(id); if (!t.checked && k > -1) arr.splice(k,1); save(); }
   else if (t.id === 'sfile' && t.files[0]) readImage(t.files[0], 1280, url => { if (url) { d.st.img = url; d.st.orig = null; d.st.ed = null; render(); } else toast('No se pudo leer la imagen'); });
   else if (t.id === 'vfile' && t.files[0]) { const f = t.files[0], max = LIVE ? 20*1048576 : 200e6; if (f.size > max) { toast(LIVE ? 'El video supera 20 MB' : 'El video supera 200 MB'); return; }
     if (LIVE && !/^video\/(mp4|webm)$/.test(f.type)) { toast('Usa un video MP4 o WebM'); return; }
@@ -2238,7 +2447,7 @@ document.addEventListener('change', e => {
       if (chk.review) autoFlag(null, 'Revisión automática de la foto de perfil o portada');
       setPhoto(k, a); done(); }); }
   else if (t.id === 'file' && t.files.length) {
-    if (d.m.length === 1 && !d.m[0].img) d.m = [];
+    if (d.m.length === 1 && (!d.m[0].img || /^img\//.test(d.m[0].img))) d.m = [];
     const files = [...t.files].slice(0, 10 - d.m.length); let left = files.length;
     if (!left) { toast('Máximo 10 fotos'); return; }
     files.forEach(f => readImage(f, 1080, url => { if (url) d.m.push({img:url}); if (--left === 0) { if (!d.m.length) d.m = [{s:rand()}]; render(); } }));
@@ -2286,16 +2495,25 @@ document.addEventListener('submit', e => {
     if (hn.length < 3) { er.textContent = 'Tu usuario necesita al menos 3 letras o números.'; er.hidden = false; return; }
     { const tg = textGuard(fd.get('n'), fd.get('bio'), fd.get('cat'), hn); if (tg.block) { er.textContent = blockMsg(tg.block); er.hidden = false; return; } }
     if (reservedHandle(hn) && hn !== me.h) { er.textContent = 'Ese usuario está reservado para el equipo de Serafine. Elige otro.'; er.hidden = false; return; }
-    if (LIVE && Object.entries(R.profiles).some(([u,x]) => u !== MEID && x && x.h === hn)) { er.textContent = 'Ese usuario ya existe. Prueba con otro.'; er.hidden = false; return; }
+    if ((LIVE && Object.entries(R.profiles).some(([u,x]) => u !== MEID && x && x.h === hn)) || (!LIVE && Object.values(S.users).some(x => x && x.id !== 'yo' && x.h === hn))) { er.textContent = 'Ese usuario ya existe. Prueba con otro.'; er.hidden = false; return; }
     me.n = fd.get('n').trim() || me.n; me.h = hn; me.type = ['personal','creador','marca'].includes(fd.get('tp')) ? fd.get('tp') : 'creador'; me.cat = fd.get('cat').trim() || me.cat; me.bio = fd.get('bio').trim();
     me.links = [0,1,2].map(k => ({t:fd.get('lt'+k).trim(), u:fd.get('lu'+k).trim()})).filter(l => l.u);
     const bad = me.links.filter(l => !safeUrl(l.u)); if (bad.length) toast('Ignoramos un enlace no válido (usa https://)'); me.links = me.links.filter(l => safeUrl(l.u)).map(l => ({t:l.t, u:safeUrl(l.u)}));
     if (LIVE) { putMy('profile'); rebuild(true); }
     save(); closeOv(); toast('Perfil actualizado'); return;
   }
-  if (f.id === 'newcol') { const n = f.n.value.trim(); if (!n) return; if (!S.cols[n]) S.cols[n] = []; if (!S.cols[n].includes(f.dataset.id)) S.cols[n].push(f.dataset.id); save(); saveTo(f.dataset.id); return; }
+  if (f.id === 'newcol') { const n = f.n.value.trim().slice(0, 40); if (!n) return; if (!Object.hasOwn(S.cols, n) || !Array.isArray(S.cols[n])) S.cols[n] = []; if (!S.cols[n].includes(f.dataset.id)) S.cols[n].push(f.dataset.id); save(); saveTo(f.dataset.id); return; }
+  if (f.id === 'hlnf') { const t = f.t.value.trim().slice(0, 20), x = HLPICK[0]; if (!t) { f.t.focus(); return toast('Ponle un nombre a tu destacada'); } if (!x) return closeOv();
+    const hs = clone(hlsOf('yo')); hs.push({id:uid36(), t, items:[hlStore(x)]}); hlSave(hs); closeOv(); toast('Destacada «' + t + '» creada ★'); return; }
+  if (f.id === 'hlf') { const t = f.t.value.trim().slice(0, 20); if (!t) { f.t.focus(); return toast('Ponle un nombre a tu destacada'); }
+    const ks = [...f.querySelectorAll('input[name=k]:checked')].map(c => +c.value).filter(k => HLPICK[k]); if (!ks.length) return toast('Elige al menos una historia');
+    if (ks.length > hlCap.items) return toast('Elige hasta ' + hlCap.items + ' historias');
+    const hs = clone(hlsOf('yo')), i = f.dataset.i === '' ? -1 : +f.dataset.i, items = ks.map(k => HLPICK[k]).sort((a, b) => a.ts - b.ts).map(hlStore);
+    if (i >= 0 && hs[i]) { hs[i].t = t; hs[i].items = items; } else { if (hs.length >= hlCap.n) return toast('Puedes tener hasta ' + hlCap.n + ' destacadas'); hs.push({id:uid36(), t, items}); }
+    hlSave(hs); closeOv(); toast(i >= 0 ? 'Destacada actualizada' : 'Destacada «' + t + '» creada ★'); return; }
   if (f.id === 'camp') { liveCamp(f); return; }
-  if (f.id === 'pe') { const fd = new FormData(f), id = f.dataset.id, ch = {cap:String(fd.get('cap')).trim(), loc:String(fd.get('loc')).trim(), cat:String(fd.get('cat')), alt:String(fd.get('alt')).trim(), ed:Date.now()};
+  if (f.id === 'pe') { if (guardSusp()) return; { const fd0 = new FormData(f), tg = textGuard(String(fd0.get('cap')), String(fd0.get('loc')), String(fd0.get('alt'))); if (tg.block) return toast(blockMsg(tg.block)); if (tg.review) autoFlag(f.dataset.id, 'Revisión automática de una publicación editada: posible contenido sensible'); }
+    const fd = new FormData(f), id = f.dataset.id, ch = {cap:String(fd.get('cap')).trim(), loc:String(fd.get('loc')).trim(), cat:String(fd.get('cat')), alt:String(fd.get('alt')).trim(), ai:fd.get('ai') ? 1 : 0, ed:Date.now()};
     if (LIVE) { const x = (MY.posts.items || {})[id]; if (x) { Object.assign(x, ch); putMy('posts'); rebuild(true); } } else { Object.assign(P(id), ch); save(); }
     closeOv(); toast('Publicación actualizada'); return; }
   if (f.id === 'rep') { if (LIVE) { const k = (new FormData(f)).get('r'); (MY.reports.items || (MY.reports.items = {}))[uid36()] = {p:f.dataset.id || null, u:f.dataset.u ? uidOf(f.dataset.u) : null, r:REPORTS[+k] || 'Otro motivo', ts:Date.now()}; putMy('reports'); }
@@ -2322,7 +2540,7 @@ document.addEventListener('keydown', e => {
   if (ST && e.key === 'ArrowLeft') prevStory();
 });
 
-window.addEventListener('hashchange', () => { if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
 
 /* =========================================================
    11. MODO COMUNIDAD: datos compartidos y en tiempo real
@@ -2405,6 +2623,7 @@ function rebuild(quiet){
   Object.entries(prof).forEach(([u, p]) => { if (!p || !p.h) return;
     users[idOf(u)] = {id:idOf(u), uid:u, h:str(p.h, 30).toLowerCase(), n:str(p.n, 40) || str(p.h, 30), hue:(+p.hue || 0) % 360, cat:str(p.cat, 40) || 'Creador de contenido', bio:str(p.bio, 150),
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
+      hl:(Array.isArray(p.hl) ? p.hl : []).slice(0, 12).filter(h => h && Array.isArray(h.items) && h.items.length).map(h => ({id:str(h.id, 12), t:str(h.t, 20) || 'Destacada', items:h.items.slice(0, 30).filter(x => x && typeof x === 'object')})),
       av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
       type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], member:memberActive((R.mod.members || {})[u]), song:cleanSong(p.song),
       vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), link2:safeUrl(p.vr.link2), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
@@ -2422,7 +2641,7 @@ function rebuild(quiet){
   Object.entries(posts).forEach(([u, d]) => { if (!users[idOf(u)]) return;
     Object.entries((d && d.items) || {}).forEach(([pid, x]) => { if (!x || !okKey(pid)) return; const lk = (likes[pid] || []).sort((a, b) => b[1] - a[1]);
       list.push({id:pid, type:x.type === 'reel' ? 'reel' : 'post', u:idOf(u), m:(Array.isArray(x.m) && x.m.length ? x.m : [{s:1}]).slice(0, 10).map(cleanMedia), f:okFilter(x.f),
-        cap:str(x.cap, 2200), cat:str(x.cat, 40), loc:str(x.loc, 60), ad:!!x.ad, excl:!!x.excl, audio:str(x.audio, 60),
+        cap:str(x.cap, 2200), cat:str(x.cat, 40), loc:str(x.loc, 60), ad:!!x.ad, ai:!!x.ai, excl:!!x.excl, audio:str(x.audio, 60),
         tags:(Array.isArray(x.tags) ? x.tags : []).map(idOf).filter(t => users[t]), ts:+x.ts || 0,
         alt:str(x.alt, 200), ed:+x.ed || 0, arch:+x.arch || 0,
         likes:lk.length, liked:!!(MY.acts.likes || {})[pid], likers:lk.map(l => idOf(l[0])), c:(cm[pid] || []).filter(c => !((x.hc || {})[c.id])).sort((a, b) => a.ts - b.ts),
@@ -2436,6 +2655,8 @@ function rebuild(quiet){
   Object.assign(LV, {acts, followers, likes, cm, sts});
   if (DMON()) buildConvos();
   if (!quiet) scheduleRender();
+  if ((S.deepP || S.deepU) && (S.deepP ? P(S.deepP) : Object.values(S.users).some(x => x.h === S.deepU)) || ((S.deepP || S.deepU) && Date.now() - (S.deepAt || 0) > 6000)) { const p = S.deepP, h = S.deepU; S.deepP = S.deepU = null; S.deepTry = 1;
+    setTimeout(() => { if (p) { if (P(p) && visible(P(p))) openPost(p); else toast('Esa publicación ya no está disponible'); } else if (h) { const u = Object.values(S.users).find(x => x.h === h); if (u) goProfile(u.id); else toast('No encontramos a @' + h); } }, 50); }
 }
 /* --- mensajes: fotos, notas de voz, reacciones, respuestas, visto y «escribiendo…» --- */
 const RX = ['❤️','😂','😮','😢','🔥','👍'];
@@ -2537,12 +2758,16 @@ function liveStories(){
   const out = [];
   Object.entries(LV.sts || {}).forEach(([u, d]) => { const id = idOf(u); if (u === MEID || !S.users[id] || S.blocked.has(id) || S.users[id].susp || !canView(id)) return;
     const fr = Object.entries((d && d.items) || {}).filter(([sid, x]) => x && okKey(sid) && Date.now() - x.ts < 24*H && !(R.mod.hiddenS || {})[sid]).sort((a, b) => a[1].ts - b[1].ts)
-      .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), loc:str(x.loc, 60) || null, close:x.close ? 1 : 0, ts:+x.ts}));
+      .map(([sid, x]) => ({sid, ...cleanMedia(x.m), txt:str(x.txt, 80), poll:cleanPoll(x.poll), ai:!!x.ai, loc:str(x.loc, 60) || null, close:x.close ? 1 : 0, ts:+x.ts}));
     if (fr.length) out.push({u:id, fr, ts:fr[fr.length-1].ts}); });
   return out;
 }
-const camps = () => LIVE ? Object.entries(R.camps).map(([id, c]) => ({id, bname:str(c.b, 40) || 'Marca', t:str(c.t, 80), cat:str(c.cat, 30), min:+c.min || 0, pay:str(c.pay, 60), del:str(c.del, 80), end:str(c.end, 40), s:+c.s || 501, ts:+c.ts || 0})).sort((a, b) => b.ts - a.ts) : CAMPAIGNS;
-const notifs = () => LIVE ? liveNotifs() : NOTIFS;
+const campEnd = ed => 'Cierra el ' + new Date(ed).toLocaleDateString('es', {day:'numeric', month:'short'});
+const campOpen = c => !c.ed || c.ed >= new Date().setHours(0, 0, 0, 0);
+const camps = () => (LIVE ? Object.entries(R.camps).map(([id, c]) => ({id, bname:str(c.b, 40) || 'Marca', t:str(c.t, 80), cat:str(c.cat, 30), min:+c.min || 0, pay:str(c.pay, 60), del:str(c.del, 80), ed:+c.ed || 0, end:+c.ed ? campEnd(+c.ed) : str(c.end, 40), s:+c.s || 501, ts:+c.ts || 0}))
+  : CAMPAIGNS.map(c => { const ed = new Date(NOW + c.dd * 24 * H).setHours(23, 59, 0, 0); return {...c, ed, end:campEnd(ed)}; })).map(c => ({...c, open:campOpen(c)})).sort((a, b) => (b.open - a.open) || (b.ts || 0) - (a.ts || 0));
+const nKind = n => /gustó|reaccionó/.test(n.t || '') ? 'likes' : /coment|mencion|respondió/.test(n.t || '') ? 'comments' : /marca|colabor|campaña|postula/i.test(n.t || '') ? 'colabs' : '';
+const notifs = () => { const all = LIVE ? liveNotifs() : NOTIFS, on = (S.set && S.set.n) || {}; return all.filter(n => { const k = nKind(n); return !k || on[k] !== false; }); };
 function liveNotifs(){
   const out = [], mine = new Set(Object.keys(MY.posts.items || {})), h = '@' + ME().h;
   Object.entries(LV.likes).forEach(([pid, arr]) => { if (mine.has(pid)) arr.forEach(([u, ts]) => { if (u !== MEID) out.push({u:idOf(u), t:'le gustó tu publicación.', ts, p:pid}); }); });
@@ -2662,12 +2887,12 @@ function campForm(){
     <label class="field"><span>Título</span><input name="t" maxlength="80" required></label>
     <div class="row2"><label class="field"><span>Pago</span><input name="pay" maxlength="60" placeholder="500 USD" required></label><label class="field"><span>Mínimo de seguidores</span><input name="min" type="number" min="0" value="0"></label></div>
     <label class="field"><span>Entregables</span><input name="del" maxlength="80" placeholder="1 reel + 3 historias" required></label>
-    <label class="field"><span>Plazo</span><input name="end" maxlength="40" placeholder="Cierra el 20 dic"></label>
+    <label class="field"><span>Último día para postularse</span><input name="ed" type="date" required min="${new Date().toISOString().slice(0, 10)}"></label>
     <div style="display:flex;gap:10px"><button class="btn" style="flex:1">Publicar</button><button type="button" class="btn ghost" data-act="close">Cancelar</button></div></form></div>`);
 }
 function liveCamp(f){
   const fd = new FormData(f), id = uid36();
-  DB.doc('campaigns/' + id).set({b:str(fd.get('b'), 40), cat:str(fd.get('cat'), 30), t:str(fd.get('t'), 80), pay:str(fd.get('pay'), 60), min:Math.max(0, +fd.get('min') || 0), del:str(fd.get('del'), 80), end:str(fd.get('end'), 40), s:rand(), ts:Date.now()})
+  DB.doc('campaigns/' + id).set({b:str(fd.get('b'), 40), cat:str(fd.get('cat'), 30), t:str(fd.get('t'), 80), pay:str(fd.get('pay'), 60), min:Math.max(0, +fd.get('min') || 0), del:str(fd.get('del'), 80), ed:new Date(String(fd.get('ed')) + 'T23:59:00').getTime() || 0, s:rand(), ts:Date.now()})
     .then(() => { closeOv(); toast('Campaña publicada'); }, e => toast(e && e.code === 'invalid_argument' ? 'Solo quienes administran pueden publicar campañas.' : 'No se pudo publicar.'));
 }
 
@@ -2690,7 +2915,7 @@ async function livePublish(d, when, tags, btn, review){
     m[0] = pa ? {s:(d.m[0] && d.m[0].s) || 1, v, a:pa} : {s:(d.m[0] && d.m[0].s) || 1, v}; }
   MY.posts.items = MY.posts.items || {};
   const pid = uid36();
-  MY.posts.items[pid] = {type:d.type, m, f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, excl:d.excl, tags:tags.map(uidOf),
+  MY.posts.items[pid] = {type:d.type, m, f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ...(d.ai ? {ai:1} : {}), excl:d.excl, tags:tags.map(uidOf),
     audio:d.audio.trim() || 'Audio original · ' + ME().h, ts:d.type === 'post' && when ? when : Date.now()};
   putMy('posts'); if (review) autoFlag(pid, review === 'texto' ? 'Revisión automática del texto: posible contenido sensible' : 'Revisión automática de imagen: posible contenido sensible');
   rebuild(true); S.draft = newDraft(); afterPublish(d, when);
@@ -2706,7 +2931,7 @@ async function livePublishStory(s, btn, review){
   if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
   const items = Object.fromEntries(Object.entries(MY[coll].items || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H));
   const sid = uid36(), lt = String(s.loc || '').trim().slice(0, 60), lon = !!lt && (s.locOn ?? stLocDef());
-  items[sid] = {m, txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ...(lon ? {loc:lt} : {}), ts:Date.now()};
+  items[sid] = {m, ...(s.ai ? {ai:1} : {}), txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ...(lon ? {loc:lt} : {}), ts:Date.now()};
   if (lt && !lon) { (S.set.stLoc = S.set.stLoc || {})[sid] = lt; savePrivate(); }
   MY[coll].items = items; putMy(coll); if (review) autoFlag(null, 'Revisión automática de una historia: posible contenido sensible'); rebuild(true);
   S.draft = newDraft(); toast(close ? 'Historia compartida con tus mejores amigos ★' : 'Historia compartida'); location.hash = 'inicio';
@@ -2776,7 +3001,7 @@ async function boot(){
     const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); }); R[key] = o;
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
     if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); }
-    if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || '');
+    if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || ''); else deepLink();
       if (DMON()) { window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); if (window.SERAFINE_DM.onTyping) window.SERAFINE_DM.onTyping(onTyping); } return; }
     rebuild();
   }, err => { console.warn(col, err); if (key === 'profiles' && !ready) { clearTimeout(slow); bootScreen('No pudimos abrir la comunidad en este momento.', true); } }));
@@ -4594,7 +4819,7 @@ VIEWS.archivo = function(){
   const body = t === 'posts'
     ? (posts.length ? `<div class="arch-grid">${posts.map(p => `<div class="arch-it"><button class="cell" data-act="open" data-id="${esc(p.id)}" aria-label="Abrir publicación archivada">${one(p.m[0], p.f, true)}</button><button class="pill yes" data-act="archpost" data-id="${esc(p.id)}">Mostrar en el perfil</button></div>`).join('')}</div>`
       : archEmpty('Aún no has archivado publicaciones', 'En el menú ··· de cualquiera de tus publicaciones elige «Archivar». Desaparece de tu perfil sin borrarse y la recuperas cuando quieras.'))
-    : (sts.length ? `<div class="arch-grid st">${sts.map(s => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}</div>`).join('')}</div>`
+    : (sts.length ? `<div class="arch-grid st">${sts.map((s, k) => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}<button class="pill yes" data-act="hladdarch" data-k="${k}">★ Destacar</button></div>`).join('')}</div>`
       : archEmpty('Tu archivo de historias está vacío', 'Cuando tus historias cumplen 24 horas se guardan aquí solas, para que no pierdas ningún recuerdo.'));
   return `<div class="wrap"><div class="pad"><a class="backl" href="#ajustes">‹ Configuración y actividad</a><h1>Archivo</h1><p class="lead">🔒 Solo tú puedes ver lo que hay en tu archivo.</p>
     <div class="seg" role="tablist" style="max-width:440px;margin:0 0 18px"><button role="tab" class="${t === 'posts' ? 'on' : ''}" data-act="archtab" data-t="posts">Publicaciones · ${posts.length}</button><button role="tab" class="${t === 'stories' ? 'on' : ''}" data-act="archtab" data-t="stories">Historias · ${sts.length}</button></div>
@@ -4644,7 +4869,7 @@ else if (window.SERAFINE_LIVE_ONLY) {
   try { if (!sessionStorage.getItem('sf-fix')) { sessionStorage.setItem('sf-fix', '1');
     Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))) : 0, window.caches ? caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))) : 0]).finally(() => location.reload()); } } catch (e) {}
 }
-else { render(); if (!S.reg) showGate(); }
+else { render(); if (!S.reg) showGate(); else deepLink(); }
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && true && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 setInterval(() => { if (S.posts.some(p => p.ts > Date.now() - 60e3 && p.ts <= Date.now() && p.u === 'yo') && currentView() === 'inicio' && ov.hidden) render(); }, 60e3);
 }

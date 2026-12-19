@@ -397,7 +397,15 @@
       <button class="link" data-l="resend" style="width:100%;margin-top:8px">Reenviar código</button>
       <button class="link" data-l="phone" style="width:100%">Cambiar número</button></div>`;
     if (step === 'wait') box.innerHTML = `<div class="card">${brand}<p class="lead">${esc(msg || 'Un momento…')}</p></div>`;
-    const first = box.querySelector('input'); if (first) setTimeout(() => first.focus(), 50);
+    // Portada con lo que es Serafine junto a la tarjeta de acceso
+    if (typeof window.SERAFINE_HERO === 'function' && !box.querySelector('.gwrap')) { const card = box.innerHTML; box.innerHTML = `<div class="gwrap">${window.SERAFINE_HERO()}${card}</div>`; }
+    // Mostrar u ocultar la contraseña
+    box.querySelectorAll('input[type=password]').forEach(inp => { const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+      const eye = document.createElement('button'); eye.type = 'button'; eye.className = 'pweye'; eye.setAttribute('aria-label', 'Mostrar contraseña'); eye.setAttribute('aria-pressed', 'false');
+      eye.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      eye.onclick = () => { const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; eye.setAttribute('aria-pressed', String(show)); eye.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña'); inp.focus(); };
+      w.appendChild(eye); });
+    const first = box.querySelector('input'); if (first && matchMedia('(hover:hover)').matches) setTimeout(() => first.focus(), 50);
   }
   const friendly = e => { const m = (e && e.message) || '';
     if (/invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.';
