@@ -1109,10 +1109,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='820f969d'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='4c1147ec'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=820f969d"></script>
-<script src="auth.js?v=820f969d"></script>
+<script src="config.js?v=4c1147ec"></script>
+<script src="auth.js?v=4c1147ec"></script>
 <script>
 {
 /* =========================================================
@@ -1533,7 +1533,7 @@ const VIEWS = {
     return head + `<div class="create"><div>${prev}</div>
       <div>
         <div class="drop">${t==='reel' ? `<button class="btn cambtn" data-act="camopen" data-m="reel">${dirIco('cam')} Grabar</button><label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label>`
-          : `<button class="btn cambtn" data-act="camopen" data-m="post">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
+          : `<button class="btn cambtn" data-act="camopen" data-m="post">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label>${realMedia(d) ? `<button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>` : ''}`}</div>
         ${t==='post' ? `<p class="field"><span>Filtros</span></p><div class="filters">${PRESETS.map(([k,n]) => `<button class="fl ${(d.preset||'none')===k?'on':''}" data-act="preset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}${PRO_FX.has(k) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`
           : `<p class="field"><span>Filtro del video</span></p><div class="filters">${FILTERS.map(([n,f]) => `<button class="fl ${d.f===f?'on':''}" data-act="filter" data-f="${f}"><span class="thumb">${one(d.m[0], f)}</span>${n}${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`}
         <label class="field"><span>Descripción</span><textarea id="cap" maxlength="2200" placeholder="Cuenta la historia y suma #etiquetas o @menciones">${esc(d.cap)}</textarea></label>
