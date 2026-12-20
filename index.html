@@ -400,7 +400,8 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .cell:hover .ovl,.cell:focus-visible .ovl{opacity:1}
 .cell .lk{position:absolute;inset:0;backdrop-filter:blur(14px);background:rgb(42 15 30/.25);display:grid;place-items:center;color:#fff}
 .ovl span{display:flex;gap:6px;align-items:center}.ovl svg.i{fill:#fff;stroke:#fff;width:20px;height:20px}
-.empty{text-align:center;color:var(--mute);padding:48px 16px}.ebox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 20px}.ebox .ei{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--roset);margin-bottom:6px}.ebox .ei svg.i{width:28px;height:28px}.ebox b{color:var(--ink);font-size:17px}.ebox p{margin:0 0 10px;max-width:340px;line-height:1.5}
+.empty{text-align:center;color:var(--mute);padding:48px 16px}.upempty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;background:var(--soft);color:var(--mute);border:2px dashed var(--line);border-radius:inherit}.upempty svg.i{width:40px;height:40px;color:var(--roset);margin-bottom:4px}.upempty b{color:var(--ink);font-size:17px}.media:has(.upempty){aspect-ratio:4/5;position:relative}
+.ebox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 20px}.ebox .ei{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--roset);margin-bottom:6px}.ebox .ei svg.i{width:28px;height:28px}.ebox b{color:var(--ink);font-size:17px}.ebox p{margin:0 0 10px;max-width:340px;line-height:1.5}
 
 /* ===== Reels ===== */
 .reels{height:calc(100vh - 52px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:-26px;padding-top:26px}
@@ -670,7 +671,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .gh-l{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:0;max-width:520px;line-height:1.5}
 .gh-pics{position:relative;height:clamp(220px,26vw,300px);margin:6px 0 4px}
 .gh-pics figure{position:absolute;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 22px 40px -22px rgb(80 20 50/.55);border:4px solid var(--card);background:var(--soft)}
-.gh-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.gh-pics img,.gh-pics svg{width:100%;height:100%;object-fit:cover;display:block}
 .gh-pics .p1{left:0;top:18px;width:36%;aspect-ratio:4/5;transform:rotate(-6deg)}.gh-pics .p2{left:30%;top:0;width:40%;aspect-ratio:4/5;z-index:2}.gh-pics .p3{left:64%;top:26px;width:34%;aspect-ratio:4/5;transform:rotate(5deg)}
 .gh-chip{position:absolute;left:10px;bottom:10px;background:rgb(255 255 255/.92);color:#2a0f1e;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}.gh-chip.live{background:#c8133c;color:#fff}
 @media (prefers-reduced-motion:no-preference){.gh-pics .p1{animation:ghf 7s ease-in-out infinite}.gh-pics .p3{animation:ghf 8s ease-in-out -3s infinite}@keyframes ghf{50%{translate:0 -8px}}}
@@ -1108,10 +1109,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='1519c0b6'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='820f969d'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=1519c0b6"></script>
-<script src="auth.js?v=1519c0b6"></script>
+<script src="config.js?v=820f969d"></script>
+<script src="auth.js?v=820f969d"></script>
 <script>
 {
 /* =========================================================
@@ -1190,7 +1191,6 @@ const CAMPAIGNS = [
   {id:'c4', b:'nube.athletics', t:'Reto de 21 días', cat:'Fitness', min:20000, pay:'900 USD', del:'3 reels', dd:3, s:504},
   {id:'c5', b:'casa.olivo', t:'Menú de temporada', cat:'Comida', min:3000, pay:'Cena para dos + 250 USD', del:'1 publicación + 2 historias', dd:-2, s:505}
 ];
-const DEMO_STORY_PHOTOS = {'lunaferrer':'img/cielo-2.jpg', 'mateo_v':'img/cafe-historia.jpg', 'valeria.mar':'img/valeria-playa.jpg', 'camila.qz':'img/camila-lino.jpg', 'diego.rx':'img/diego-gym.jpg', 'andres.cmp':'img/andres-calle.jpg'};
 const FILTERS = [
   ['Natural','none'],['Rosé','sepia(.18) saturate(1.2) hue-rotate(-12deg) brightness(1.03)'],['Seda','contrast(.92) brightness(1.07) saturate(.9)'],
   ['Vainilla','sepia(.35) brightness(1.06) contrast(.95)'],['Noir','grayscale(1) contrast(1.12)'],['Vívido','saturate(1.5) contrast(1.08)'],
@@ -1219,10 +1219,9 @@ const LEGAL = {
    ========================================================= */
 const K = 'serafine-v3';
 const rand = () => 500 + Math.floor(Math.random()*9000);
-const SAMPLE_PHOTOS = ['img/valeria-playa.jpg','img/camila-lino.jpg','img/sofi-serum.jpg','img/luna-estudio.jpg','img/diego-gym.jpg','img/andres-calle.jpg','img/amigos-terraza.jpg'];
-const pickPhoto = not => { const l = SAMPLE_PHOTOS.filter(x => x !== not); return l[Math.floor(Math.random() * l.length)]; };
-const newDraft = () => ({type:'post', preset:'none', m:[{img:pickPhoto()}], f:'none', cap:'', cat:'Estilo de vida', loc:'', tags:'', ad:false, ai:false, excl:false, when:'', audio:'', vid:null,
-  st:{s:rand(), img:pickPhoto(), txt:'', poll:false, q:'', a:'Sí', b:'No', loc:'', locOn:null, close:false, ai:false}});
+const realMedia = d => d.m.some(it => it.img || it.a);
+const newDraft = () => ({type:'post', preset:'none', m:[{s:rand(), ph:1}], f:'none', cap:'', cat:'Estilo de vida', loc:'', tags:'', ad:false, ai:false, excl:false, when:'', audio:'', vid:null,
+  st:{s:rand(), img:null, txt:'', poll:false, q:'', a:'Sí', b:'No', loc:'', locOn:null, close:false, ai:false}});
 let mi = 0;
 const S = {
   users: Object.fromEntries(USERS.map(u => [u.id, {...u}])),
@@ -1438,6 +1437,7 @@ const myStItems = () => ({...(MY.stories.items || {}), ...Object.fromEntries(Obj
 const myActiveStories = () => LIVE ? Object.entries(myStItems()).filter(([,x]) => x && Date.now() - x.ts < 24*H).sort((a,b) => a[1].ts - b[1].ts).map(([sid,x]) => ({sid, ...cleanMedia(x.m), txt:String(x.txt||''), poll:cleanPoll(x.poll), ai:!!x.ai, loc:str(x.loc, 60) || null, locHid:x.loc ? null : str((S.set.stLoc || {})[sid], 60) || null, close:x.close ? 1 : 0, ts:+x.ts}))
   : S.myStories.filter(s => Date.now() - s.ts < 24*H).map((x, i) => ({...x, k:i, loc:x.locOn ? x.loc : null, locHid:x.locOn ? null : x.loc || null}));
 const myStoryList = () => { const fr = myActiveStories(); return fr.length ? [{u:'yo', fr, ts:fr[fr.length-1].ts}] : []; };
+const DEMO_STORY_PHOTOS = {'lunaferrer':'img/cielo-2.jpg', 'mateo_v':'img/cafe-historia.jpg', 'valeria.mar':'img/valeria-playa.jpg', 'camila.qz':'img/camila-lino.jpg', 'diego.rx':'img/diego-gym.jpg', 'andres.cmp':'img/andres-calle.jpg'};
 const STORIES = () => (LIVE ? liveStories() : USERS.filter(u => u.id !== 'yo' && !u.brand && !S.blocked.has(u.id)).map((u, i) => ({u:u.id, fr:[200+i*13, 207+i*13, 211+i*13].slice(0, 1+i%3).map(s => ({s})).concat(DEMO_STORY_PHOTOS[u.id] ? [{img:DEMO_STORY_PHOTOS[u.id]}] : []), ts:NOW-(i+1)*1.7*H})))
   .sort((a,b) => S.seen.has(a.u) - S.seen.has(b.u));
 
@@ -1516,7 +1516,7 @@ const VIEWS = {
       const s = d.st;
       return head + `<div class="create"><div><div class="media tall story" style="width:auto;aspect-ratio:9/16;border-radius:22px">${s.img ? `<img src="${esc(s.img)}" alt="">` : art(s.s)}<div class="shade"></div>
         <div class="stxt" id="stxtp">${esc(s.txt)}</div><div id="slocp">${locSticker((s.loc || '').trim(), !(s.locOn ?? stLocDef()))}</div>${s.poll ? `<div class="poll"><b id="pq">${esc(s.q || 'Tu pregunta')}</b><div class="opts"><span class="res"><span id="pa">${esc(s.a)}</span></span><span class="res"><span id="pb">${esc(s.b)}</span></span></div></div>` : ''}</div></div>
-        <div><div class="drop"><button class="btn cambtn" data-act="camopen" data-m="historia">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir foto<input type="file" accept="image/*" id="sfile" hidden></label><button class="btn ghost" data-act="sgen">${ic('spark')} Otra foto de ejemplo</button><button class="btn" data-act="studio" data-story="1">${ic('wand')} Editar</button></div>
+        <div><div class="drop"><button class="btn cambtn" data-act="camopen" data-m="historia">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir foto<input type="file" accept="image/*" id="sfile" hidden></label><button class="btn ghost" data-act="sgen">${ic('spark')} Fondo de color</button><button class="btn" data-act="studio" data-story="1">${ic('wand')} Editar</button></div>
           <label class="field"><span>Texto</span><input id="stxt" maxlength="80" value="${esc(s.txt)}" placeholder="Escribe algo bonito"></label>
           <label class="field"><span>Ubicación</span><span class="locin">${PIN}<input id="sloc" maxlength="60" value="${esc(s.loc || '')}" placeholder="Ej.: El Bronx, Nueva York" autocomplete="off"></span></label>
           ${(s.loc || '').trim() ? `<label class="switch"><input type="checkbox" id="slocon" ${(s.locOn ?? stLocDef()) ? 'checked' : ''}><span>Mostrar la ubicación en la historia</span></label><p class="note" style="margin:-4px 0 12px">${(s.locOn ?? stLocDef()) ? 'Todos los que vean tu historia verán dónde fue tomada.' : 'Oculta: solo tú la verás y podrás mostrarla después desde tu historia.'}</p>` : ''}
@@ -1527,12 +1527,13 @@ const VIEWS = {
           ${s.poll ? `<label class="field"><span>Pregunta</span><input id="sq" maxlength="60" value="${esc(s.q)}" placeholder="¿Qué look prefieres?"></label><div class="row2"><label class="field"><span>Opción 1</span><input id="sa" maxlength="20" value="${esc(s.a)}"></label><label class="field"><span>Opción 2</span><input id="sb" maxlength="20" value="${esc(s.b)}"></label></div>` : ''}
           <button class="btn block${s.close ? ' cfbtn' : ''}" data-act="pubstory">${s.close ? '★ Compartir con mejores amigos' : 'Compartir historia'}</button></div></div>`;
     }
-    const prev = t === 'reel' ? `<div class="media tall">${d.vid ? `<div class="slide" style="position:absolute;inset:0"><video src="${d.vid}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback"></video></div>` : `<div class="slide" style="position:absolute;inset:0">${reelStill(d.m[0], d.f)}</div>`}</div>`
+    const prev = t === 'reel' ? `<div class="media tall">${d.vid ? `<div class="slide" style="position:absolute;inset:0"><video src="${d.vid}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback"></video></div>` : `<div class="upempty">${ic('vid')}<b>Sube o graba tu reel</b><small>Un video vertical de hasta 90 segundos</small></div>`}</div>`
+      : !realMedia(d) ? `<div class="media"><div class="upempty">${ic('img')}<b>Sube tus fotos</b><small>Hasta 10 en un carrusel, o tómalas con la cámara</small></div></div>`
       : `<div class="media">${media({m:d.m, f:d.f, u:'yo'})}</div><div class="frames">${d.m.map((it,k) => `<span class="thumb">${one(it,d.f)}<button class="ed" data-act="studio" data-k="${k}" aria-label="Editar foto ${k+1}">${ic('edit')}</button>${d.m.length>1?`<button data-act="rmframe" data-k="${k}" aria-label="Quitar">${ic('x')}</button>`:''}</span>`).join('')}</div>`;
     return head + `<div class="create"><div>${prev}</div>
       <div>
-        <div class="drop">${t==='reel' ? `<button class="btn cambtn" data-act="camopen" data-m="reel">${dirIco('cam')} Grabar</button><label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Otra foto de ejemplo</button>`
-          : `<button class="btn cambtn" data-act="camopen" data-m="post">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn ghost" data-act="gen">${ic('spark')} Añadir foto de ejemplo</button><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
+        <div class="drop">${t==='reel' ? `<button class="btn cambtn" data-act="camopen" data-m="reel">${dirIco('cam')} Grabar</button><label class="btn ghost">${ic('vid')} Subir video<input type="file" accept="video/*" id="vfile" hidden></label>`
+          : `<button class="btn cambtn" data-act="camopen" data-m="post">${dirIco('cam')} Cámara</button><label class="btn ghost">${ic('img')} Subir fotos<input type="file" accept="image/*" multiple id="file" hidden></label><button class="btn" data-act="studio" data-k="0">${ic('wand')} Estudio de fotos</button>`}</div>
         ${t==='post' ? `<p class="field"><span>Filtros</span></p><div class="filters">${PRESETS.map(([k,n]) => `<button class="fl ${(d.preset||'none')===k?'on':''}" data-act="preset" data-p="${k}"><span class="thumb"><img data-pthumb="${k}" alt=""></span>${n}${PRO_FX.has(k) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`
           : `<p class="field"><span>Filtro del video</span></p><div class="filters">${FILTERS.map(([n,f]) => `<button class="fl ${d.f===f?'on':''}" data-act="filter" data-f="${f}"><span class="thumb">${one(d.m[0], f)}</span>${n}${PRO_VFX.has(n) ? '<i class="pro">PRO</i>' : ''}</button>`).join('')}</div>`}
         <label class="field"><span>Descripción</span><textarea id="cap" maxlength="2200" placeholder="Cuenta la historia y suma #etiquetas o @menciones">${esc(d.cap)}</textarea></label>
@@ -1911,8 +1912,12 @@ const refreshPost = id => { const p = P(id); if (!p) return; if (p.type === 'ree
    ========================================================= */
 let ST = null, timer = null;
 const ov = $('#overlay');
-let ovFrom = null, ovTok = 0, ovPopSkip = false;
-addEventListener('popstate', () => { if (ovPopSkip) { ovPopSkip = false; return; } if (!ov.hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); render(); } });
+let ovFrom = null, ovTok = 0, onDead = false, deadHash = '';
+// Atrás cierra la ventana abierta. Al cerrarla con un botón, su paso en el historial queda marcado y Atrás lo salta.
+addEventListener('popstate', e => { if (!ov.hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); render(); return; }
+  if (e.state && e.state.ovdead) { onDead = true; deadHash = location.hash; return; }
+  // al cambiar de #sección el navegador también avisa con popstate: solo saltamos cuando Atrás no cambió la sección
+  if (onDead) { onDead = false; if (location.hash === deadHash) history.back(); } });
 function openOv(html){ const was = ov.hidden; if (was) { ovFrom = document.activeElement; if ($('#gate').hidden) { ovTok = Date.now(); try { history.pushState({ov:ovTok}, ''); } catch (e) { ovTok = 0; } } } ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
   const h = ov.querySelector('h2,h1,[aria-label]'); ov.setAttribute('aria-label', h ? (h.getAttribute('aria-label') || h.textContent.trim()).slice(0, 80) : 'Ventana');
   if (was) requestAnimationFrame(() => { if (ov.hidden || ov.contains(document.activeElement)) return;
@@ -1924,7 +1929,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'Tab' || ov.hidden) re
   if (e.shiftKey && (document.activeElement === a || !ov.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
   else if (!e.shiftKey && (document.activeElement === z || !ov.contains(document.activeElement))) { e.preventDefault(); a.focus(); } });
 function hideOv(){ clearTimeout(timer); ST = null; ov.hidden = true; ov.innerHTML = ''; document.body.style.overflow = ''; if (pend) scheduleRender();
-  if (ovTok) { const t = ovTok; ovTok = 0; setTimeout(() => { if (history.state && history.state.ov === t) { ovPopSkip = true; history.back(); } }, 0); }
+  if (ovTok) { const t = ovTok; ovTok = 0; if (history.state && history.state.ov === t) { try { history.replaceState({ovdead:1}, ''); onDead = true; deadHash = location.hash; } catch (e) {} } }
   const f = ovFrom; ovFrom = null; if (!f || !f.focus || f === document.body) return;
   const key = f.dataset && f.dataset.act ? `[data-act="${CSS.escape(f.dataset.act)}"]` + (f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : f.dataset.u ? `[data-u="${CSS.escape(f.dataset.u)}"]` : '') : '';
   setTimeout(() => { if (!ov.hidden) return; const t = f.isConnected ? f : key && document.querySelector('#view ' + key + ', #right ' + key); if (t) t.focus({preventScroll:true}); }, 0); }
@@ -2330,9 +2335,7 @@ document.addEventListener('click', e => {
     case 'resetok': try { localStorage.removeItem(K); } catch (err) {} location.hash = 'inicio'; location.reload(); break;
     case 'mute': S.muted = !S.muted; document.querySelectorAll('.reel video').forEach(v => v.muted = S.muted); document.querySelectorAll('.snd').forEach(s => s.innerHTML = ic(S.muted?'mute':'vol')); break;
     case 'ctype': S.draft.type = b.dataset.t; render(); break;
-    case 'gen': if (S.draft.type === 'reel') { S.draft.m = [{img:pickPhoto(S.draft.m[0] && S.draft.m[0].img)}]; S.draft.vid = null; render(); break; }
-      if (S.draft.m.length >= 10) { toast('Máximo 10 fotos'); break; } S.draft.m.push({img:pickPhoto(S.draft.m[S.draft.m.length-1].img)}); render(); break;
-    case 'sgen': S.draft.st.s = rand(); S.draft.st.img = pickPhoto(S.draft.st.orig || S.draft.st.img); S.draft.st.orig = null; S.draft.st.ed = null; render(); break;
+    case 'sgen': S.draft.st.s = rand(); S.draft.st.img = null; S.draft.st.orig = null; S.draft.st.ed = null; render(); break;
     case 'rmframe': S.draft.m.splice(+b.dataset.k, 1); render(); break;
     case 'filter': S.draft.f = b.dataset.f; render(); break;
     case 'pubstory': publishStory(b); break;
@@ -2353,6 +2356,9 @@ async function publishStory(b){
 async function publishDraft(b){
   if (guardSusp()) return;
   const d = S.draft, when = d.when ? new Date(d.when).getTime() : 0;
+  if (d.type === 'reel' && !d.vid) return toast('Sube o graba un video para tu reel');
+  if (d.type === 'post' && !realMedia(d)) return toast('Sube al menos una foto o tómala con la cámara');
+  if (d.type === 'post') d.m = d.m.filter(it => it.img || it.a);
   if (d.type === 'post' && when && when < Date.now() + 60e3) return toast('Elige una fecha y hora en el futuro');
   const tags = (d.tags.match(/@?[a-z0-9._]+/gi) || []).map(h => Object.values(S.users).find(u => u.h === h.replace('@','').toLowerCase())).filter(Boolean).map(u => u.id);
   const srcs = d.m.slice(0, d.type === 'reel' ? 1 : 10).map(it => it.img);
@@ -2447,7 +2453,7 @@ document.addEventListener('change', e => {
       if (chk.review) autoFlag(null, 'Revisión automática de la foto de perfil o portada');
       setPhoto(k, a); done(); }); }
   else if (t.id === 'file' && t.files.length) {
-    if (d.m.length === 1 && (!d.m[0].img || /^img\//.test(d.m[0].img))) d.m = [];
+    if (d.m.length === 1 && (d.m[0].ph || (!d.m[0].img && !d.m[0].a))) d.m = [];
     const files = [...t.files].slice(0, 10 - d.m.length); let left = files.length;
     if (!left) { toast('Máximo 10 fotos'); return; }
     files.forEach(f => readImage(f, 1080, url => { if (url) d.m.push({img:url}); if (--left === 0) { if (!d.m.length) d.m = [{s:rand()}]; render(); } }));
@@ -2540,7 +2546,7 @@ document.addEventListener('keydown', e => {
   if (ST && e.key === 'ArrowLeft') prevStory();
 });
 
-window.addEventListener('hashchange', () => { if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
 
 /* =========================================================
    11. MODO COMUNIDAD: datos compartidos y en tiempo real
@@ -4237,7 +4243,7 @@ function camPhoto(){
   const fl = document.createElement('div'); fl.className = 'cam-flash'; $('#camroom').appendChild(fl);
   setTimeout(() => { camClose();
     if (mode === 'historia') { d.st.img = url; d.st.orig = null; d.st.ed = null; }
-    else { if (d.m.length === 1 && /^img\//.test(d.m[0].img || '')) d.m = []; if (d.m.length >= 10) return toast('Máximo 10 fotos'); d.m.push({img:url}); }
+    else { if (d.m.length === 1 && (d.m[0].ph || (!d.m[0].img && !d.m[0].a))) d.m = []; if (d.m.length >= 10) return toast('Máximo 10 fotos'); d.m.push({img:url}); }
     render(); toast('Foto lista ✨'); }, 260);
 }
 /* video para reels: graba la imagen con filtros y el sonido */
