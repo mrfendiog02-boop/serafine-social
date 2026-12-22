@@ -145,7 +145,7 @@ svg.ver{width:17px;height:17px;color:var(--roset);flex:none;vertical-align:-3px;
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cw{text-align:center;font-size:12px;color:var(--mute);font-weight:700}
 .cd{aspect-ratio:1;border-radius:10px;background:var(--soft);position:relative;overflow:hidden;font-size:12px;font-weight:700;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px}
-.cd:disabled{opacity:.45;cursor:default}.cd.empty{background:none}
+.cd:disabled{opacity:.45;cursor:default}.cd.cdblank{background:none}
 .cd.today{outline:2px solid var(--rose)}
 .cd span{position:relative;z-index:2;text-shadow:0 0 4px var(--soft)}
 .cd i{position:absolute;inset:0;overflow:hidden}.cd i+i{inset:50% 0 0 50%;border:1px solid var(--card)}
@@ -501,7 +501,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .pbtns{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:8px}
 .pinfo{padding:16px 22px 0;max-width:640px}
 .pinfo .cat{display:inline-block;background:var(--soft);color:var(--roset);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:8px}
-.bio{white-space:pre-line;margin:0 0 10px}
+.bio{white-space:pre-line;margin:0 0 10px;overflow-wrap:anywhere}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--sage);background:var(--card)}
 .links a svg.i{width:16px;height:16px}
@@ -1007,6 +1007,7 @@ img,video,canvas,.av,.media,.imgview{-webkit-touch-callout:none;-webkit-user-sel
 img{pointer-events:none}
 
 /* ===== Ronda 1 · diseño ===== */
+.slide.locked{filter:blur(18px) saturate(1.2);transform:scale(1.1)}
 .dmfail{color:#ffe0e8;font-weight:800}.bub:not(.me) .dmfail{color:var(--warn)}
 .dmsend{display:inline-flex;align-items:center;justify-content:center;gap:6px}.dmsend svg.i{width:20px;height:20px}
 @media (min-width:721px){.dmsend svg.i{display:none}}
@@ -1135,10 +1136,10 @@ video.camv,#camv,.cam video{object-fit:cover}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='04ac556d'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='d8915e79'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=04ac556d"></script>
-<script src="auth.js?v=04ac556d"></script>
+<script src="config.js?v=d8915e79"></script>
+<script src="auth.js?v=d8915e79"></script>
 <script>
 {
 /* =========================================================
@@ -1302,12 +1303,13 @@ const verMark = u => { if (!u) return ''; const d = `data-act="verinfo" data-u="
   if (u.member) return `<svg class="ver mem" ${d} aria-label="Verificado: miembro de Serafine"><title>Verificado · Miembro de Serafine</title><use href="#i-vmem"/></svg>`;
   return ''; };
 const staffMark = u => u && u.staff ? `<span class="staff" role="button" tabindex="0" data-act="staffinfo" title="Equipo oficial de Serafine Social" aria-label="Equipo oficial de Serafine Social"><i class="sk" aria-hidden="true">✦</i>STAFF<i class="hk" aria-hidden="true">♡</i></span>` : '';
-const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|opalo|equipo)/;
-const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
+const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|opalo|equipo|oficial|official)/;
+const reservedHandle = h => { const n = String(h || '').toLowerCase().replace(/[01345]/g, c => ({0:'o', 1:'i', 3:'e', 4:'a', 5:'s'})[c]).replace(/[._]/g, '');
+  return (RESERVED.test(n) || /serafine/.test(n) || /(staff|admin|soporte|support)$/.test(n)) && !(LIVE && ADMIN); };
 const ver = u => verMark(u) + (u && u.staff ? ' ' + staffMark(u) : '');
 const uname = u => `<a href="#perfil" class="uname" data-act="prof" data-u="${u.id}">${esc(u.h)}</a>`;
-const num = n => (n = +n || 0) >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : Number.isInteger(n) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : n.toLocaleString('es');
-const money = n => n.toLocaleString('es', {style:'currency', currency:'USD'});
+const num = n => { n = +n || 0; if (n >= 999500) return (n/1e6).toFixed(1).replace('.0','').replace('.',',') + ' M'; if (n >= 1e4) { const k = Math.round(n/100)/10; return (k >= 1000 ? '1 M' : String(k).replace('.', ',') + ' mil'); } return Number.isInteger(n) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : n >= 1000 ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : n.toLocaleString('es'); };
+const money = n => (+n || 0).toLocaleString('es', {style:'currency', currency:'USD', useGrouping:'always'});
 const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
   return m < 1 ? 'ahora' : m < 60 ? 'hace '+Math.floor(m)+' min' : m < 1440 ? 'hace '+Math.floor(m/60)+' h' : m < 10080 ? 'hace '+Math.floor(m/1440)+' d' : 'hace '+Math.floor(m/10080)+' sem'; };
 const fdate = ts => new Date(ts).toLocaleString('es', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
@@ -1402,7 +1404,11 @@ const one = (it, f='none', thumb) => it.img ? `<img src="${esc(it.img)}" alt="" 
    ========================================================= */
 function media(p){
   const n = p.m.length;
-  const lock = !canSee(p) ? `<div class="lock"><div>${ic('lock')}<b>Contenido exclusivo</b><p>Suscríbete a ${esc(U(p.u).h)} para verlo.</p><button class="btn white" data-act="sub" data-u="${p.u}">Suscribirme · ${money(U(p.u).price||2.99)}/mes</button></div></div>` : '';
+  const lock = !canSee(p) ? `<div class="lock"><div>${ic('lock')}<b>Contenido exclusivo</b><p>Suscríbete a ${esc(U(p.u).h)} para verlo.</p><button class="btn white" data-act="sub" data-u="${p.u}">Suscribirme · ${money(+U(p.u).price || 3.99)}/mes</button></div></div>` : '';
+  /* un reel abierto fuera de Reels (perfil, avisos, enlace) también se reproduce */
+  if (!lock && p.type === 'reel') { const vid = S.blobs[p.id] || (p.m[0] && p.m[0].v ? esc(blobUrl(p.m[0].v)) : null);
+    if (vid) return `<div class="car"><div class="slide"><video src="${vid}" controls playsinline preload="metadata" loop aria-label="Reel de ${esc(U(p.u).h)}" style="width:100%;height:100%;object-fit:cover;background:#000"></video></div></div><span class="pop">${ic('heart')}</span>`; }
+  if (lock) return `<div class="car"><div class="slide locked">${art((p.m[0] && p.m[0].s) || 7)}</div></div>${lock}`;
   return `<div class="car">${p.m.map((it, k) => `<div class="slide">${one(it, p.f).replace('alt=""', `alt="${esc(p.alt ? (p.m.length > 1 ? p.alt + ' (foto ' + (k+1) + ')' : p.alt) : 'Foto de ' + U(p.u).h)}"`)}</div>`).join('')}</div>
     ${n > 1 && !lock ? `<span class="cnt">1/${n}</span><button class="arr p" data-act="cprev" aria-label="Anterior" hidden>${ic('l')}</button><button class="arr n" data-act="cnext" aria-label="Siguiente">${ic('r')}</button><div class="dots">${p.m.map((_,k) => `<i class="${k?'':'on'}"></i>`).join('')}</div>` : ''}
     ${lock}<span class="pop">${ic('heart')}</span>`;
@@ -1444,8 +1450,8 @@ function postCard(p){
     </div>
     <div class="pb">
       <p class="likes"><button data-act="llist" data-id="${esc(p.id)}" class="likes"${p.likes ? '' : ' disabled'}><span class="stack">${likers.map(l => av(l,22)).join('')}</span><span>${p.likes ? (likers.length ? `Le gusta a <b>${esc(likers[0].h)}</b>${p.likes > 1 ? ` y <b>${num(p.likes-1)} más</b>` : ''}` : `<b>${num(p.likes)}</b> Me gusta`) : 'Sé la primera persona en darle Me gusta'}</span></button></p>
-      ${p.cap ? `<p class="cap">${uname(u)} ${rich(p.cap)}</p>` : ''}
-      ${commentsHtml(p)}
+      ${p.cap && canSee(p) ? `<p class="cap">${uname(u)} ${rich(p.cap)}</p>` : ''}
+      ${canSee(p) ? commentsHtml(p) : ''}
       <p class="when">${ago(p.ts)}${p.ed ? '<span class="ed">· Editado</span>' : ''}</p>
     </div>
     <div class="replying" hidden><span></span><button class="link" data-act="creplyx">Cancelar</button></div>
@@ -1477,8 +1483,13 @@ const VIEWS = {
                             : `<button class="st" data-act="newstory">${av(ME(),62,true)}<span class="add">+</span><span>Tu historia</span></button>`) + dirStoryBubbles() +
       list.map((s, i) => { const u = U(s.u); return `<button class="st${s.fr.some(f => f.close) ? ' cf' : ''}" data-act="story" data-i="${i}">${av(u,62,stSeen(s))}<span>${esc(u.h)}</span></button>`; }).join('');
     const base = S.posts.filter(p => p.type === 'post' && visible(p));
-    const feed = S.feed === 'para' ? base.filter(algoOk).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1])
+    let feed = S.feed === 'para' ? base.filter(algoOk).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1])
       : base.filter(p => S.fol.has(p.u) || p.u === 'yo').sort((a,b) => b.ts - a.ts);
+    /* «Para ti» no se reordena mientras lees: lo nuevo tuyo va arriba y lo demás se añade al final */
+    if (S.feed === 'para') { const by = new Map(feed.map(p => [p.id, p]));
+      if (!FEEDORD) FEEDORD = feed.map(p => p.id);
+      else { const known = new Set(FEEDORD), fresh = feed.filter(p => !known.has(p.id)); FEEDORD = [...fresh.filter(p => p.u === 'yo').map(p => p.id), ...FEEDORD.filter(id => by.has(id)), ...fresh.filter(p => p.u !== 'yo').map(p => p.id)]; }
+      feed = FEEDORD.map(id => by.get(id)).filter(Boolean); }
     return `<div class="stories">${st}</div>
       <div class="feedtabs"><div class="seg" role="tablist"><button role="tab" class="${S.feed==='para'?'on':''}" data-act="feed" data-f="para">Para ti</button><button role="tab" class="${S.feed==='sig'?'on':''}" data-act="feed" data-f="sig">Siguiendo</button></div>${S.feed === 'para' ? `<a class="algobtn" href="#ajustes" data-ajto="algoritmo" title="Elige qué quieres ver más o menos en Para ti">${ic('wand')}<span>Tu algoritmo</span></a>` : ''}</div>
       <div class="feed">${feed.length ? paged('feed:' + S.feed, feed, postCard, 6) : LIVE && !base.length ? welcomeCard() : (S.feed === 'sig' ? emptyBox('user', 'Aún no sigues a nadie', 'Aquí verás, en orden, lo que publican las personas que sigues. Encuentra creadores en Descubrir.', ['#descubrir', 'Descubrir creadores']) : emptyBox('home', 'Todavía no hay publicaciones', 'Cuando la comunidad publique, lo verás aquí. Puedes empezar tú.', ['#crear', 'Crear una publicación']))}</div>`;
@@ -1490,7 +1501,7 @@ const VIEWS = {
       <div id="res">${results()}</div></div>`;
   },
   reels(){
-    const rs = S.posts.filter(p => p.type === 'reel' && visible(p) && algoOk(p)).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const rs = S.posts.filter(p => p.type === 'reel' && visible(p) && canSee(p) && algoOk(p)).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
     return `<div class="reels" id="reels">${rs.map(p => { const u = U(p.u), saved = isSaved(p.id), vid = S.blobs[p.id] || (p.m[0].v ? esc(blobUrl(p.m[0].v)) : null);
       return `<section class="reel" data-id="${esc(p.id)}">${vid ? `<video src="${vid}" loop playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" muted preload="metadata"${p.m[0].a ? ` poster="${esc(blobUrl(p.m[0].a))}"` : ''}></video>` : reelStill(p.m[0], p.f)}<div class="shade"></div>
         ${vid ? `<button class="snd" data-act="mute" aria-label="Sonido">${ic(S.muted?'mute':'vol')}</button>` : ''}
@@ -1582,7 +1593,7 @@ const VIEWS = {
       </div></div>`;
   },
   avisos(){
-    const NS = notifs(); if (NS.length && NS[0].ts > S.readAt) { S.readAt = Date.now(); save(); }
+    const NS = notifs(); if (NS.length && NS[0].ts > S.readAt) { S.readAt = Math.max(Date.now(), ...NS.map(n => +n.ts || 0)); save(); }
     const row = n => { const u = U(n.u), p = n.p && P(n.p);
       if (n.sys) return `<div class="nt colab"><svg class="ver big"><use href="#i-ver"/></svg><p><b>Serafine</b> ${esc(n.t)} <small>${ago(n.ts)}</small></p></div>`;
       if (S.blocked.has(n.u)) return '';
@@ -1661,7 +1672,7 @@ const VIEWS = {
           <h2 class="hh">${esc(c.t)}</h2><span><span class="pill">${esc(c.cat)}</span> <span class="pill ${ok?'ok':''}">${ok ? 'Cumples el mínimo' : 'Mínimo '+num(c.min)+' seguidores'}</span>${c.open ? '' : ' <span class="pill">Cerrada</span>'}</span>
           <dl><dt>Pago</dt><dd>${esc(c.pay)}</dd><dt>Entregables</dt><dd>${esc(c.del)}</dd><dt>Plazo</dt><dd>${esc(c.end)}</dd></dl>
           <div class="ft">${st ? `<button class="btn block ghost" data-act="unapply" data-id="${c.id}">Postulado · Retirar</button>` : `<button class="btn block" data-act="apply" data-id="${c.id}" ${ok && c.open ? '' : 'disabled'}>${!c.open ? 'Campaña cerrada' : ok ? 'Postularme' : 'Aún no cumples el mínimo'}</button>`}
-            ${LIVE && ADMIN ? `<p class="note" style="margin:8px 0 0;display:flex;justify-content:space-between;align-items:center">${napp} ${napp===1?'postulación':'postulaciones'}<button class="link" data-act="delcamp" data-id="${c.id}">Eliminar</button></p>` : ''}</div></div></article>`; }).join('')}</div>`
+            ${LIVE && ADMIN ? `<p class="note" style="margin:8px 0 0;display:flex;justify-content:space-between;align-items:center"><button class="link" data-act="campapps" data-id="${c.id}"${napp ? '' : ' disabled'}>${napp} ${napp===1?'postulación':'postulaciones'}${napp ? ' · ver' : ''}</button><button class="link" data-act="delcamp" data-id="${c.id}">Eliminar</button></p>` : ''}</div></div></article>`; }).join('')}</div>`
         : `<p class="empty">${S.ctab==='mias' ? 'Todavía no te has postulado a ninguna campaña.' : LIVE && !CS.length ? 'Aún no hay campañas publicadas.' + (ADMIN ? ' Publica la primera con el botón de arriba.' : '') : 'No hay campañas en esta categoría.'}</p>`}</div>`;
   },
   ajustes(){
@@ -1709,11 +1720,12 @@ const VIEWS = {
 const FOLS = (() => { const r = rng(77); let v = 11240; const a = Array.from({length:30}, (_, i) => (v += Math.round(20 + r()*60 - (i===18?140:0)))); const d = 12480 - a[29]; return a.map(x => x + d); })();
 
 function results(){
-  const q = S.q.trim().toLowerCase().replace(/^[#@]/, '');
+  const q = deacc(S.q.trim()).replace(/^[#@]/, '');
   const inCat = p => S.cat === 'Todo' || p.cat === S.cat;
-  const pt = S.ptype, people = Object.values(S.users).filter(u => u.id !== 'yo' && !S.blocked.has(u.id) && (S.cat === 'Todo' || u.cat.includes(S.cat)) && (!q || u.h.includes(q) || u.n.toLowerCase().includes(q))
+  const pt = S.ptype, people = /^#/.test(S.q.trim()) ? [] : Object.values(S.users).filter(u => u.id !== 'yo' && !S.blocked.has(u.id) && !u.susp && (S.cat === 'Todo' || u.cat.includes(S.cat)) && (!q || deacc(u.h).includes(q) || deacc(u.n).includes(q) || deacc(u.cat).includes(q))
     && (pt === 'todos' || (pt === 'creadores' && accType(u) === 'creador') || (pt === 'influencers' && accType(u) === 'creador' && u.fol >= 1000) || (pt === 'marcas' && accType(u) === 'marca') || (pt === 'verificados' && u.ver))).sort((a,b) => (a.brand?1:0)-(b.brand?1:0) || b.fol-a.fol);
-  const posts = S.posts.filter(p => p.type === 'post' && visible(p) && inCat(p) && (!q || p.cap.toLowerCase().includes(q) || U(p.u).h.includes(q))).sort((a,b) => b.likes-a.likes);
+  const isTag = /^#/.test(S.q.trim()) && q.length > 0, tagRe = isTag ? new RegExp('#' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\wáéíóúñü])', 'i') : null;
+  const posts = S.posts.filter(p => (p.type === 'post' || (isTag && p.type === 'reel')) && visible(p) && canSee(p) && inCat(p) && (!q || (isTag ? tagRe.test(deacc(p.cap)) : deacc(p.cap).includes(q) || deacc(U(p.u).h).includes(q)))).sort((a,b) => b.likes-a.likes);
   const ptChips = `<div class="chips pad" style="margin-bottom:14px">${[['todos','Todas las cuentas'],['creadores','Creadores'],['influencers','Influencers'],['marcas','Marcas'],['verificados','Verificadas']].map(([k, n]) => `<button class="chip ${pt === k ? 'on' : ''}" data-act="ptype" data-t="${k}">${n}</button>`).join('')}</div>`;
   return `${ptChips}${people.length ? `<div class="sect pad"><h2>Creadores y marcas</h2><span class="note">${people.length}</span></div>
     <div class="creators pad">${people.map(u => `<div class="cc"><a class="cov" href="#perfil" data-act="prof" data-u="${u.id}" aria-label="Ver perfil de ${esc(u.h)}">${art(u.hue*7+3)}</a>${av(u,60)}<b>${esc(u.h)} ${ver(u)}</b><small>${utag(u, 1)} · ${num(u.fol)}</small>
@@ -1783,7 +1795,8 @@ let ajSpyQ = 0; addEventListener('scroll', () => { if (ajSpyQ || !document.query
   chips.forEach(c => c.classList.toggle('on', c === cur)); if (cur) { const bar = cur.parentElement; const l = cur.offsetLeft - bar.clientWidth / 2 + cur.clientWidth / 2; if (Math.abs(bar.scrollLeft - l) > 30) bar.scrollTo({left: l}); } }); }, {passive:true});
 document.addEventListener('input', e => { if (e.target.id !== 'ajq') return; const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const norm = x => x.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   let any = false; document.querySelectorAll('.set > section, .set > [id^=aj-]').forEach(sec => { if (!sec.id && !sec.querySelector('section')) return;
-    const rows = sec.querySelectorAll('.switch, .rowline, .setrow, .field, .radio, .accp, .vrow'); const head = norm(sec.querySelector('h2') || sec);
+    const KW = {'aj-notificaciones':'avisos alertas push celular', 'aj-cuenta':'contraseña cerrar sesion salir eliminar borrar cuenta correo descargar datos dispositivos', 'aj-privacidad':'privada bloqueados bloquear mensajes', 'aj-apariencia':'tema oscuro claro color', 'aj-tiempo':'descanso limite minutos', 'aj-historias':'mejores amigos ubicacion', 'aj-ayuda':'soporte ayuda reportar problema', 'aj-algoritmo':'para ti intereses no me interesa'};
+    const rows = sec.querySelectorAll('.switch, .rowline, .setrow, .field, .radio, .accp, .vrow, .btn'); const head = norm(sec.querySelector('h2') || sec) + ' ' + (KW[sec.id] || '');
     const headHit = !q || head.includes(q); let rowHit = false; rows.forEach(r => { const m = headHit || norm(r).includes(q); r.hidden = !m; if (m) rowHit = true; });
     const show = headHit || rowHit; sec.hidden = !show; if (show) any = true; });
   const n = document.querySelector('.ajnone'); if (n) n.hidden = any; document.querySelector('.ajidx') && (document.querySelector('.ajidx').hidden = !!q); });
@@ -1836,7 +1849,7 @@ let tRun = 0, tShown = {};
 setInterval(() => { if (document.hidden || !document.hasFocus() || !$('#gate').hidden) { tRun = Math.max(0, tRun - 15); return; }
   const t = tRead(), k = dayKey(); t.days[k] = (t.days[k] || 0) + 15; tRun += 15; tWrite(t);
   const mins = t.days[k] / 60;
-  if (t.limit && mins >= t.limit && tShown.limit !== k && ov.hidden) { tShown.limit = k; wbPop('limit', Math.round(mins)); }
+  if (t.limit && mins >= t.limit && tShown.limit !== k && t.shown !== k && ov.hidden) { tShown.limit = k; t.shown = k; tWrite(t); wbPop('limit', Math.round(mins)); }   // una vez al día, aunque recargues
   else if (t.brk && tRun >= t.brk * 60 && ov.hidden) { tRun = 0; wbPop('brk', t.brk); } }, 15000);
 function wbPop(kind, n){
   const msg = kind === 'limit' ? {t:'Llegaste a tu límite de hoy', d:`Hoy llevas ${n} minutos en Serafine, el tiempo que elegiste. Puedes cerrar la app o seguir si de verdad lo necesitas.`}
@@ -1917,7 +1930,22 @@ function render(){
   $('#right').hidden = WIDE.includes(v);
   document.querySelectorAll('[data-nav=mensajes], .top a[href="#mensajes"]').forEach(a => a.hidden = LIVE && !DMON());
   const rsc = v === 'reels' && $('#reels') ? $('#reels').scrollTop : null;
-  $('#view').innerHTML = suspBanner() + VIEWS[v]();
+  /* lo que estabas mirando no se mueve cuando otra persona da un me gusta: foto del carrusel, vídeo del reel y foco */
+  const keepCar = {}, keepVid = {}; document.querySelectorAll('#view .post[data-id] .car, #view .reel[data-id] .car').forEach(c => { if (c.scrollLeft) keepCar[c.closest('[data-id]').dataset.id] = c.scrollLeft; });
+  document.querySelectorAll('#view .reel[data-id]').forEach(r => r.querySelectorAll('video').forEach((vd, i) => { keepVid[r.dataset.id + '|' + i] = [vd.currentTime, !vd.paused]; }));
+  const ae = document.activeElement, keepF = ae && $('#view').contains(ae) && ae !== document.body ? {act:ae.dataset && ae.dataset.act, id:(ae.closest('[data-id]') || {}).dataset?.id, u:ae.dataset && ae.dataset.u, t:ae.dataset && ae.dataset.t, name:ae.name, val:ae.value, s0:ae.selectionStart, s1:ae.selectionEnd} : null;
+  const html = suspBanner() + VIEWS[v](); let swapped = false;
+  /* en Reels, si la lista no cambió, solo se actualizan botones y contadores: el vídeo sigue donde iba */
+  if (v === 'reels' && $('#view').dataset.v === 'reels' && $('#reels')) { const tpl = document.createElement('template'); tpl.innerHTML = html;
+    const nr = [...tpl.content.querySelectorAll('.reel[data-id]')].map(r => r.dataset.id).join(','), or = [...document.querySelectorAll('#view .reel[data-id]')].map(r => r.dataset.id).join(',');
+    if (nr && nr === or) { tpl.content.querySelectorAll('.reel[data-id]').forEach(r => { const cur = document.querySelector(`#view .reel[data-id="${CSS.escape(r.dataset.id)}"]`), na = r.querySelector('.side-acts'), ca = cur && cur.querySelector('.side-acts'); if (na && ca && na.innerHTML !== ca.innerHTML) ca.innerHTML = na.innerHTML; }); swapped = true; } }
+  if (!swapped) $('#view').innerHTML = html;
+  $('#view').dataset.v = v;
+  Object.entries(keepCar).forEach(([id, x]) => { const c = document.querySelector(`#view [data-id="${CSS.escape(id)}"] .car`); if (c) c.scrollLeft = x; });
+  if (!swapped) Object.entries(keepVid).forEach(([key, [t]]) => { const [id, i] = key.split('|'), r = document.querySelector(`#view .reel[data-id="${CSS.escape(id)}"]`), vd = r && r.querySelectorAll('video')[+i]; if (!vd || !t) return; const go = () => { try { vd.currentTime = t; } catch (e) {} }; if (vd.readyState >= 1) go(); else vd.addEventListener('loadedmetadata', go, {once:true}); });
+  if (keepF) { const sc = keepF.id ? `#view [data-id="${CSS.escape(keepF.id)}"] ` : '#view ';
+    const el = keepF.name ? document.querySelector(sc + `[name="${CSS.escape(keepF.name)}"]`) : keepF.act ? document.querySelector(sc + `[data-act="${CSS.escape(keepF.act)}"]` + (keepF.u ? `[data-u="${CSS.escape(keepF.u)}"]` : '') + (keepF.t ? `[data-t="${CSS.escape(keepF.t)}"]` : '')) : null;
+    if (el) { if (keepF.name && typeof keepF.val === 'string' && !el.value) el.value = keepF.val; el.focus({preventScroll:true}); if (keepF.name && el.setSelectionRange && keepF.s0 != null) { try { el.setSelectionRange(keepF.s0, keepF.s1); } catch (e) {} } } }
   if (rsc && $('#reels')) $('#reels').scrollTop = rsc;
   if (v === 'ajustes' && S.ajTo) { const k = S.ajTo; S.ajTo = null; setTimeout(() => { const t = document.getElementById('aj-' + k); if (t) t.scrollIntoView({block:'start'}); }, 30); }
   { const nm = VNAMES[v] || 'Serafine'; if (!$('#view h1')) $('#view').insertAdjacentHTML('afterbegin', `<h1 class="vh">${nm}</h1>`);
@@ -1935,7 +1963,8 @@ function render(){
   observeViews(); observeMore(); profileMusic();
   if (v === 'crear' && S.draft.type === 'post') frameSource(S.draft.m[0]).then(src => presetThumbs(src, '#view img', 72)).catch(() => {});
 }
-const refreshPost = id => { const p = P(id); if (!p) return; if (p.type === 'reel' && currentView() === 'reels' && ov.hidden) return render(); document.querySelectorAll(`.post[data-id="${id}"]`).forEach(el => el.outerHTML = postCard(p)); observeViews(); };
+const refreshPost = id => { const p = P(id); if (!p) return; if (p.type === 'reel' && currentView() === 'reels' && ov.hidden) { const r = document.querySelector(`.reel[data-id="${CSS.escape(id)}"]`); if (!r) return render();
+    const lb = r.querySelector('[data-act=like]'); if (lb) { lb.classList.toggle('liked', !!p.liked); lb.innerHTML = ic('heart') + num(p.likes); } const sb = r.querySelector('[data-act=save]'); if (sb) sb.classList.toggle('saved', isSaved(id)); return; } document.querySelectorAll(`.post[data-id="${id}"]`).forEach(el => el.outerHTML = postCard(p)); observeViews(); };
 
 /* =========================================================
    8. CAPAS: publicación, historias, menús, formularios
@@ -2090,7 +2119,7 @@ function editProfile(){
     <label class="field"><span>Nombre</span><input name="n" maxlength="40" required value="${esc(me.n)}"></label>
     <label class="field"><span>Usuario</span><input name="h" maxlength="40" value="${esc(me.h)}" autocapitalize="none" autocorrect="off" spellcheck="false" data-handle></label>
     <p class="note" style="margin:-8px 0 14px" data-hint>Tu usuario será <b>@${esc(me.h)}</b></p>
-    <p class="err" id="pferr" hidden></p>
+    <p class="err" id="pferr" role="alert" hidden></p>
     <label class="field"><span>Tipo de cuenta</span><select name="tp">${ACC_TYPES.map(([k, n, dsc]) => `<option value="${k}" ${accType(me) === k ? 'selected' : ''}>${n}: ${dsc}</option>`).join('')}</select></label>
     <label class="field"><span>Categoría</span><input name="cat" maxlength="40" value="${esc(me.cat)}"></label>
     <label class="field"><span>Biografía</span><textarea name="bio" maxlength="150">${esc(me.bio)}</textarea></label>
@@ -2127,12 +2156,12 @@ function sendTo(id){
   if (LIVE && DMON()) { const people = [...new Set([...S.convos.map(c => c.u), ...S.fol])].filter(u => S.users[u] && !S.blocked.has(u)).slice(0, 30);
     openOv(`<div class="modal"><div class="in"><h2>Enviar a…</h2><p class="lead">Comparte esta publicación por mensaje privado.</p>
       ${people.length ? people.map(u => `<div class="rowline">${av(U(u),40)}<div><b>${esc(U(u).h)}</b></div><button class="btn sm" data-act="sendpost" data-u="${u}" data-id="${id}">Enviar</button></div>`).join('') : '<p class="note">Sigue a alguien o escríbele desde su perfil para poder enviarle publicaciones.</p>'}
-      <button class="btn block line" data-act="copylink" style="margin-top:14px">${ic('link')} Copiar enlace</button></div></div>`); return; }
-  if (LIVE) return copy(location.href.split('#')[0] + '#inicio', 'Enlace de Serafine copiado');
+      <button class="btn block line" data-act="copylink" data-id="${id}" style="margin-top:14px">${ic('link')} Copiar enlace</button></div></div>`); return; }
+  if (LIVE) return copy(location.href.split('#')[0] + '#p/' + encodeURIComponent(id), 'Enlace de la publicación copiado');
   const people = [...new Set(S.convos.map(c => c.u))].filter(u => !S.blocked.has(u)).map(U);
   openOv(`<div class="modal"><div class="in"><h2>Enviar a…</h2><p class="lead">Comparte esta publicación por mensaje.</p>
     ${people.map(u => `<div class="rowline">${av(u,40)}<div><b>${esc(u.h)}</b></div><button class="btn sm" data-act="sendpost" data-u="${u.id}" data-id="${id}">Enviar</button></div>`).join('')}
-    <button class="btn block line" data-act="copylink" style="margin-top:14px">${ic('link')} Copiar enlace</button></div></div>`);
+    <button class="btn block line" data-act="copylink" data-id="${id}" style="margin-top:14px">${ic('link')} Copiar enlace</button></div></div>`);
 }
 function report(id, uid){
   openOv(`<div class="modal"><form id="rep" class="in" data-id="${id||''}" data-u="${uid||''}"><h2>Reportar</h2><p class="lead">Tu reporte es anónimo y lo revisamos en menos de 24 horas. ¿Qué problema ves?</p>
@@ -2165,8 +2194,8 @@ function showGate(prefill){
     <p class="note" style="margin:-8px 0 14px" data-hint>Escríbelo como quieras: lo ajustamos a minúsculas, sin espacios ni tildes.</p>
     <p class="field" style="margin-bottom:6px"><span>Tipo de cuenta</span></p>
     <div class="radio" role="radiogroup" style="margin-bottom:14px">${ACC_TYPES.map(([k, n]) => `<label><input type="radio" name="tp" value="${k}" ${k === 'creador' ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
-    <label class="field"><span>Fecha de nacimiento</span><input type="date" name="dob" required></label>
-    <p class="err" id="regerr" hidden></p>
+    <label class="field"><span>Fecha de nacimiento</span><input type="date" name="dob" required max="${dayKey()}" min="1900-01-01"></label>
+    <p class="err" id="regerr" role="alert" hidden></p>
     <label class="check"><input type="checkbox" name="ok" required><span>Acepto los <button type="button" class="tag" data-act="legal" data-k="terminos">términos de uso</button> y la <button type="button" class="tag" data-act="legal" data-k="privacidad">política de privacidad</button>.</span></label>
     <button class="btn block">Crear cuenta</button></form>
     <p class="note" style="text-align:center;margin:14px 0 0">${LIVE ? 'Entras con ' + esc(ACCOUNT()) + '. Tu perfil será público dentro de Serafine. No guardamos tu fecha de nacimiento.' : 'Versión de demostración: tu cuenta vive solo en este navegador. No guardamos tu fecha de nacimiento.'}</p>${credit()}</div></div>`;
@@ -2175,7 +2204,7 @@ function showGate(prefill){
 /* =========================================================
    9. EVENTOS
    ========================================================= */
-function like(id, only){ const p = P(id); if (!p || (only && p.liked)) return;
+function like(id, only){ const p = P(id); if (!p) return toast('Esta publicación ya no está disponible.'); if (only && p.liked) return;
   if (LIVE) { const L = MY.acts.likes || (MY.acts.likes = {}); if (L[id]) delete L[id]; else { L[id] = Date.now(); if (p.u !== 'yo') pushNotify(uidOf(p.u), 'like', id); } putMy('acts'); rebuild(true); return refreshPost(id); }
   p.liked = !p.liked; p.likes += p.liked ? 1 : -1; save(); refreshPost(id); }
 function slide(car, dir){ car.scrollBy({left: dir*car.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
@@ -2220,7 +2249,7 @@ document.addEventListener('click', e => {
     case 'llist': { const p = P(id); if (!p) break; const ids = LIVE ? (p.likers || []) : (p.likers || Object.keys(S.users).filter(x => x !== 'yo' && x !== p.u && !U(x).brand)).slice(0, Math.min(40, p.likes));
       peopleList('Me gusta', ids, LIVE ? '' : 'Muestra de ejemplo: en la comunidad real verás a cada persona.'); break; }
     case 'flist': { const u = U(b.dataset.u), k = b.dataset.k; let ids;
-      if (LIVE) ids = k === 'followers' ? (LV.followers[u.uid] || []).map(x => idOf(x[0])) : u.id === 'yo' ? [...S.fol] : Object.keys((LV.acts[u.uid] || {}).follows || {}).map(idOf);
+      if (LIVE) ids = k === 'followers' ? (LV.followers[u.uid] || []).map(x => idOf(x[0])) : u.id === 'yo' ? [...S.fol] : Object.keys((LV.acts[u.uid] || {}).follows || {}).filter(t => (LV.followers[t] || []).some(f => f[0] === u.uid)).map(idOf);
       else ids = k === 'following' && u.id === 'yo' ? [...S.fol] : Object.keys(S.users).filter(x => x !== u.id && x !== 'yo' && (k === 'followers' || !U(x).brand)).slice(0, k === 'followers' ? 8 : 5);
       peopleList(k === 'followers' ? 'Seguidores' : 'Seguidos', ids.filter(x => S.users[x] && !S.blocked.has(x)), LIVE || (k === 'following' && u.id === 'yo') ? '' : 'Muestra de ejemplo.', null,
         LIVE && k === 'followers' && u.id === 'yo' ? (x => `<button class="btn sm line" data-act="rmfol" data-u="${x}">Quitar</button>`) : null); break; }
@@ -2241,6 +2270,7 @@ document.addEventListener('click', e => {
     case 'shareprof': copy(location.href.split('#')[0] + '#u/' + encodeURIComponent(ME().h), 'Enlace de tu perfil copiado'); break;
     case 'mediakit': copy(mediaKit(), 'Media kit copiado'); break;
     case 'follow': followToggle(uid);
+      if (b.closest('.prow')) { b.outerHTML = fbtn(uid, 1); break; }
       if (b.closest('.sheet')) { hideOv(); render(); } else if (ov.hidden) render(); else refreshPost(b.closest('.post')?.dataset.id); break;
     case 'sub': if (LIVE) { const F = MY.acts.subs || (MY.acts.subs = {}), k = uidOf(uid); if (F[k]) delete F[k]; else F[k] = Date.now(); putMy('acts'); rebuild(true); toast(F[k] ? '¡Bienvenida a la comunidad de ' + U(uid).h + '!' : 'Cancelaste tu suscripción'); }
       else { if (S.subs.has(uid)) { S.subs.delete(uid); toast('Cancelaste tu suscripción'); } else { S.subs.add(uid); toast('¡Bienvenida a la comunidad de ' + U(uid).h + '!'); } }
@@ -2255,7 +2285,7 @@ document.addEventListener('click', e => {
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
     case 'report': report(id, uid); break;
-    case 'block': if (Array.isArray(S.set.close) && S.set.close.includes(uid)) { S.set.close = S.set.close.filter(x => x !== uid); if (LIVE) closeSync(true).catch(() => {}); } S.blocked.add(uid); (S.blk = S.blk || {})[uid] = Date.now(); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; (MY.acts.frej = MY.acts.frej || {})[k] = Date.now(); if (MY.acts.fapp) delete MY.acts.fapp[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
+    case 'block': if (Array.isArray(S.set.close) && S.set.close.includes(uid)) { S.set.close = S.set.close.filter(x => x !== uid); if (LIVE) closeSync(true).catch(() => {}); } S.blocked.add(uid); (S.blk = S.blk || {})[uid] = Date.now(); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); { let ch = false; Object.entries(MY.posts.items || {}).forEach(([pid, x]) => { (LV.cm[pid] || []).forEach(c => { if (c.uid === k && x) { x.hc = {...(x.hc || {}), [c.id]:1}; ch = true; } }); }); if (ch) putMy('posts'); } delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; (MY.acts.frej = MY.acts.frej || {})[k] = Date.now(); if (MY.acts.fapp) delete MY.acts.fapp[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
     case 'unblock': S.blocked.delete(uid); (S.blk = S.blk || {})[uid] = -Date.now(); save(); render(); toast('Desbloqueaste a ' + U(uid).h); break;
     case 'unhide': S.hidden.clear(); save(); render(); break;
     case 'story': openStories(STORIES(), +b.dataset.i); break;
@@ -2292,12 +2322,12 @@ document.addEventListener('click', e => {
       showStory(); clearTimeout(timer); timer = setTimeout(nextStory, 2500); break; }
     case 'modhide': modWrite(m => { (m.hidden = m.hidden || {})[id] = Date.now(); }); hideOv(); toast('Publicación oculta para toda la comunidad'); break;
     case 'modunhide': { const pp = P(id); modWrite(m => { delete (m.hidden||{})[id]; if (pp && m.bad) pp.m.forEach(it => { delete m.bad[it.a]; delete m.bad[it.v]; }); }); toast('Publicación restaurada'); break; }
-    case 'modver': { const k = uidOf(uid); if (U(uid).ver) { modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
+    case 'modver': { const k = uidOf(uid); if (U(uid).ver) { modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; (m.vrej = m.vrej || {})[k] = {ts:Date.now(), r:'Verificación retirada'}; }); hideOv(); toast('Verificación retirada'); break; }
       const want = VT_OLD[(U(uid).vr || {}).type] || (U(uid).vr || {}).type;
       sheet([...ALL_TYPES.map(([t, n]) => [(t === want ? '★ ' : '') + (VT_EMOJI[t] || '') + ' ' + (t === 'oficial' ? 'Sello negro: cuenta oficial de OPALO. INC' : t === 'icono' ? 'Sello nebulosa: ícono o megafamoso' : 'Verificar como ' + n.toLowerCase()), 'modverset', `data-u="${uid}" data-t="${t}"`])]); break; }
     case 'modverpick': { const cur = U(uid).ver ? vtOf(U(uid)) : '';
       sheet([...ALL_TYPES.map(([t, n]) => [(t === cur ? '✓ ' : '') + (VT_EMOJI[t] || '') + ' ' + (t === 'oficial' ? 'Estrella negra · cuenta oficial de OPALO. INC' : t === 'icono' ? 'Estrella nebulosa · ícono' : n), 'modverset', `data-u="${uid}" data-t="${t}"`]), ...(cur ? [[(uid === 'yo' ? 'Quitar mi estrella de verificación' : 'Quitar la estrella de @' + esc(U(uid).h)),'modverdel',`data-u="${uid}"`,'danger']] : [])]); break; }
-    case 'modverdel': { const k = uidOf(uid); modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; }); hideOv(); toast('Verificación retirada'); break; }
+    case 'modverdel': { const k = uidOf(uid); modWrite(m => { if (m.verified) delete m.verified[k]; if (m.vtype) delete m.vtype[k]; (m.vrej = m.vrej || {})[k] = {ts:Date.now(), r:'Verificación retirada'}; }); hideOv(); toast('Verificación retirada'); break; }
     case 'modverset': { const k = uidOf(uid), t = ALL_TYPES.some(v => v[0] === b.dataset.t) ? b.dataset.t : 'influencer';
       modWrite(m => { m.verified = m.verified || {}; m.vtype = m.vtype || {}; m.verified[k] = Date.now(); m.vtype[k] = t; if (m.vrej) delete m.vrej[k]; }); hideOv(); kawaiiBurst(); toast('✧ Estrella puesta: ' + vtLabel(t)); break; }
     case 'modmem': { const k = uidOf(uid), on = !U(uid).member; if (!on) { modWrite(m => { if (m.members) delete m.members[k]; }); hideOv(); toast('Membresía retirada'); break; }
@@ -2315,11 +2345,11 @@ document.addEventListener('click', e => {
       openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>¿Por qué veo esto?</h2><ul class="whyl">${r.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         <p class="note">En «Para ti» mezclamos lo que gusta ahora con lo que tú eliges ver más o menos. Tú tienes el control.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${p.cat ? `<button class="btn sm line" data-act="algocat" data-c="${esc(p.cat)}" data-v="mas">Ver más de ${esc(p.cat)}</button><button class="btn sm line" data-act="algocat" data-c="${esc(p.cat)}" data-v="menos">Ver menos de ${esc(p.cat)}</button>` : ''}<a class="btn sm" href="#ajustes" data-ajto="algoritmo">Ajustar mi algoritmo</a></div></div></div>`); break; }
-    case 'algocat': { const a = ALGO(), c = b.dataset.c, v = b.dataset.v; if (!CATS.includes(c)) break;
+    case 'algocat': { FEEDORD = null; const a = ALGO(), c = b.dataset.c, v = b.dataset.v; if (!CATS.includes(c)) break;
       if (v === 'cycle') { const cur = a.cat[c]; a.cat[c] = cur === 'mas' ? 'menos' : cur === 'menos' ? undefined : 'mas'; if (!a.cat[c]) delete a.cat[c]; }
       else { a.cat[c] = v; } algoSave(); if (!ov.hidden && v !== 'cycle') { hideOv(); toast(v === 'mas' ? 'Verás más de ' + c : 'Verás menos de ' + c); } render(); break; }
     case 'algoai': ALGO().ai = b.dataset.v; algoSave(); render(); break;
-    case 'algoreset': { const a = ALGO(); a.ni = {}; a.niU = {}; algoSave(); render(); toast('Restablecimos lo que marcaste como «No me interesa»'); break; }
+    case 'algoreset': { FEEDORD = null; const a = ALGO(); a.ni = {}; a.niU = {}; algoSave(); render(); toast('Restablecimos lo que marcaste como «No me interesa»'); break; }
     case 'aiinfo': openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><div class="in"><h2>✦ Hecho con IA</h2><p>Quien publicó esto indica que la imagen, el video o la voz los creó o cambió mucho una inteligencia artificial.</p><p class="note">Lo pedimos para que nadie confunda algo generado con algo real. Si ves contenido hecho con IA sin esta etiqueta que pueda engañar, puedes reportarlo.</p><button class="btn block" data-act="close">Entendido</button></div></div>`); break;
     case 'keys': keysHelp(); break;
     case 'close': closeOv(); break;
@@ -2327,7 +2357,7 @@ document.addEventListener('click', e => {
     case 'tag': case 'q': e.preventDefault(); S.q = a === 'tag' ? '#' + b.dataset.tag : b.dataset.q; S.cat = 'Todo';
       if (!ov.hidden) hideOv(); location.hash === '#descubrir' ? render() : (location.hash = 'descubrir'); break;
     case 'cat': S.cat = b.dataset.c; render(); break;
-    case 'feed': S.feed = b.dataset.f; render(); break;
+    case 'feed': S.feed = b.dataset.f; FEEDORD = null; render(); break;
     case 'tab': S.tab = b.dataset.t; S.colOpen = null; render(); break;
     case 'colopen': S.colOpen = b.dataset.n; render(); break;
     case 'colback': S.colOpen = null; render(); break;
@@ -2366,11 +2396,13 @@ document.addEventListener('click', e => {
       { const c = S.convos[S.chat]; c.m.push({me:true, t:b.dataset.t === '¡Gracias por escribir! Te comparto mi media kit.' ? b.dataset.t + '\n\n' + mediaKit() : b.dataset.t, ts:Date.now()}); save(); render(); break; }
     case 'ctab': S.ctab = b.dataset.t; render(); break;
     case 'cfcat': (S.cf = S.cf || {}).cat = b.dataset.c; render(); break;
-    case 'apply': { { const c = camps().find(x => x.id === id); if (c && !c.open) { toast('Esta campaña ya cerró'); break; } } if (LIVE) { (MY.apps.items || (MY.apps.items = {}))[id] = {ts:Date.now()}; putMy('apps'); rebuild(true); render(); toast('Postulación enviada'); break; }
+    case 'apply': { if (Date.now() - (window.__apT || 0) < 800) break; window.__apT = Date.now(); { const c = camps().find(x => x.id === id); if (c && !c.open) { toast('Esta campaña ya cerró'); break; } } if (LIVE) { (MY.apps.items || (MY.apps.items = {}))[id] = {ts:Date.now()}; putMy('apps'); rebuild(true); render(); toast('Postulación enviada'); break; }
       const c = CAMPAIGNS.find(x => x.id === id); S.applied[id] = Date.now();
       let i = S.convos.findIndex(x => x.u === c.b); if (i < 0) { S.convos.push({u:c.b, box:'marcas', read:true, m:[]}); i = S.convos.length-1; }
-      S.convos[i].m.push({me:true, t:'Hola, me postulé a «'+c.t+'». Aquí va mi media kit:\n\n'+mediaKit(), ts:Date.now()}); save(); render(); toast('Postulación enviada a ' + U(c.b).h); break; }
-    case 'unapply': if (LIVE) { delete (MY.apps.items||{})[id]; putMy('apps'); rebuild(true); } else { delete S.applied[id]; save(); } render(); toast('Retiraste tu postulación'); break;
+      if (!S.convos[i].m.some(x => x.me && x.t && x.t.includes('«' + c.t + '»'))) S.convos[i].m.push({me:true, t:'Hola, me postulé a «'+c.t+'». Aquí va mi media kit:\n\n'+mediaKit(), ts:Date.now()}); save(); render(); toast('Postulación enviada a ' + U(c.b).h); break; }
+    case 'campapps': { const c = camps().find(x => x.id === id); const ids = Object.entries(R.apps || {}).filter(([, x]) => x && x.items && x.items[id]).sort((a, b) => (+a[1].items[id].ts || 0) - (+b[1].items[id].ts || 0)).map(([u]) => idOf(u)).filter(x => S.users[x]);
+      peopleList('Postulantes' + (c ? ' · ' + c.t : ''), ids, 'Abre su perfil para ver su media kit o escríbele por mensaje.'); break; }
+    case 'unapply': if (Date.now() - (window.__apT || 0) < 800) break; if (!b.dataset.ok) { sheet([['Retirar mi postulación', 'unapply', `data-id="${esc(id)}" data-ok="1"`, 'danger']]); break; } hideOv(); if (LIVE) { delete (MY.apps.items||{})[id]; putMy('apps'); rebuild(true); } else { delete S.applied[id]; save(); } render(); toast('Retiraste tu postulación'); break;
     case 'verify': { const md = b.dataset.m; if (!ov.hidden) hideOv(); verForm(md); break; }
     case 'memdemo': S.set.member = true; ME().member = true; save(); hideOv(); kawaiiBurst(); toast('💖 ¡Ya eres miembro de Serafine Verificado! (demostración)'); render(); break;
     case 'memwant': if (LIVE && MY.profile) { MY.profile.memReq = Date.now(); putMy('profile'); } hideOv(); kawaiiBurst(); toast('🌸 ¡Listo! Te avisaremos cuando se abran los pagos.'); break;
@@ -2418,7 +2450,7 @@ async function publishDraft(b){
   const chk = await screenMedia(srcs, b); if (!chk) return;
   if (LIVE) return livePublish(d, when, tags, b, chk.review || (tg.review ? 'texto' : false));
   const pid = (d.type === 'reel' ? 'r' : 'm') + Date.now();
-  S.posts.unshift({id:pid, type:d.type, u:'yo', m:d.m.slice(0, d.type==='reel'?1:10), f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ai:!!d.ai, excl:d.excl, tags, audio:d.audio.trim() || 'Audio original · '+ME().h, likes:0, liked:false, c:[], ts: d.type==='post' && when ? when : Date.now()});
+  S.posts.unshift({id:pid, type:d.type, u:'yo', m:d.m.slice(0, d.type==='reel'?1:10), f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ai:!!d.ai, excl:d.type === 'post' && !!d.excl, tags, audio:d.audio.trim() || 'Audio original · '+ME().h, likes:0, liked:false, c:[], ts: d.type==='post' && when ? when : Date.now()});
   if (d.vid) S.blobs[pid] = d.vid;
   S.draft = newDraft(); save(); afterPublish(d, when);
 }
@@ -2507,7 +2539,8 @@ document.addEventListener('change', e => {
     if (d.m.length === 1 && (d.m[0].ph || (!d.m[0].img && !d.m[0].a))) d.m = [];
     const files = [...t.files].slice(0, 10 - d.m.length); let left = files.length;
     if (!left) { toast('Máximo 10 fotos'); return; }
-    files.forEach(f => readImage(f, 1080, url => { if (url) d.m.push({img:url}); if (--left === 0) { if (!d.m.length) d.m = [{s:rand()}]; render(); } }));
+    const slots = new Array(files.length);   // las fotos quedan en el orden en que las elegiste
+    files.forEach((f, i) => readImage(f, 1080, url => { slots[i] = url; if (--left === 0) { slots.forEach(u => { if (u) d.m.push({img:u}); }); if (!d.m.length) d.m = [{s:rand(), ph:1}]; render(); } }));
   }
 });
 
@@ -2530,8 +2563,8 @@ document.addEventListener('submit', e => {
     { const tg = textGuard(nm, hn); if (tg.block) return fail(blockMsg(tg.block)); }
     if (reservedHandle(hn)) return fail('Ese usuario está reservado para el equipo de Serafine. Elige otro.');
     if (!f.dob.value) return fail('Escribe tu fecha de nacimiento.');
-    const dob = new Date(f.dob.value), now = new Date(); let age = now.getFullYear() - dob.getFullYear();
-    if (now < new Date(now.getFullYear(), dob.getMonth(), dob.getDate())) age--;
+    const [dy, dm, dd] = f.dob.value.split('-').map(Number), dob = new Date(dy, dm - 1, dd), now = new Date(); let age = now.getFullYear() - dy;
+    if (now < new Date(now.getFullYear(), dm - 1, dd)) age--;
     if (!(age >= 16 && age < 120)) return fail('Necesitas tener al menos 16 años para usar Serafine.');
     if (!f.ok.checked) return fail('Acepta los términos para continuar.');
     if (LIVE) { if (Object.entries(R.profiles).some(([u,x]) => u !== MEID && x && x.h === hn)) return fail('Ese usuario ya existe. Prueba con otro.');
@@ -2580,14 +2613,15 @@ document.addEventListener('submit', e => {
     if (!cv) return; f.t.value = ''; dmSendMsg({t}); return; }
   const form = f.closest('.cform'); if (!form) return;
   const t = form.t.value.trim(); if (!t) return;
-  const p = P(form.dataset.id); if (!p) return;
+  const p = P(form.dataset.id); if (!p) return toast('Esta publicación ya no está disponible.');
   if (guardSusp()) return;
+  const refocus = () => { const i = document.querySelector((ov.hidden ? '#view' : '#overlay') + ` .post[data-id="${CSS.escape(p.id)}"] .cform input`); if (i) i.focus({preventScroll:true}); };
   const tg = textGuard(t); if (tg.block) return toast(blockMsg(tg.block)); if (tg.review) autoFlag(p.id, 'Revisión automática de un comentario: «' + t.slice(0, 120) + '»');
   const rr = form.dataset.reply || null;
   if (LIVE) { (MY.comments.items || (MY.comments.items = {}))[uid36()] = {p:p.id, t, r:rr, ts:Date.now()}; putMy('comments'); S.open.add(p.id);
     const rc = rr && p.c.find(c => c.id === rr); if (rc && rc.uid !== MEID) pushNotify(rc.uid, 'reply', p.id); if (p.u !== 'yo' && (!rc || rc.uid !== uidOf(p.u))) pushNotify(uidOf(p.u), 'comment', p.id);
-    rebuild(true); return refreshPost(p.id); }
-  p.c.push({id:uid36(), u:'yo', t, r:rr, ts:Date.now(), lk:0}); S.open.add(p.id); save(); refreshPost(p.id);
+    rebuild(true); refreshPost(p.id); return refocus(); }
+  p.c.push({id:uid36(), u:'yo', t, r:rr, ts:Date.now(), lk:0}); S.open.add(p.id); save(); refreshPost(p.id); refocus();
 });
 
 document.addEventListener('keydown', e => {
@@ -2599,7 +2633,7 @@ document.addEventListener('keydown', e => {
   if (ST && !inForm && e.key === ' ') { e.preventDefault(); storyPause(!STP); }
 });
 
-window.addEventListener('hashchange', () => { if (REC && location.hash !== '#mensajes') dmRecStop(false); onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (location.hash === '#inicio' || location.hash === '') FEEDORD = null; if (REC && location.hash !== '#mensajes') dmRecStop(false); onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
 
 /* =========================================================
    11. MODO COMUNIDAD: datos compartidos y en tiempo real
@@ -2624,6 +2658,8 @@ const okFilter = f => FILTERS.some(x => x[1] === f) ? f : 'none';
 
 /* escritura: un documento completo a la vez, combinando ráfagas */
 const wq = {};
+/* vuelve a leer tu perfil del servidor (cuando un cambio fue rechazado) */
+function profileResync(){ DB.doc('profiles/' + MEID).get().then(sn => { const d = sn && sn.exists ? sn.data() : null; if (d) { MY.profile = clone(d); dirty.delete('profile'); rebuild(true); render(); } }).catch(() => {}); }
 function put(path, data, k){
   const q = wq[path] || (wq[path] = {busy:false, next:null});
   q.next = clone(data);
@@ -2634,7 +2670,8 @@ function put(path, data, k){
       while (true) { try { await DB.doc(path).set(d); break; }
         catch (e) { const c = e && e.code;
           if (c === 'unavailable' && tries++ < 2) { await new Promise(r => setTimeout(r, 700 + Math.random()*900)); continue; }
-          toast(c === 'quota_exceeded' ? 'No se pudo guardar: se alcanzó el límite de espacio. Borra publicaciones antiguas o escribe a soporte.' : c === 'invalid_argument' ? 'Tu acceso a Serafine es de solo lectura.' : 'No se pudo guardar. Revisa tu conexión.');
+          if (c === 'handle' && LIVE && path === 'profiles/' + MEID) { toast('Ese usuario no está disponible: está reservado o ya lo usa otra cuenta. Elige otro.'); profileResync(); break; }
+          toast(c === 'quota_exceeded' ? 'No se pudo guardar: es demasiado grande o se alcanzó el límite de espacio.' : c === 'rate' ? 'Vas muy rápido: espera un momento y vuelve a intentarlo.' : c === 'bad_data' ? 'No se pudo guardar: hay un dato no válido.' : c === 'invalid_argument' ? 'Tu acceso a Serafine es de solo lectura.' : 'No se pudo guardar. Revisa tu conexión.');
           console.warn('db', path, e); break; } } }
     q.busy = false;
     if (k && !q.next) dirty.delete(k);   // ya guardado: lo siguiente que llegue del servidor (otro dispositivo) se aplica
@@ -2655,13 +2692,25 @@ const privPut = () => (PRIVQ = PRIVQ.catch(() => {}).then(async () => {
   S.blk = S.blk || {}; S.blocked.forEach(u => { if (!(u in S.blk)) S.blk[u] = 1; });
   Object.entries(S.blk).forEach(([u, t]) => { if (!(u in blk) || Math.abs(+t) >= Math.abs(+blk[u])) blk[u] = +t; });
   S.blk = blk; const nb = new Set(Object.keys(blk).filter(u => blk[u] > 0)); const chg = nb.size !== S.blocked.size || [...nb].some(u => !S.blocked.has(u)); S.blocked = nb;
-  const rs = (d.set && typeof d.set === 'object') ? d.set : {};
+  const rs = (d.set && typeof d.set === 'object') ? d.set : {}, base = S._pbase || {}, bs = base.set || {}, J = x => JSON.stringify(x === undefined ? null : x);
+  /* ajustes: lo que cambiaste en este dispositivo gana; lo demás se toma de lo guardado (puede venir de otro dispositivo) */
+  const mergeObj = (loc, bas, rem) => { const out = {...rem}; new Set([...Object.keys(loc || {}), ...Object.keys(bas || {})]).forEach(k => { if (J((loc || {})[k]) !== J((bas || {})[k])) { if ((loc || {})[k] === undefined) delete out[k]; else out[k] = loc[k]; } }); return out; };
+  const nset = mergeObj(S.set, bs, rs); nset.n = mergeObj((S.set || {}).n || {}, bs.n || {}, rs.n || {});
+  if (rs.algo || (S.set || {}).algo) { const la = (S.set || {}).algo || {}, ra = rs.algo || {}; nset.algo = {...ra, ...mergeObj(la, bs.algo || {}, ra), ni:{...(ra.ni || {}), ...(la.ni || {})}, niU:{...(ra.niU || {}), ...(la.niU || {})}}; }
+  S.set = nset;
+  const setMerge = (loc, bas, rem) => { const L = new Set(loc || []), B = new Set(bas || []), out = new Set(rem || []); L.forEach(x => { if (!B.has(x)) out.add(x); }); B.forEach(x => { if (!L.has(x)) out.delete(x); }); return [...out]; };
+  S.hidden = new Set(setMerge([...S.hidden], base.hidden, d.hidden));
+  { const lc = S.cols || {}, bc = base.cols || {}, rc = (d.cols && typeof d.cols === 'object') ? d.cols : {}, out = {};
+    new Set([...Object.keys(lc), ...Object.keys(rc)]).forEach(n => { if (!(n in lc) && (n in bc)) return; if (!(n in rc) && (n in bc) && J(lc[n]) === J(bc[n])) return; out[n] = setMerge(lc[n], bc[n], rc[n]); });
+    if (!out.General) out.General = []; S.cols = out; }
+  S.readAt = Math.max(+S.readAt || 0, +d.readAt || 0); S.seen = new Set([...(d.seen || []), ...S.seen]);
   S.set.dmOk = {...(rs.dmOk || {}), ...(S.set.dmOk || {})};
   const hid = {...(rs.dmHid || {})}; Object.entries(S.set.dmHid || {}).forEach(([k, t]) => { hid[k] = Math.max(+hid[k] || 0, +t || 0); }); S.set.dmHid = hid;
   const rd = {...((d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {})}; Object.entries(S.dmRead || {}).forEach(([k, t]) => { rd[k] = Math.max(+rd[k] || 0, +t || 0); }); S.dmRead = rd;
   const sa = {...((d.seenAt && typeof d.seenAt === 'object') ? d.seenAt : {})}; Object.entries(S.seenAt || {}).forEach(([u, t]) => { sa[u] = Math.max(+sa[u] || 0, +t || 0); });
   S.seenAt = Object.fromEntries(Object.entries(sa).filter(([, t]) => Date.now() - t < 48*H));
   if (chg) { rebuild(); scheduleRender(); }
+  S._pbase = clone({set:S.set, hidden:[...S.hidden], cols:S.cols});
   put('data/users/' + MEID + '/state', {seenAt:S.seenAt, archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], blk:S.blk, cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}});
 }));
 function savePrivate(){ if (LIVE && !PRIV_OK) return; clearTimeout(pvt); pvt = setTimeout(() => { pvt = 0; privPut(); }, 700); }
@@ -2686,7 +2735,11 @@ async function upload(blob){
 }
 
 /* reconstruye la vista a partir de los datos compartidos */
+function blockedHide(){ if (!LIVE || !MEID || !S.blocked.size) return; let ch = false;
+  Object.entries(MY.posts.items || {}).forEach(([pid, x]) => { if (!x) return; (LV.cm[pid] || []).forEach(c => { if (S.blocked.has(c.u) && !((x.hc || {})[c.id])) { x.hc = {...(x.hc || {}), [c.id]:1}; ch = true; } }); });
+  if (ch) putMy('posts'); }
 function rebuild(quiet){ mutTick++;
+  if (LIVE && MY.profile && +MY.profile.price >= .99) S.set.price = +MY.profile.price;
   const prof = {...R.profiles}; if (MY.profile) prof[MEID] = MY.profile;
   const posts = {...R.posts, [MEID]:MY.posts}, acts = {...R.acts, [MEID]:MY.acts}, coms = {...R.comments, [MEID]:MY.comments}, sts = {...R.stories, [MEID]:MY.stories};
   /* historias de mejores amigos: solo llegan las de quienes te tienen en su lista (lo decide el servidor) */
@@ -2694,7 +2747,7 @@ function rebuild(quiet){ mutTick++;
     const merged = {...((sts[u] && sts[u].items) || {})}; Object.entries(it).forEach(([k, x]) => { if (x) merged[k] = {...x, close:1}; }); sts[u] = {...(sts[u] || {}), items:merged}; });
   const ver = R.mod.verified || {}, hid = R.mod.hidden || {}, susp = R.mod.susp || {}, bad = R.mod.bad || {};
   const privOf = u => !!(prof[u] && prof[u].priv), fts = (u, t) => +(((acts[u] || {}).follows || {})[t]) || 0;
-  const rejected = (t, u) => +(((acts[t] || {}).frej || {})[u] || 0) >= fts(u, t) && fts(u, t) > 0;
+  const rejected = (t, u) => (t === MEID && S.blocked.has(idOf(u))) || (+(((acts[t] || {}).frej || {})[u] || 0) >= fts(u, t) && fts(u, t) > 0);
   const appTs = (t, u) => +(((acts[t] || {}).fapp || {})[u]) || 0;
   // aprobación válida solo para el seguimiento actual: si alguien deja de seguir y vuelve, tiene que pedirlo otra vez
   const approved = (t, u) => u === t || (!rejected(t, u) && (!privOf(t) || (appTs(t, u) > 0 && appTs(t, u) >= fts(u, t))));
@@ -2729,15 +2782,16 @@ function rebuild(quiet){ mutTick++;
         cap:str(x.cap, 2200), cat:str(x.cat, 40), loc:str(x.loc, 60), ad:!!x.ad, ai:!!x.ai, excl:!!x.excl, audio:str(x.audio, 60),
         tags:(Array.isArray(x.tags) ? x.tags : []).map(idOf).filter(t => users[t]), ts:+x.ts || 0,
         alt:str(x.alt, 200), ed:+x.ed || 0, arch:+x.arch || 0,
-        likes:lk.length, liked:!!(MY.acts.likes || {})[pid], likers:lk.map(l => idOf(l[0])), c:(cm[pid] || []).filter(c => !((x.hc || {})[c.id])).sort((a, b) => a.ts - b.ts),
+        likes:lk.length, liked:!!(MY.acts.likes || {})[pid], likers:lk.map(l => idOf(l[0])), c:(cm[pid] || []).filter(c => !((x.hc || {})[c.id]) && !S.blocked.has(c.u)).sort((a, b) => a.ts - b.ts),
         modHidden:!!hid[pid] || (!!susp[u] && u !== MEID) || (Array.isArray(x.m) && x.m.some(it => it && (bad[it.a] || bad[it.v])))}); }); });
   S.posts = list;
   S.fol = new Set(Object.keys(MY.acts.follows || {}).filter(t => approved(t, MEID)).map(idOf).filter(u => users[u]));
   S.freqOut = new Set(Object.keys(MY.acts.follows || {}).filter(t => !approved(t, MEID) && !rejected(t, MEID)).map(idOf).filter(u => users[u]));
-  S.freqIn = privOf(MEID) ? Object.entries(acts).filter(([u]) => u !== MEID && fts(u, MEID) && !((MY.acts.fapp || {})[u]) && !rejected(MEID, u)).map(([u]) => ({u:idOf(u), ts:fts(u, MEID)})).sort((a, b) => b.ts - a.ts) : [];
+  S.freqIn = privOf(MEID) ? Object.entries(acts).filter(([u]) => u !== MEID && fts(u, MEID) && !approved(MEID, u) && !rejected(MEID, u) && !S.blocked.has(idOf(u))).map(([u]) => ({u:idOf(u), ts:fts(u, MEID)})).sort((a, b) => b.ts - a.ts) : [];
   S.subs = new Set(Object.keys(MY.acts.subs || {}).map(idOf));
   S.applied = Object.fromEntries(Object.entries(MY.apps.items || {}).map(([k, v]) => [k, +(v && v.ts) || 1]));
   Object.assign(LV, {acts, followers, likes, cm, sts});
+  if (PRIV_OK && loaded.has('posts')) { clearTimeout(rebuild.bh); rebuild.bh = setTimeout(blockedHide, 1500); }
   if (DMON()) buildConvos();
   if (!quiet) scheduleRender();
   if ((S.deepP || S.deepU) && (S.deepP ? P(S.deepP) : Object.values(S.users).some(x => x.h === S.deepU)) || ((S.deepP || S.deepU) && Date.now() - (S.deepAt || 0) > 6000)) { const p = S.deepP, h = S.deepU; S.deepP = S.deepU = null; S.deepTry = 1;
@@ -2783,7 +2837,7 @@ function dmSendMsg(msg, c0){ const c = c0 || curChat(); if (!c) return;
   if (LIVE && DMON()) return dmSend(c.u, msg);
   c.m = c.m.filter(x => !x.hint); c.m.push({me:true, ...msg, r:rp ? {me:rp.me, t:rp.t} : null, ts:Date.now(), k:'d' + Date.now().toString(36)}); if (c.box === 'solicitudes') c.box = 'principal'; save(); render(); const i = $('#dmf input[name=t]'); if (i) i.focus(); }
 /* notas de voz (máximo 60 s; 30 s en la demo) */
-let REC = null, DMSCROLL = false, DMKEY = null, DMNEAR = true, DMTOP = 0;
+let GONECHK = false, FEEDORD = null, REC = null, DMSCROLL = false, DMKEY = null, DMNEAR = true, DMTOP = 0;
 async function dmRecStart(){
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Tu navegador no permite grabar audio.');
   let st; try { st = await navigator.mediaDevices.getUserMedia({audio:true}); } catch (e) { return toast('Permite el micrófono para grabar notas de voz.'); }
@@ -2855,22 +2909,25 @@ const campEnd = ed => 'Cierra el ' + new Date(ed).toLocaleDateString('es', {day:
 const campOpen = c => !c.ed || c.ed >= new Date().setHours(0, 0, 0, 0);
 const camps = () => (LIVE ? Object.entries(R.camps).map(([id, c]) => ({id, bname:str(c.b, 40) || 'Marca', t:str(c.t, 80), cat:str(c.cat, 30), min:+c.min || 0, pay:str(c.pay, 60), del:str(c.del, 80), ed:+c.ed || 0, end:+c.ed ? campEnd(+c.ed) : str(c.end, 40), s:+c.s || 501, ts:+c.ts || 0}))
   : CAMPAIGNS.map(c => { const ed = new Date(NOW + c.dd * 24 * H).setHours(23, 59, 0, 0); return {...c, ed, end:campEnd(ed)}; })).map(c => ({...c, open:campOpen(c)})).sort((a, b) => (b.open - a.open) || (b.ts || 0) - (a.ts || 0));
-const nKind = n => /gustó|reaccionó/.test(n.t || '') ? 'likes' : /coment|mencion|respondió/.test(n.t || '') ? 'comments' : /marca|colabor|campaña|postula/i.test(n.t || '') ? 'colabs' : '';
+const nKind = n => n.k ? n.k : /gustó|reaccionó/.test(n.t || '') ? 'likes' : /coment|mencion|respondió/.test(n.t || '') ? 'comments' : /marca|colabor|campaña|postula/i.test(n.t || '') ? 'colabs' : '';
 const notifs = () => { const all = LIVE ? liveNotifs() : NOTIFS, on = (S.set && S.set.n) || {}; return all.filter(n => { const k = nKind(n); return !k || on[k] !== false; }); };
 function liveNotifs(){
-  const out = [], mine = new Set(Object.keys(MY.posts.items || {})), h = '@' + ME().h;
-  Object.entries(LV.likes).forEach(([pid, arr]) => { if (mine.has(pid)) arr.forEach(([u, ts]) => { if (u !== MEID) out.push({u:idOf(u), t:'le gustó tu publicación.', ts, p:pid}); }); });
-  Object.entries(LV.cm).forEach(([pid, arr]) => arr.forEach(c => { if (c.uid === MEID) return;
-    if (mine.has(pid)) out.push({u:c.u, t:'comentó: «' + c.t.slice(0, 60) + '»', ts:c.ts, p:pid});
-    else if (c.t.toLowerCase().includes(h)) out.push({u:c.u, t:'te mencionó en un comentario.', ts:c.ts, p:pid}); }));
-  (LV.followers[MEID] || []).forEach(([u, ts]) => out.push({u:idOf(u), t:'empezó a seguirte.', ts, f:1}));
+  const out = [], mine = new Set(Object.keys(MY.posts.items || {}));
+  /* mención exacta: @ana no salta con @anabel ni @ana.maria */
+  const mre = new RegExp('(^|[^\\w.@])@' + ME().h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w]|\\.[\\w])', 'i');
+  const okC = (pid, c) => { const p = P(pid); return !p || p.c.some(x => x.id === c.id); };   // los comentarios ocultos por el dueño no avisan
+  Object.entries(LV.likes).forEach(([pid, arr]) => { if (mine.has(pid)) arr.forEach(([u, ts]) => { if (u !== MEID) out.push({u:idOf(u), t:'le gustó tu publicación.', ts, p:pid, k:'likes'}); }); });
+  Object.entries(LV.cm).forEach(([pid, arr]) => arr.forEach(c => { if (c.uid === MEID || !okC(pid, c) || S.blocked.has(c.u)) return;
+    if (mine.has(pid)) out.push({u:c.u, t:'comentó: «' + c.t.slice(0, 60) + '»', ts:c.ts, p:pid, k:'comments'});
+    else if (mre.test(c.t)) out.push({u:c.u, t:'te mencionó en un comentario.', ts:c.ts, p:pid, k:'comments'}); }));
+  (LV.followers[MEID] || []).forEach(([u, ts]) => out.push({u:idOf(u), t:'empezó a seguirte.', ts, f:1, k:'follows'}));
   const myC = new Set(Object.keys(MY.comments.items || {}));
-  Object.entries(LV.cm).forEach(([pid, arr]) => arr.forEach(c => { if (c.uid !== MEID && c.r && myC.has(c.r) && !mine.has(pid)) out.push({u:c.u, t:'respondió a tu comentario: «' + c.t.slice(0, 50) + '»', ts:c.ts, p:pid}); }));
+  Object.entries(LV.cm).forEach(([pid, arr]) => arr.forEach(c => { if (c.uid !== MEID && c.r && myC.has(c.r) && !mine.has(pid) && okC(pid, c)) out.push({u:c.u, t:'respondió a tu comentario: «' + c.t.slice(0, 50) + '»', ts:c.ts, p:pid, k:'comments'}); }));
   const mySt = new Set(Object.keys(myStItems()));
   Object.entries(LV.acts).forEach(([u, x]) => { if (u === MEID || !x) return;
-    Object.entries(x.clikes || {}).forEach(([cid, ts]) => { if (myC.has(cid)) out.push({u:idOf(u), t:'le gustó tu comentario.', ts:+ts || 0, p:(MY.comments.items[cid] || {}).p}); });
-    Object.entries(x.sr || {}).forEach(([sid, ts]) => { if (mySt.has(sid)) out.push({u:idOf(u), t:'reaccionó a tu historia.', ts:+ts || 0}); }); });
-  S.posts.forEach(p => { if (p.u !== 'yo' && p.tags.includes('yo') && visible(p)) out.push({u:p.u, t:'te etiquetó en una publicación.', ts:p.ts, p:p.id}); });
+    Object.entries(x.clikes || {}).forEach(([cid, ts]) => { if (myC.has(cid)) out.push({u:idOf(u), t:'le gustó tu comentario.', ts:+ts || 0, p:(MY.comments.items[cid] || {}).p, k:'likes'}); });
+    Object.entries(x.sr || {}).forEach(([sid, ts]) => { if (mySt.has(sid)) out.push({u:idOf(u), t:'reaccionó a tu historia.', ts:+ts || 0, k:'likes'}); }); });
+  S.posts.forEach(p => { if (p.u !== 'yo' && p.tags.includes('yo') && visible(p)) out.push({u:p.u, t:'te etiquetó en una publicación.', ts:p.ts, p:p.id, k:'comments'}); });
   Object.keys(MY.acts.follows || {}).forEach(t => { const ok = +(((LV.acts[t] || {}).fapp || {})[MEID]) || 0; if (ok && ok >= (+(MY.acts.follows || {})[t] || 0) && S.users[idOf(t)] && S.users[idOf(t)].priv) out.push({u:idOf(t), t:'aceptó tu solicitud de seguimiento.', ts:ok}); });
   const vs = verState(); if (vs.st === 'aprobada') out.push({u:'yo', sys:1, t:'¡Tu cuenta ya está verificada! La insignia aparece junto a tu nombre.', ts:+(R.mod.verified || {})[MEID] || 0});
   if (vs.st === 'rechazada') out.push({u:'yo', sys:1, t:'No aprobamos tu verificación: ' + vs.reason + '. Puedes volver a solicitarla desde Ajustes.', ts:vs.ts || 0});
@@ -2885,7 +2942,7 @@ function welcomeCard(kind){
 /* estadísticas reales del creador */
 function liveStats(){
   const mine = S.posts.filter(p => p.u === 'yo' && p.ts <= Date.now());
-  const likes = mine.reduce((a, p) => a + p.likes, 0), coms = mine.reduce((a, p) => a + p.c.filter(c => c.u !== 'yo').length, 0);
+  const likes = mine.reduce((a, p) => a + (LV.likes[p.id] || []).filter(([u]) => u !== MEID).length, 0), coms = mine.reduce((a, p) => a + p.c.filter(c => c.u !== 'yo').length, 0);
   const fols = LV.followers[MEID] || [], fc = fols.length;
   const ids = new Set(mine.map(p => p.id)), mySt = new Set(Object.keys(myStItems())), viewers = new Set(), pviews = {};
   let sviews = 0, sreacts = 0, subs = 0;
@@ -2976,7 +3033,7 @@ function campForm(){
     <label class="field"><span>Título</span><input name="t" maxlength="80" required></label>
     <div class="row2"><label class="field"><span>Pago</span><input name="pay" maxlength="60" placeholder="500 USD" required></label><label class="field"><span>Mínimo de seguidores</span><input name="min" type="number" min="0" value="0"></label></div>
     <label class="field"><span>Entregables</span><input name="del" maxlength="80" placeholder="1 reel + 3 historias" required></label>
-    <label class="field"><span>Último día para postularse</span><input name="ed" type="date" required min="${new Date().toISOString().slice(0, 10)}"></label>
+    <label class="field"><span>Último día para postularse</span><input name="ed" type="date" required min="${dayKey()}"></label>
     <div style="display:flex;gap:10px"><button class="btn" style="flex:1">Publicar</button><button type="button" class="btn ghost" data-act="close">Cancelar</button></div></form></div>`);
 }
 function liveCamp(f){
@@ -3004,7 +3061,7 @@ async function livePublish(d, when, tags, btn, review){
     m[0] = pa ? {s:(d.m[0] && d.m[0].s) || 1, v, a:pa} : {s:(d.m[0] && d.m[0].s) || 1, v}; }
   MY.posts.items = MY.posts.items || {};
   const pid = uid36();
-  MY.posts.items[pid] = {type:d.type, m, f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ...(d.ai ? {ai:1} : {}), excl:d.excl, tags:tags.map(uidOf),
+  MY.posts.items[pid] = {type:d.type, m, f:d.f, cap:d.cap.trim(), cat:d.cat, loc:d.loc.trim(), alt:(d.alt || '').trim(), ad:d.ad, ...(d.ai ? {ai:1} : {}), excl:d.type === 'post' && !!d.excl, tags:tags.map(uidOf),
     audio:d.audio.trim() || 'Audio original · ' + ME().h, ts:d.type === 'post' && when ? when : Date.now()};
   putMy('posts'); if (review) autoFlag(pid, review === 'texto' ? 'Revisión automática del texto: posible contenido sensible' : 'Revisión automática de imagen: posible contenido sensible');
   rebuild(true); S.draft = newDraft(); afterPublish(d, when);
@@ -3097,6 +3154,7 @@ async function boot(){
       S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : [];
       if (d.cols && typeof d.cols === 'object') S.cols = clone(d.cols); if (!S.cols.General) S.cols.General = [];
       if (d.set && typeof d.set === 'object') S.set = {...S.set, ...d.set, n:{...S.set.n, ...(d.set.n || {})}}; applyTheme(); }
+    S._pbase = clone({set:S.set, hidden:[...S.hidden], cols:S.cols});   // punto de partida para mezclar con otros dispositivos
     PRIV_OK = true;
   } catch (e) {
     /* si tarda, se sigue intentando leer en segundo plano; mientras tanto no se guarda nada privado para no borrar lo que hay */
@@ -3105,6 +3163,7 @@ async function boot(){
       S.readAt = Math.max(+d.readAt || 0, S.readAt || 0); S.dmRead = {...((d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {}), ...(S.dmRead || {})};
       S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : (S.archS || []); if (d.cols && typeof d.cols === 'object') S.cols = {...clone(d.cols), ...S.cols};
       if (d.set && typeof d.set === 'object') S.set = {...d.set, ...S.set, n:{...(d.set.n || {}), ...S.set.n}};
+      S._pbase = clone({set:S.set, hidden:[...S.hidden], cols:S.cols});
       PRIV_OK = true; applyTheme(); rebuild(); scheduleRender(); }, () => setTimeout(retry, 5000));
     setTimeout(retry, 2000);
   }
@@ -3113,6 +3172,8 @@ async function boot(){
   const keys = [['profiles','profiles','profile'],['posts','posts','posts'],['acts','acts','acts'],['comments','comments','comments'],['stories','stories','stories'],['cstories','cstories','cstories'],['campaigns','camps',null],['reports','reports','reports'],['apps','apps','apps']];
   keys.forEach(([col, key, my]) => DB.collection(col).onSnapshot(snap => {
     const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); }); R[key] = o;
+    if (key === 'profiles' && ready && !o[MEID] && MY.profile && MY.profile.h && !dirty.has('profile') && !GONECHK) { GONECHK = true;
+      DB.doc('profiles/' + MEID).get().then(sn => { if (sn && !sn.exists && typeof window.SERAFINE_SIGNOUT === 'function') { toast('Esta cuenta se eliminó desde otro dispositivo.'); setTimeout(() => window.SERAFINE_SIGNOUT(), 1500); } else GONECHK = false; }, () => { GONECHK = false; }); }
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
     if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); if (my === 'stories' || my === 'cstories') { if (ready) hlMigrate(); archiveExpired(); } }
     if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || ''); else deepLink();
@@ -3302,7 +3363,7 @@ function rateTable(fol, eng, base){
   const engF = Math.max(.6, Math.min(2, (eng || 3) / 3)), unit = fol / 1000 * base * engF;
   return [['Historia', .35], ['Publicación', 1], ['Carrusel', 1.25], ['Reel', 1.6], ['Paquete: 1 reel + 3 historias', 1.6 + 3*.35*.85]].map(([n, m]) => [n, Math.max(5, unit*m*.8), Math.max(10, unit*m*1.2)]);
 }
-const usd = n => '$' + Math.round(n).toLocaleString('es') + ' USD';
+const usd = n => '$' + Math.round(n).toLocaleString('es', {useGrouping:'always'}) + ' USD';
 function tagPicker(ctx){
   const T = S.tt;
   const sugg = suggestTags(T.cat, T.topic + ' ' + (ctx === 'crear' ? S.draft.cap : ''));
@@ -3322,9 +3383,9 @@ function calendar(){
   mine.forEach(p => { const t = new Date(p.ts); if (t.getFullYear() === y && t.getMonth() === m) (byDay[t.getDate()] = byDay[t.getDate()] || []).push(p); });
   const today = new Date(); today.setHours(0, 0, 0, 0);
   let cells = '';
-  for (let i = 0; i < first; i++) cells += '<span class="cd empty"></span>';
+  for (let i = 0; i < first; i++) cells += '<span class="cd cdblank" aria-hidden="true"></span>';
   for (let dd = 1; dd <= days; dd++) { const dt = new Date(y, m, dd), ps = byDay[dd] || [], fut = dt >= today, isT = dt.getTime() === today.getTime();
-    cells += `<button class="cd ${isT ? 'today' : ''} ${ps.length ? 'has' : ''}" ${fut || ps.length ? '' : 'disabled'} data-act="calday" data-d="${dt.getTime()}" aria-label="${dd}">
+    cells += `<button class="cd ${isT ? 'today' : ''} ${ps.length ? 'has' : ''}" ${fut || ps.length ? '' : 'disabled'} data-act="calday" data-d="${dt.getTime()}" aria-label="${dt.toLocaleDateString('es', {day:'numeric', month:'long'})}${ps.length ? ', ' + ps.length + (ps.length === 1 ? ' publicación' : ' publicaciones') : ''}${isT ? ', hoy' : ''}">
       <span>${dd}</span>${ps.slice(0, 2).map(p => `<i class="${p.ts > Date.now() ? 'sch' : ''}">${one(p.m[0], p.f)}</i>`).join('')}${ps.length > 2 ? `<em>+${ps.length-2}</em>` : ''}</button>`; }
   return `<div class="calhead"><button class="dots3" data-act="calnav" data-d="-1" aria-label="Mes anterior">${ic('l')}</button><b>${(s => s[0].toUpperCase() + s.slice(1))(base.toLocaleString('es', {month:'long', year:'numeric'}))}</b><button class="dots3" data-act="calnav" data-d="1" aria-label="Mes siguiente">${ic('r')}</button></div>
     <div class="cal">${['L','M','X','J','V','S','D'].map(d => `<span class="cw">${d}</span>`).join('')}${cells}</div>
@@ -3332,7 +3393,7 @@ function calendar(){
 }
 VIEWS.herramientas = function(){
   const bh = bestHour(), mx = Math.max(...bh.hours), r = S.set.rate || {}, fol = r.fol ?? ME().fol, eng = r.eng ?? myEngagement(), base = r.base ?? 10;
-  const mine = S.posts.filter(p => p.u === 'yo' && p.type === 'post').sort((a, b) => b.ts - a.ts).slice(0, 12);
+  const mine = S.posts.filter(p => p.u === 'yo' && p.type === 'post' && !p.arch && !p.modHidden).sort((a, b) => b.ts - a.ts).slice(0, 12);
   return `<div class="wrap pad tools"><h1>Herramientas de creador</h1><p class="lead">Planea, edita y cobra mejor por tu contenido.</p>
     <div class="chips">${[['t-cal','Calendario'],['t-hora','Mejor hora'],['t-tags','Hashtags'],['t-tpl','Plantillas'],['t-rate','Tarifas'],['t-feed','Vista de tu feed']].map(([a, n]) => `<a class="chip" href="#herramientas" data-act="jump" data-to="${a}">${n}</a>`).join('')}</div>
     <div class="tgrid">
@@ -3389,8 +3450,10 @@ document.addEventListener('click', e => {
     case 'calday': { const dt = +b.dataset.d, today = new Date(); today.setHours(0, 0, 0, 0);
       const ps = S.posts.filter(p => p.u === 'yo' && new Date(p.ts).setHours(0, 0, 0, 0) === dt);
       if (ps.length && dt < today.getTime()) { openPost(ps[0].id); break; }
-      if (ps.length) { S.pu = null; S.tab = 'sched'; location.hash = 'perfil'; break; }
-      d.when = nextAt(bestHour().best, dt); d.type = 'post'; location.hash = 'crear'; toast('Elige tu foto: quedará programada para ese día'); break; }
+      if (ps.some(p => p.ts > Date.now())) { S.pu = null; S.tab = 'sched'; location.hash = 'perfil'; break; }
+      let w = nextAt(bestHour().best, dt);
+      if (dt === today.getTime() && new Date(w).setHours(0, 0, 0, 0) !== dt) { const h = new Date().getHours() + 1; w = h <= 23 ? nextAt(h, dt) : w; }
+      d.when = w; d.type = 'post'; location.hash = 'crear'; toast(new Date(w).setHours(0, 0, 0, 0) === dt ? 'Elige tu foto: quedará programada para ese día' : 'Hoy ya es tarde: quedará programada para mañana'); break; }
     case 'jump': e.preventDefault(); document.getElementById(b.dataset.to)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'}); break;
     case 'ratecopy': { const r = S.set.rate || {}; copy('Tarifas de @' + ME().h + ' · Serafine Social\n' + rateTable(+(r.fol ?? ME().fol), +(r.eng ?? myEngagement()), +(r.base ?? 10)).map(([n, a, b2]) => `${n}: ${usd(a)} – ${usd(b2)}`).join('\n'), 'Tarifas copiadas'); break; }
   }
@@ -3999,7 +4062,7 @@ document.addEventListener('change', e => { if (e.target.id === 'pfsong' && e.tar
 document.addEventListener('submit', e => {
   const f = e.target; if (f.id !== 'pf') return;
   if (PM.owner === '__test') stopSong();
-  if (SONGD === undefined) return;
+  if (SONGD === undefined) { const me0 = LIVE ? MY.profile : ME(); const cs = me0 && me0.song; if (!cs || cs.g || !(f.sgt || f.sgs)) return; SONGD = {...cs}; }
   let s = SONGD;
   if (s && !s.g) s = {...s, t:str(String((f.sgt && f.sgt.value) || s.t).trim(), 40) || 'Mi canción', st:Math.max(0, Math.min(600, Math.round(+((f.sgs && f.sgs.value) || s.st) || 0)))};
   const me = LIVE ? MY.profile : ME();
@@ -4660,6 +4723,7 @@ async function dirFlip(){
   try { const face = DIR.facing === 'user' ? 'environment' : 'user';
     const ns = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}}, audio:false});
     const nt = ns.getVideoTracks()[0], oldCam = DIR.camTrack || DIR.stream.getVideoTracks()[0]; DIR.camTrack = nt;
+    const vt = DIR.stream && DIR.stream.getVideoTracks()[0]; if ((vt && !vt.enabled) || (oldCam && !oldCam.enabled)) nt.enabled = false;   // si la cámara estaba apagada, sigue apagada
     if (DIR.fxp) { DIR.fxp.source(nt); DIR.fxp.out.classList.toggle('mirror', face === 'user'); }
     else { DIR.peers.forEach(pc => pc.getSenders().forEach(x => { if (x.track === oldCam) x.replaceTrack(nt).catch(() => {}); })); DIR.stream.removeTrack(oldCam); DIR.stream.addTrack(nt); const v = $('#dirvid'); v.srcObject = DIR.stream; v.classList.toggle('mirror', face === 'user'); }
     oldCam.stop(); DIR.facing = face;
@@ -4680,6 +4744,8 @@ function dirJoin(hostUid){
   dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
   if (!api) return dirDemoView(u, x);
   DIR.room = api.room(hostUid, dirOnViewer); dirChatOpen(api, hostUid); DIR.room.send({t:'join', ...dirInfo()});
+  clearInterval(DIR.vtick); DIR.vtick = setInterval(() => { if (!DIR.hostId || DIR.host || DIR.hostId !== hostUid) return clearInterval(DIR.vtick);
+    const ban = ((R.mod || {}).liveban || {})[hostUid]; if (ban && ban > (DIR.hostTs || 0)) { clearInterval(DIR.vtick); dirEnded(); toast('El equipo de Serafine terminó este directo.'); } }, 4000);
   const pop = $('#dirinvpop'); if (pop) pop.remove();
   if (dirInvitesMe(x)) { DIR.invSeen = DIR.invSeen || new Set(); DIR.invSeen.add(x.uid + ':' + x.ts); setTimeout(() => { if (DIR.hostId === hostUid && !DIR.amGuest && !$('.dir-ask-card')) dirInvited(); }, 1500); }
   clearTimeout(DIR.joinT); DIR.joinT = setTimeout(() => { if (!DIR.pc || DIR.pc.connectionState !== 'connected') { const p = $('.dir-ph p'); if (p) p.textContent = 'Está tardando en conectar. Si no aparece la imagen, puede que tu red la bloquee: prueba con otra conexión.'; } }, 15000);
@@ -4844,7 +4910,7 @@ let CF_T = null;
 /* guarda en el servidor las claves secretas de la lista: así solo esas personas pueden leer tus historias de mejores amigos */
 async function closeSync(now){
   if (!LIVE || !window.SERAFINE_CF) return;
-  const run = async () => { const keys = await window.SERAFINE_CF.keys(closeList().map(uidOf));
+  const run = async () => { if (now && PRIV_OK) { clearTimeout(pvt); pvt = 0; await privPut().catch(() => {}); } const keys = await window.SERAFINE_CF.keys(closeList().map(uidOf));
     MY.cstories.aud = Object.fromEntries(keys.map(k => [k, 1])); MY.cstories.items = MY.cstories.items || {}; putMy('cstories'); };
   clearTimeout(CF_T); if (now) return run(); CF_T = setTimeout(() => run().catch(() => {}), 600);   // si el servidor aún no tiene la función, la lista queda guardada en tu cuenta y se sincroniza al publicar
 }
@@ -4930,7 +4996,8 @@ document.addEventListener('submit', e => {
 }, true);
 document.addEventListener('dblclick', e => { if (e.target.closest('.dir-stage')) dirSendHeart(); });
 document.addEventListener('input', e => { if (e.target.id === 'dirinvq') { DIR.invq = e.target.value; dirInvRes(); } });
-window.addEventListener('pagehide', () => { if (DIR.host && DIR.live) { if (DIR.room) DIR.room.send({t:'end'}); if (DIR.lobby) DIR.lobby.announce({live:false}); } else if (DIR.room) DIR.room.send({t:'leave'}); });
+document.addEventListener('visibilitychange', () => { if (LIVE && PRIV_OK && document.visibilityState === 'hidden') savePrivateNow(); });
+window.addEventListener('pagehide', () => { if (LIVE && PRIV_OK) savePrivateNow(); if (DIR.host && DIR.live) { if (DIR.room) DIR.room.send({t:'end'}); if (DIR.lobby) DIR.lobby.announce({live:false}); } else if (DIR.room) DIR.room.send({t:'leave'}); });
 
 /* =========================================================
    GUARDADO Y ARCHIVO
