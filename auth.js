@@ -26,7 +26,8 @@
   };
   /* al cerrar sesión, este dispositivo deja de recibir los avisos de esa cuenta */
   const dropPush = async () => { try { const tk = localStorage.getItem('serafine-push-token'); if (tk) await sb.from('push_tokens').delete().eq('token', tk); localStorage.removeItem('serafine-push'); localStorage.removeItem('serafine-push-token'); } catch (e) {} };
-  window.SERAFINE_SIGNOUT = async () => { await dropPush(); try { await sb.auth.signOut(); } catch (e) {} location.replace(location.pathname); };
+  let selfOut = false;   // salida pedida aquí: no es «se cerró en otra pestaña»
+  window.SERAFINE_SIGNOUT = async () => { selfOut = true; await dropPush(); try { await sb.auth.signOut({scope:'local'}); } catch (e) {} location.replace(location.pathname); };
   /* eliminar la cuenta: lo exigen la App Store y Google Play */
   window.SERAFINE_DELETE = async () => {
     const id = uid(); if (!id) return;
@@ -38,7 +39,7 @@
     }
     const {error} = await sb.rpc('delete_my_account');
     if (error) throw error;
-    try { await sb.auth.signOut(); } catch (e) {}
+    selfOut = true; try { await sb.auth.signOut({scope:'local'}); } catch (e) {}
     location.replace(location.pathname);
   };
 
@@ -58,7 +59,9 @@
     return out;
   }
   const maxTs = (rows, cur) => rows.reduce((m, r) => r.updated_at && r.updated_at > m ? r.updated_at : m, cur || '');
-  let chanN = 0;
+  let chanN = 0; const fulls = new Set();
+  /* la app lo llama cuando cambia lo que puedes ver: vuelve a pedir todo a esas colecciones */
+  window.SERAFINE_REFRESH = cols => { fulls.forEach(f => { if (!cols || cols.includes(f.cpath)) f.run(); }); };
   function docRef(path){
     return {id:path.split('/').pop(), path,
       async get(){ const {data, error} = await sb.from(TABLE).select('data').eq('path', path).maybeSingle(); if (error) throw err(error); return docSnap(path, data ? data.data : undefined); },
@@ -89,6 +92,7 @@
         // solo lo que cambió desde la última vez (la hora la pone el servidor)
         const delta = () => !since ? full() : fetchAll(() => sb.from(TABLE).select('path,data,updated_at').eq('parent', cpath).gt('updated_at', since))
           .then(data => { if (!data.length) return; data.forEach(r => rows.set(r.path, r.data)); since = maxTs(data, since); emit(); });
+        const reg = {cpath, run:() => full().catch(() => {})}; fulls.add(reg);
         full().catch(e => alive && onErr && onErr(e));
         const ch = sb.channel('c' + (++chanN))
           .on('postgres_changes', {event:'INSERT', schema:'public', table:TABLE, filter:'parent=eq.' + cpath}, pl => { rows.set(pl.new.path, pl.new.data); since = maxTs([pl.new], since); emit(); })
@@ -101,7 +105,7 @@
         const iv = setInterval(tick, 30000);
         const onVis = () => { if (document.visibilityState === 'visible') tick(); };
         document.addEventListener('visibilitychange', onVis);
-        return () => { alive = false; clearInterval(iv); document.removeEventListener('visibilitychange', onVis); sb.removeChannel(ch); };
+        return () => { alive = false; fulls.delete(reg); clearInterval(iv); document.removeEventListener('visibilitychange', onVis); sb.removeChannel(ch); };
       }};
     return q;
   }
@@ -494,7 +498,7 @@
     const ident = (s.user.app_metadata && s.user.app_metadata.provider) || '';
     window.SERAFINE_ACCOUNT = ident === 'google' ? 'tu cuenta de Google' : ident === 'phone' ? 'tu número de teléfono' : s.user.email ? s.user.email : 'tu cuenta';
     window.SERAFINE_PASSWORD = ident === 'email' ? async pw => { const {error} = await sb.auth.updateUser({password:pw}); return error ? friendly(error) : ''; } : null;
-    window.SERAFINE_SIGNOUT_ALL = async () => { await dropPush(); try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
+    window.SERAFINE_SIGNOUT_ALL = async () => { selfOut = true; await dropPush(); try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
     box.hidden = true; box.innerHTML = '';
     resolveReady();
     resumePush();
@@ -504,7 +508,7 @@
   const switched = (ev, s) => session && (ev === 'SIGNED_OUT' || !s || !s.user || s.user.id !== session.user.id);
   sb.auth.onAuthStateChange((ev, s) => {
     if (ev === 'PASSWORD_RECOVERY') recovering = true;
-    if (switched(ev, s)) { session = null; try { sessionStorage.setItem('serafine-switched', '1'); } catch (e) {} location.replace(location.pathname); return; }
+    if (switched(ev, s)) { session = null; if (!selfOut) { try { sessionStorage.setItem('serafine-switched', '1'); } catch (e) {} } location.replace(location.pathname); return; }
     if (s) onSession(s);
   });
   sb.auth.getSession().then(({data}) => { let sw = ''; try { if (sessionStorage.getItem('serafine-switched')) { sessionStorage.removeItem('serafine-switched'); sw = 'Se cerró la sesión o se entró con otra cuenta en otra pestaña. Entra de nuevo con tu cuenta.'; } } catch (e) {}
