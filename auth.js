@@ -47,7 +47,7 @@
   const parentOf = p => p.split('/').slice(0, -1).join('/');
   const meta = {fromCache:false, hasPendingWrites:false};
   const docSnap = (path, data) => ({id:path.split('/').pop(), exists:data !== undefined && data !== null, data:() => data ?? undefined, metadata:meta});
-  const err = (e, fallback) => { const m = (e && (e.message || e.code)) || ''; const code = /row-level security|permission|42501/i.test(m) ? 'invalid_argument' : /quota|too large|payload|docs_data_check|check constraint|23514/i.test(m) ? 'quota_exceeded' : fallback || 'unavailable'; return {code, message:m}; };
+  const err = (e, fallback) => { const m = (e && (e.message || e.code)) || ''; const code = /usuario (reservado|ocupado|no válido)|docs_profile_h_uq|duplicate key/i.test(m) ? 'handle' : /demasiado grande/i.test(m) ? 'quota_exceeded' : /vas muy rápido/i.test(m) ? 'rate' : /priv no válido|campo reservado|cambiar la ruta/i.test(m) ? 'bad_data' : /row-level security|permission|42501/i.test(m) ? 'invalid_argument' : /quota|too large|payload|docs_data_check|check constraint|23514/i.test(m) ? 'quota_exceeded' : fallback || 'unavailable'; return {code, message:m}; };
   /* lectura por páginas: sin límite de 1.000 filas */
   async function fetchAll(build){
     const out = [], PAGE = 1000;
@@ -348,7 +348,10 @@
     .catch(() => { PROV = {apple:SHOW_APPLE, google:true, phone:true, email:true, auto:false}; });
   let email = '';
   const HOME = location.origin + location.pathname;
-  let recovering = /[?&]reset=1/.test(location.search);
+  let recovering = /[?&]reset=1/.test(location.search), lastMail = '';
+  const linkErr = (() => { const q = new URLSearchParams(location.search + '&' + location.hash.replace(/^#/, '')); const c = q.get('error_code') || q.get('error'); if (!c) return '';
+    recovering = false; try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    return /expired/i.test(c + (q.get('error_description') || '')) ? 'Ese enlace ya venció. Pide uno nuevo y ábrelo en este mismo navegador.' : 'Ese enlace no es válido. Pide uno nuevo y ábrelo en este mismo navegador.'; })();
   let cur = '';
   function view(step, msg){
     box.hidden = false; cur = step;
@@ -421,6 +424,10 @@
     if (/signups? not allowed|signup is disabled/i.test(m)) return 'El registro con correo no está abierto todavía.';
     if (/email.*(rate|limit)|rate limit/i.test(m)) return 'Hemos enviado demasiados correos. Espera unos minutos y vuelve a probar.';
     if (/rate|too many|seconds/i.test(m)) return 'Demasiados intentos. Espera un minuto y vuelve a probar.';
+    if (/different from the old/i.test(m)) return 'La contraseña nueva tiene que ser distinta de la anterior.';
+    if (/reauth/i.test(m)) return 'Por seguridad, vuelve a entrar con tu contraseña y repite el cambio.';
+    if (/sending .*email|error sending/i.test(m)) return 'No pudimos enviar el correo ahora mismo. Inténtalo de nuevo en unos minutos.';
+    if (/link.*(invalid|expired)|(invalid|expired).*link/i.test(m)) return 'Ese enlace ya venció o no es válido. Pide uno nuevo.';
     if (/invalid|expired|token/i.test(m)) return 'El código no es válido o ya venció.';
     if (/phone/i.test(m) && /provider|disabled|not enabled/i.test(m)) return 'El acceso por teléfono no está activado todavía.';
     if (/provider|not enabled/i.test(m)) return 'Este método de acceso no está activado todavía.';
@@ -457,7 +464,7 @@
     if (a === 'back') view(PROV && PROV.email ? 'login' : 'start');
     if (a === 'signup') view('signup');
     if (a === 'forgot') view('forgot');
-    if (a === 'resend-mail' && email) { const {error} = await sb.auth.resend({type:'signup', email, options:{emailRedirectTo:HOME}}); view('sent', error ? friendly(error) : 'Te enviamos otro correo a ' + email + '.'); }
+    if (a === 'resend-mail' && email) { const {error} = lastMail === 'reset' ? await sb.auth.resetPasswordForEmail(email, {redirectTo:HOME + '?reset=1'}) : await sb.auth.resend({type:'signup', email, options:{emailRedirectTo:HOME}}); view('sent', error ? friendly(error) : 'Te enviamos otro correo a ' + email + '.'); }
     if (a === 'resend') sendCode();
   });
   box.addEventListener('submit', async e => {
@@ -476,10 +483,10 @@
       const {data, error} = await sb.auth.signUp({email, password:pw, options:{emailRedirectTo:HOME}});
       if (error) return view('signup', friendly(error));
       if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return view('login', 'Ese correo ya tiene una cuenta. Entra con tu contraseña.');
-      if (!data || !data.session) view('sent', 'Te enviamos un correo a ' + email + '. Abre el enlace para activar tu cuenta y vuelve a entrar.'); }
+      if (!data || !data.session) { lastMail = 'signup'; } if (!data || !data.session) view('sent', 'Te enviamos un correo a ' + email + '. Abre el enlace para activar tu cuenta y vuelve a entrar.'); }
     if (f.dataset.l === 'sendreset') { email = f.email.value.trim().toLowerCase(); view('wait', 'Enviando enlace…');
       const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:HOME + '?reset=1'});
-      if (error) view('forgot', friendly(error)); else view('sent', 'Si ' + email + ' tiene una cuenta, te llegará un enlace para crear una contraseña nueva.'); }
+      if (error) view('forgot', friendly(error)); else { lastMail = 'reset'; view('sent', 'Si ' + email + ' tiene una cuenta, te llegará un enlace para crear una contraseña nueva.'); } }
     if (f.dataset.l === 'setpass') { const bad = pwOk(); if (bad) return view('newpass', bad); view('wait', 'Guardando…');
       const {error} = await sb.auth.updateUser({password:f.pw.value});
       if (error) return view('newpass', friendly(error));
@@ -498,7 +505,7 @@
     const ident = (s.user.app_metadata && s.user.app_metadata.provider) || '';
     window.SERAFINE_ACCOUNT = ident === 'google' ? 'tu cuenta de Google' : ident === 'phone' ? 'tu número de teléfono' : s.user.email ? s.user.email : 'tu cuenta';
     window.SERAFINE_PASSWORD = ident === 'email' ? async pw => { const {error} = await sb.auth.updateUser({password:pw}); return error ? friendly(error) : ''; } : null;
-    window.SERAFINE_SIGNOUT_ALL = async () => { selfOut = true; await dropPush(); try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
+    window.SERAFINE_SIGNOUT_ALL = async () => { selfOut = true; await dropPush(); try { await sb.from('push_tokens').delete().eq('user_id', uid()); } catch (e) {} try { await sb.auth.signOut({scope:'global'}); } catch (e) {} location.replace(location.pathname); };
     box.hidden = true; box.innerHTML = '';
     resolveReady();
     resumePush();
@@ -512,5 +519,5 @@
     if (s) onSession(s);
   });
   sb.auth.getSession().then(({data}) => { let sw = ''; try { if (sessionStorage.getItem('serafine-switched')) { sessionStorage.removeItem('serafine-switched'); sw = 'Se cerró la sesión o se entró con otra cuenta en otra pestaña. Entra de nuevo con tu cuenta.'; } } catch (e) {}
-    if (data && data.session) onSession(data.session); else if (!cur || cur === 'prov') view('start', sw || undefined); });
+    if (data && data.session) onSession(data.session); else if (!cur || cur === 'prov') view('start', sw || linkErr || undefined); });
 })();
