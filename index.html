@@ -438,7 +438,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .conv .dot{width:9px;height:9px;border-radius:50%;background:var(--rose);flex:none}
 .chat{display:flex;flex-direction:column;min-height:0}
 .chat header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.chat header div{flex:1;line-height:1.3}.chat header small{display:block;color:var(--mute);font-size:13px}
+.chat header div{flex:1;line-height:1.3;min-width:0}.chat header div b,.chat header div>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat header small{display:block;color:var(--mute);font-size:13px}
 .msgs{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:8px}
 .bub{max-width:min(78%,460px);padding:10px 14px;border-radius:20px;background:var(--soft);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
 .bub.me{align-self:flex-end;background:var(--rosek);color:#fff;border-bottom-right-radius:6px}
@@ -1007,6 +1007,7 @@ img,video,canvas,.av,.media,.imgview{-webkit-touch-callout:none;-webkit-user-sel
 img{pointer-events:none}
 
 /* ===== Ronda 1 · diseño ===== */
+.dmfail{color:#ffe0e8;font-weight:800}.bub:not(.me) .dmfail{color:var(--warn)}
 .dmsend{display:inline-flex;align-items:center;justify-content:center;gap:6px}.dmsend svg.i{width:20px;height:20px}
 @media (min-width:721px){.dmsend svg.i{display:none}}
 .reel .tag{color:#ffc2d6}
@@ -1130,14 +1131,14 @@ video.camv,#camv,.cam video{object-fit:cover}
   <symbol id="i-ver" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12.00 3.00 L14.88 8.74 L21.23 9.70 L16.66 14.21 L17.70 20.55 L12.00 17.60 L6.30 20.55 L7.34 14.21 L2.77 9.70 L9.12 8.74Z"/><path d="m9.3 13.1 1.9 1.9 3.7-3.9" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4l1.5 3L19 8.5 15.5 10 14 13l-1.5-3L9 8.5 12.5 7z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8c0-.4.4-.8.8-.8h3.4c.4 0 .8.4.8.8V7M6.5 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.8c.9 0 1.6-.7 1.7-1.6L17.5 7M10 11v6M14 11v6"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='a262e4fd'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='04ac556d'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=a262e4fd"></script>
-<script src="auth.js?v=a262e4fd"></script>
+<script src="config.js?v=04ac556d"></script>
+<script src="auth.js?v=04ac556d"></script>
 <script>
 {
 /* =========================================================
@@ -1464,14 +1465,17 @@ const myActiveStories = () => LIVE ? Object.entries(myStItems()).filter(([,x]) =
 const myStoryList = () => { const fr = myActiveStories(); return fr.length ? [{u:'yo', fr, ts:fr[fr.length-1].ts}] : []; };
 const DEMO_STORY_PHOTOS = {'lunaferrer':'img/cielo-2.jpg', 'mateo_v':'img/cafe-historia.jpg', 'valeria.mar':'img/valeria-playa.jpg', 'camila.qz':'img/camila-lino.jpg', 'diego.rx':'img/diego-gym.jpg', 'andres.cmp':'img/andres-calle.jpg'};
 const STORIES = () => (LIVE ? liveStories() : USERS.filter(u => u.id !== 'yo' && !u.brand && !S.blocked.has(u.id)).map((u, i) => ({u:u.id, fr:[200+i*13, 207+i*13, 211+i*13].slice(0, 1+i%3).map(s => ({s})).concat(DEMO_STORY_PHOTOS[u.id] ? [{img:DEMO_STORY_PHOTOS[u.id]}] : []), ts:NOW-(i+1)*1.7*H})))
-  .sort((a,b) => S.seen.has(a.u) - S.seen.has(b.u));
+  .sort((a,b) => stSeen(a) - stSeen(b));
+/* «visto» por historia: si alguien sube una nueva, su círculo vuelve a brillar */
+const stLast = s => s.ts || Math.max(0, ...s.fr.map(f => +f.ts || 0));
+const stSeen = s => LIVE ? ((S.seenAt || {})[s.u] || 0) >= stLast(s) : S.seen.has(s.u);
 
 const VIEWS = {
   inicio(){
     const list = STORIES(), mine = myActiveStories();
     const st = (mine.length ? `<button class="st" data-act="mystory">${av(ME(),62,false)}<span>Tu historia</span></button>`
                             : `<button class="st" data-act="newstory">${av(ME(),62,true)}<span class="add">+</span><span>Tu historia</span></button>`) + dirStoryBubbles() +
-      list.map((s, i) => { const u = U(s.u); return `<button class="st${s.fr.some(f => f.close) ? ' cf' : ''}" data-act="story" data-i="${i}">${av(u,62,S.seen.has(s.u))}<span>${esc(u.h)}</span></button>`; }).join('');
+      list.map((s, i) => { const u = U(s.u); return `<button class="st${s.fr.some(f => f.close) ? ' cf' : ''}" data-act="story" data-i="${i}">${av(u,62,stSeen(s))}<span>${esc(u.h)}</span></button>`; }).join('');
     const base = S.posts.filter(p => p.type === 'post' && visible(p));
     const feed = S.feed === 'para' ? base.filter(algoOk).map(p => [algoScore(p), p]).sort((a, b) => b[0] - a[0]).map(x => x[1])
       : base.filter(p => S.fol.has(p.u) || p.u === 'yo').sort((a,b) => b.ts - a.ts);
@@ -1519,18 +1523,18 @@ const VIEWS = {
     const rp = S.dmReply && c && S.dmReply.conv === (c.conv || c.u) ? S.dmReply : null;
     return `<div class="dm ${c?'open':''}">
       <div class="list"><h1>Mensajes</h1>
-        <div class="seg">${tabs.map(([k, n, x]) => `<button class="${S.box===k?'on':''}" data-act="box" data-b="${k}">${n}${x ? ' ('+x+')' : ''}</button>`).join('')}</div>
+        <div class="seg">${tabs.map(([k, n, x]) => `<button class="${S.box===k?'on':''}" aria-pressed="${S.box===k}" data-act="box" data-b="${k}">${n}${x ? ' ('+x+')' : ''}</button>`).join('')}</div>
         ${list.length ? list.map(x => { const lu = U(x.u), last = x.m[x.m.length-1];
           return `<button class="conv ${S.chat===x.i?'on':''} ${x.read?'':'unread'}" data-act="chat" data-i="${x.i}">${av(lu,50)}<div><b>${esc(lu.h)}</b> ${ver(lu)}<small>${typ(x) ? 'escribiendo…' : (last.me?'Tú: ':'') + esc(prev(last)) + ' · ' + ago(last.ts).replace('hace ','')}</small></div>${x.read?'':'<span class="dot"></span>'}</button>`; }).join('') : `<p class="empty">${S.box === 'solicitudes' ? 'No tienes solicitudes de mensajes.' : 'No hay conversaciones aquí.'}</p>`}
         <p class="note" style="padding:12px 10px">${S.box === 'solicitudes' ? 'Aquí llegan los mensajes de personas que no sigues. Nadie sabe que los viste hasta que respondes.' : 'Las propuestas de marcas llegan a su propia bandeja para que no se pierdan entre mensajes de amigos.'}</p>
       </div>
       <div class="chat">${c ? `<header><button class="dots3" data-act="unchat" aria-label="Volver">${ic('l')}</button>${av(u,40)}<div>${uname(u)} ${ver(u)}<small>${typ(c) ? 'escribiendo…' : esc(u.cat)}</small></div><button class="dots3" data-act="umenu" data-u="${c.u}" aria-label="Opciones">${ic('more')}</button></header>
         ${c.box === 'solicitudes' ? `<div class="reqbox"><b>${esc(u.n)}</b> quiere enviarte un mensaje. Aún no sigues a esta cuenta.<div><button class="btn sm" data-act="dmacc">Aceptar</button><button class="btn sm line" data-act="dmhide">Eliminar</button><button class="btn sm ghost" data-act="block" data-u="${c.u}" style="color:var(--warn)">Bloquear</button></div></div>` : ''}
-        <div class="msgs" id="msgs">${body}</div>
+        <div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="Mensajes">${body}</div>
         ${c.box === 'marcas' ? `<div class="quick"><button class="btn sm ghost" data-act="qr" data-t="¡Gracias por escribir! Te comparto mi media kit.">Enviar media kit</button><button class="btn sm ghost" data-act="qr" data-t="¿Podrían compartirme el brief y el presupuesto?">Pedir brief</button></div>` : ''}
         ${rp ? `<div class="replybar"><div>Respondiendo a <b>${rp.me ? 'ti' : esc(u.h)}</b>: ${esc(rp.t || '📷 Foto')}</div><button class="dots3" data-act="dmnoreply" aria-label="Cancelar respuesta">${ic('x')}</button></div>` : ''}
-        <form id="dmf">${REC ? `<button type="button" class="ibtn" data-act="dmrecx" aria-label="Cancelar grabación">${ic('x')}</button><div class="recbar"><i></i>Grabando <span id="rect">0:00</span></div><button type="button" class="btn" data-act="dmrec">Enviar</button>`
-          : `<label class="ibtn" title="Enviar foto" aria-label="Enviar foto">${ic('img')}<input type="file" accept="image/*" id="dmphoto" hidden></label><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button type="button" class="ibtn" data-act="dmrec" title="Grabar nota de voz" aria-label="Grabar nota de voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn dmsend" aria-label="Enviar">${ic('send')}<span>Enviar</span></button>`}</form>`
+        <form id="dmf">${REC && REC.conv && REC.conv.u === c.u ? `<button type="button" class="ibtn" data-act="dmrecx" aria-label="Cancelar grabación">${ic('x')}</button><div class="recbar"><i></i>Grabando <span id="rect">0:00</span></div><button type="button" class="btn" data-act="dmrec">Enviar</button>`
+          : `<button type="button" class="ibtn" data-act="dmpick" title="Enviar foto" aria-label="Enviar foto">${ic('img')}</button><input type="file" accept="image/*" id="dmphoto" hidden><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button type="button" class="ibtn" data-act="dmrec" title="Grabar nota de voz" aria-label="Grabar nota de voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn dmsend" aria-label="Enviar">${ic('send')}<span>Enviar</span></button>`}</form>`
         : `<div class="blank"><div>${ic('chat')}<p>Elige una conversación para empezar.</p></div></div>`}</div></div>`;
   },
   crear(){
@@ -1926,7 +1930,8 @@ function render(){
   if (reelIO) reelIO.disconnect();
   if (v === 'reels') { reelIO = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('vis', e.isIntersecting); const vd = e.target.querySelector('video'); if (!vd) return; vd.muted = S.muted; e.isIntersecting ? vd.play().catch(() => {}) : vd.pause(); }), {threshold:.6});
     document.querySelectorAll('.reel').forEach(r => reelIO.observe(r)); }
-  const ms = $('#msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
+  const ms = $('#msgs'); if (ms) { const key = (curChat() || {}).u; if (DMSCROLL || key !== DMKEY || DMNEAR) ms.scrollTop = ms.scrollHeight; else ms.scrollTop = DMTOP; DMSCROLL = false; DMKEY = key;
+    ms.onscroll = () => { DMTOP = ms.scrollTop; DMNEAR = ms.scrollHeight - ms.scrollTop - ms.clientHeight < 80; }; DMNEAR = ms.scrollHeight - ms.scrollTop - ms.clientHeight < 80; DMTOP = ms.scrollTop; }
   observeViews(); observeMore(); profileMusic();
   if (v === 'crear' && S.draft.type === 'post') frameSource(S.draft.m[0]).then(src => presetThumbs(src, '#view img', 72)).catch(() => {});
 }
@@ -1935,7 +1940,14 @@ const refreshPost = id => { const p = P(id); if (!p) return; if (p.type === 'ree
 /* =========================================================
    8. CAPAS: publicación, historias, menús, formularios
    ========================================================= */
-let ST = null, timer = null;
+let STDEL = null, ST = null, timer = null, STP = false, STLEFT = 0, STT0 = 0, STHOLD = null, STHELD = 0;
+function storyTimer(ms){ clearTimeout(timer); STLEFT = ms; STT0 = Date.now(); timer = setTimeout(nextStory, ms); }
+function storyPause(on){ const el = ov.querySelector('.story'); if (!ST || !el || el.dataset.poll) return;
+  if (on && !STP) { clearTimeout(timer); STLEFT = Math.max(300, STLEFT - (Date.now() - STT0)); STP = true; el.classList.add('paused'); }
+  else if (!on && STP) { STP = false; el.classList.remove('paused'); storyTimer(STLEFT); } }
+document.addEventListener('pointerdown', e => { if (!ST || !e.target.closest || !e.target.closest('#overlay .story') || e.target.closest('button:not(.tap),a,input,textarea,select,.sbar,.poll,.pollq')) return; clearTimeout(STHOLD); STHOLD = setTimeout(() => { storyPause(true); STHELD = Date.now(); }, 220); });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { clearTimeout(STHOLD); if (STHELD) { storyPause(false); STHELD = -Date.now(); } }));
+document.addEventListener('visibilitychange', () => { if (ST && document.visibilityState === 'hidden') storyPause(true); });
 const ov = $('#overlay');
 let ovFrom = null, ovTok = 0, onDead = false, deadHash = '';
 // Atrás cierra la ventana abierta. Al cerrarla con un botón, su paso en el historial queda marcado y Atrás lo salta.
@@ -1965,7 +1977,7 @@ const openPost = id => openOv(`<div class="modal"><button class="x" data-act="cl
 const sheet = items => openOv(`<div class="sheet" role="menu">${items.map(([t,a,extra,cls]) => `<button role="menuitem" class="${cls||''}" data-act="${a}" ${extra||''}>${t}</button>`).join('')}<button role="menuitem" data-act="close">Cancelar</button></div>`);
 
 function storyHtml(u, bg, k, n, when, extra=''){
-  return `<div class="story">${bg}<div class="shade"></div>
+  return `<div class="story" role="group" aria-roledescription="historia" aria-label="Historia de @${esc(u.h)}, ${k + 1} de ${n}">${bg}<div class="shade"></div>
     <div class="bars">${Array.from({length:n}, (_, j) => `<i class="${j < k ? 'done' : j === k ? 'run' : ''}"><b></b></i>`).join('')}</div>
     <div class="ph">${av(u,36)}<div class="who"><b>${esc(u.h)}</b> ${ver(u)}<small>${when}</small></div>${extra.includes('data-cf') ? '<span class="cfpill">★ Mejores amigos</span>' : ''}</div>
     <button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>
@@ -2011,7 +2023,8 @@ function hlCandidates(){
 }
 const hlStore = x => LIVE ? {m:{s:x.s || 1, ...(x.a ? {a:x.a} : {})}, txt:String(x.txt || '').slice(0, 80), ts:+x.ts || Date.now(), ...(x.ai ? {ai:1} : {})} : {img:x.img || null, s:x.s || 1, txt:String(x.txt || '').slice(0, 80), ts:x.ts || Date.now(), ai:!!x.ai};
 function hlEditor(i){
-  const hs = hlsOf('yo'), h = i == null ? null : hs[i]; HLPICK = hlCandidates();
+  const hs = hlsOf('yo'), h = i == null ? null : hs[i];
+  { const seen = new Set(), out = []; [...(h ? h.items.map(hlFrame) : []), ...hlCandidates()].forEach(x => { const k = (x.a || x.img || 's' + x.s) + '|' + x.ts; if (seen.has(k)) return; seen.add(k); out.push(x); }); HLPICK = out.slice(0, 80); }
   const inH = new Set((h ? h.items : []).map(x => { const f = hlFrame(x); return (f.a || f.img || 's' + f.s) + '|' + f.ts; }));
   const fecha = ts => new Date(ts).toLocaleDateString('es', {day:'numeric', month:'short'});
   openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><form class="in hlform" id="hlf" data-i="${i == null ? '' : i}" novalidate>
@@ -2028,20 +2041,23 @@ function hlAddTo(x){
   HLPICK = [x];
 }
 function hlOpen(id, i){ const h = hlsOf(id)[i]; if (!h) return; ST = {list:[{u:idOf(id), fr:h.items.map(hlFrame)}], i:0, k:0, mine:idOf(id) === 'yo', hlx:{i, t:h.t}}; showStory(); }
-function openStories(list, i, mine){ if (!list.length) return; ST = {list, i, k:0, mine:!!mine}; showStory(); }
+function openStories(list, i, mine){ if (!list.length) return; const s = list[i], at = LIVE && !mine && s ? ((S.seenAt || {})[s.u] || 0) : 0, k0 = at && s ? s.fr.findIndex(f => (+f.ts || 0) > at) : 0;
+  ST = {list, i, k:Math.max(0, k0), mine:!!mine}; showStory(); }
 function showStory(){
   clearTimeout(timer);
   const s = ST.list[ST.i]; if (!s) return closeOv();
   const fr = s.fr[ST.k]; if (!fr) return closeOv();
-  if (!ST.mine && !ST.hlx && !S.seen.has(s.u)) { S.seen.add(s.u); save(); }
+  if (!ST.mine && !ST.hlx && LIVE && (+fr.ts || 0) > ((S.seenAt || {})[s.u] || 0)) { (S.seenAt = S.seenAt || {})[s.u] = +fr.ts; S.seen.add(s.u); savePrivate(); }
+  else if (!ST.mine && !ST.hlx && !S.seen.has(s.u)) { S.seen.add(s.u); save(); }
   if (LIVE && !ST.mine && !ST.hlx && fr.sid && !((MY.acts.sv || {})[fr.sid])) { const sv = Object.fromEntries(Object.entries(MY.acts.sv || {}).filter(([, t]) => Date.now() - t < 2*24*H)); sv[fr.sid] = Date.now(); MY.acts.sv = sv; putMy('acts'); }
   const reacted = LIVE ? !!((MY.acts.sr || {})[fr.sid]) : !!((S.sr || {})[fr.sid || 'd']);
-  const nViews = ST.mine ? (LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid]).length : 6) : 0;
+  const nViews = ST.mine ? (LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid] && !S.blocked.has(idOf(u))).length : 6) : 0;
   const lbtn = ST.mine && (fr.loc || fr.locHid) ? `<button data-act="slocsw">${PIN} ${fr.loc ? 'Ocultar ubicación' : 'Mostrar ubicación'}</button>` : '';
   const bar = ST.hlx ? (ST.mine ? `<div class="sbar"><button data-act="hledit" data-i="${ST.hlx.i}">${ic('edit')} Editar destacada</button><button data-act="hlrm">Quitar esta historia</button></div>` : '')
-    : ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button>${fr.close ? '' : `<button data-act="hladd">★ Destacar</button>`}${lbtn}</div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
+    : ST.mine ? `<div class="sbar"><button data-act="sviews">${ic('user')} Visto por ${nViews}</button>${fr.close ? '' : `<button data-act="hladd">★ Destacar</button>`}${lbtn}<button data-act="stdel" aria-label="Eliminar historia">${ic('trash')}</button></div>` : `<div class="sbar"><button class="${reacted ? 'on' : ''}" data-act="sreact" aria-label="Reaccionar con un corazón">${ic('heart')}</button></div>`;
   openOv(storyHtml(U(s.u), frameBg(fr), ST.k, s.fr.length, ST.hlx ? esc(ST.hlx.t) + ' · ' + ago(fr.ts || s.ts) : ago(fr.ts || s.ts), (fr.close ? '<i data-cf hidden></i>' : '') + (fr.ai ? '<span class="st-ai">✦ Hecho con IA</span>' : '') + (fr.txt ? `<div class="stxt">${esc(fr.txt)}</div>` : '') + locSticker(fr.loc || (ST.mine ? fr.locHid : null), !fr.loc) + pollHtml(fr) + bar));
-  if (fr.poll && !pollState(fr).v && !ST.mine) ov.querySelector('.story').classList.add('paused'); else timer = setTimeout(nextStory, 5000);
+  STP = false; const sv = ov.querySelector('.story'); sv.tabIndex = -1; sv.focus({preventScroll:true});
+  if (fr.poll && !pollState(fr).v && !ST.mine) { sv.classList.add('paused'); sv.dataset.poll = 1; } else storyTimer(5000);
 }
 function nextStory(){
   const s = ST.list[ST.i];
@@ -2213,11 +2229,11 @@ document.addEventListener('click', e => {
       if (LIVE) { const X = MY.acts.sr || (MY.acts.sr = {}); if (on) X[fr.sid] = Date.now(); else delete X[fr.sid]; putMy('acts'); rebuild(true); } else S.sr[fr.sid || 'd'] = on;
       b.classList.toggle('on', on); toast(on ? 'Reacción enviada' : 'Reacción quitada'); break; }
     case 'sviews': { const fr = curFrame(); if (!fr) break; clearTimeout(timer);
-      const ids = LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid]).map(([u]) => idOf(u)) : Object.keys(S.users).filter(x => x !== 'yo' && !U(x).brand).slice(0, 6);
+      const ids = LIVE ? Object.entries(LV.acts).filter(([u, x]) => u !== MEID && x && x.sv && x.sv[fr.sid] && !S.blocked.has(idOf(u))).map(([u]) => idOf(u)) : Object.keys(S.users).filter(x => x !== 'yo' && !U(x).brand).slice(0, 6);
       const re = id => LIVE ? !!((LV.acts[uidOf(id)] || {}).sr || {})[fr.sid] : id === 'valeria.mar';
       peopleList('Visto por', ids.filter(x => S.users[x]), LIVE ? '' : 'Muestra de ejemplo.', re); break; }
     case 'sendto': sendTo(id); break;
-    case 'sendpost': if (LIVE && DMON()) { const pp = P(id); dmSend(uid, 'Te compartí una publicación de @' + U(pp.u).h + ': «' + pp.cap.slice(0, 60) + '»', true); b.textContent = 'Enviado'; b.disabled = true; break; }
+    case 'sendpost': if (LIVE && DMON()) { const pp = P(id); dmSend(uid, 'Te compartí una publicación de @' + U(pp.u).h + ': https://serafinesocial.com/#p/' + pp.id, true); b.textContent = 'Enviado'; b.disabled = true; break; }
       { const c = S.convos.find(x => x.u === uid); c.m.push({me:true, t:'Te compartí una publicación de @'+U(P(id).u).h+': «'+P(id).cap.slice(0,60)+'»', ts:Date.now()}); save(); b.textContent = 'Enviado'; b.disabled = true; break; }
     case 'copylink': case 'share': { const base = location.href.split('#')[0], p = id && P(id), u = uid ? U(uid) : null;
       const link = p ? base + '#p/' + encodeURIComponent(p.id) : u && u.h ? base + '#u/' + encodeURIComponent(u.h) : base + '#inicio';
@@ -2239,8 +2255,8 @@ document.addEventListener('click', e => {
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
     case 'report': report(id, uid); break;
-    case 'block': S.blocked.add(uid); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; (MY.acts.frej = MY.acts.frej || {})[k] = Date.now(); if (MY.acts.fapp) delete MY.acts.fapp[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
-    case 'unblock': S.blocked.delete(uid); save(); render(); toast('Desbloqueaste a ' + U(uid).h); break;
+    case 'block': if (Array.isArray(S.set.close) && S.set.close.includes(uid)) { S.set.close = S.set.close.filter(x => x !== uid); if (LIVE) closeSync(true).catch(() => {}); } S.blocked.add(uid); (S.blk = S.blk || {})[uid] = Date.now(); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; (MY.acts.frej = MY.acts.frej || {})[k] = Date.now(); if (MY.acts.fapp) delete MY.acts.fapp[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
+    case 'unblock': S.blocked.delete(uid); (S.blk = S.blk || {})[uid] = -Date.now(); save(); render(); toast('Desbloqueaste a ' + U(uid).h); break;
     case 'unhide': S.hidden.clear(); save(); render(); break;
     case 'story': openStories(STORIES(), +b.dataset.i); break;
     case 'mystory': openStories(myStoryList(), 0, true); break;
@@ -2263,8 +2279,14 @@ document.addEventListener('click', e => {
       hlSave(hs); closeOv(); toast('Añadida a tus destacadas ★'); break; }
     case 'hlrm': { const i = ST && ST.hlx ? ST.hlx.i : -1, hs = clone(hlsOf('yo')), h = hs[i]; if (!h) break; h.items.splice(ST.k, 1); hlSave(hs); closeOv(); toast(h.items.length ? 'Historia quitada de la destacada' : 'La destacada quedó vacía y se borró'); break; }
     case 'hldel': { const i = +b.dataset.i, hs = clone(hlsOf('yo')), h = hs[i]; if (!h) break; hs.splice(i, 1); hlSave(hs); closeOv(); toast('Destacada «' + h.t + '» borrada', () => { const again = clone(hlsOf('yo')); again.splice(i, 0, h); hlSave(again); render(); }); break; }
-    case 'snext': nextStory(); break;
-    case 'sprev': prevStory(); break;
+    case 'stdel': { const fr = curFrame(); if (!fr) break; clearTimeout(timer); STDEL = fr; sheet([['Eliminar esta historia', 'stdelgo', '', 'danger']]); break; }
+    case 'stdelgo': { const fr = STDEL; STDEL = null; if (!fr) break;
+      if (LIVE) { ['stories', 'cstories'].forEach(coll => { const it = (MY[coll] || {}).items || {}; if (fr.sid && it[fr.sid]) { delete it[fr.sid]; putMy(coll); } });
+        const keep = JSON.stringify([hlsOf('yo'), S.archS || []]); if (fr.a && AST && !keep.includes(fr.a)) AST.delete(fr.a).catch(() => {}); rebuild(true); }
+      else { S.myStories = S.myStories.filter(x => x.ts !== fr.ts); save(); }
+      ST = null; closeOv(); render(); toast('Historia eliminada'); break; }
+    case 'snext': if (STHELD < 0 && Date.now() + STHELD < 400) { STHELD = 0; break; } STHELD = 0; nextStory(); break;
+    case 'sprev': if (STHELD < 0 && Date.now() + STHELD < 400) { STHELD = 0; break; } STHELD = 0; prevStory(); break;
     case 'vote': { const fr = curFrame(); if (!fr || !fr.poll) break;
       if (LIVE) { (MY.acts.votes || (MY.acts.votes = {}))[fr.sid] = b.dataset.o; putMy('acts'); rebuild(true); } else { fr.poll.v = b.dataset.o; fr.poll['v'+b.dataset.o]++; save(); }
       showStory(); clearTimeout(timer); timer = setTimeout(nextStory, 2500); break; }
@@ -2319,12 +2341,13 @@ document.addEventListener('click', e => {
     case 'modstaff': { const k = uidOf(uid), on = !U(uid).staff; modWrite(m => { m.staff = m.staff || {}; if (on) m.staff[k] = {ts:Date.now(), by:MEID}; else delete m.staff[k]; }); hideOv(); toast(on ? '@' + U(uid).h + ' ahora es staff de Serafine' : 'Distinción de staff retirada'); break; }
     case 'pfrm': setPhoto(b.dataset.k === 'av' ? 'av' : 'covA', null); toast(b.dataset.k === 'av' ? 'Foto de perfil quitada' : 'Portada quitada'); break;
     case 'colab': S.colab = b.dataset.v; save(); render(); toast('Propuesta ' + S.colab); break;
-    case 'box': S.box = b.dataset.b; S.chat = null; render(); break;
-    case 'chat': S.chat = +b.dataset.i; S.dmReply = null; S.convos[S.chat].read = true; if (LIVE && S.convos[S.chat].conv) { (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Date.now(); } if (DMON()) buildConvos(); save(); render(); break;
-    case 'unchat': S.chat = null; S.dmReply = null; render(); break;
+    case 'box': dmRecStop(false); S.box = b.dataset.b; S.chat = null; render(); break;
+    case 'chat': if (REC && REC.conv && S.convos[+b.dataset.i] && S.convos[+b.dataset.i].u !== REC.conv.u) dmRecStop(false); S.chat = +b.dataset.i; S.dmReply = null; S.convos[S.chat].read = true; if (LIVE && S.convos[S.chat].conv) { (S.dmRead = S.dmRead || {})[S.convos[S.chat].conv] = Math.max(Date.now(), S.convos[S.chat].lastIn || 0); } if (DMON()) buildConvos(); save(); render(); break;
+    case 'unchat': dmRecStop(false); S.chat = null; S.dmReply = null; render(); break;
     case 'dmmenu': { const m = dmMsg(b.dataset.k); if (!m) break; const mine = m.rx && m.rx.me;
-      openOv(`<div class="sheet" role="group" aria-label="Opciones del mensaje"><div class="rxbar">${RX.map(e => `<button class="${mine === e ? 'on' : ''}" data-act="dmrx" data-k="${esc(m.k)}" data-e="${e}" aria-label="Reaccionar ${e}">${e}</button>`).join('')}</div>
-        <button data-act="dmreply" data-k="${esc(m.k)}">Responder</button>${m.t ? `<button data-act="dmcopy" data-k="${esc(m.k)}">Copiar texto</button>` : ''}${m.me ? `<button class="danger" data-act="dmdel" data-k="${esc(m.k)}">Eliminar para todos</button>` : ''}<button data-act="close">Cancelar</button></div>`); break; }
+      const reqBox = (curChat() || {}).box === 'solicitudes';
+      openOv(`<div class="sheet" role="group" aria-label="Opciones del mensaje">${reqBox ? '<p class="muted" style="padding:6px 14px 0;font-size:13px">Acepta la solicitud para reaccionar o responder.</p>' : `<div class="rxbar">${RX.map(e => `<button class="${mine === e ? 'on' : ''}" data-act="dmrx" data-k="${esc(m.k)}" data-e="${e}" aria-label="Reaccionar ${e}">${e}</button>`).join('')}</div>
+        <button data-act="dmreply" data-k="${esc(m.k)}">Responder</button>`}${m.t ? `<button data-act="dmcopy" data-k="${esc(m.k)}">Copiar texto</button>` : ''}${m.me ? `<button class="danger" data-act="dmdel" data-k="${esc(m.k)}">Eliminar para todos</button>` : ''}<button data-act="close">Cancelar</button></div>`); break; }
     case 'dmrx': dmReact(b.dataset.k, b.dataset.e); break;
     case 'dmreply': { const c = curChat(), m = dmMsg(b.dataset.k); if (c && m) S.dmReply = {conv:c.conv || c.u, k:m.k, me:m.me, w:m.who || '', t:(m.v ? '🎤 Nota de voz' : m.t || '📷 Foto').slice(0, 80)}; hideOv(); render(); $('#dmf input[name=t]')?.focus(); break; }
     case 'dmnoreply': S.dmReply = null; render(); break;
@@ -2333,6 +2356,7 @@ document.addEventListener('click', e => {
     case 'dmimg': openOv(`<div style="position:relative"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button><img class="imgview" src="${esc(b.dataset.src)}" alt="Foto"></div>`); break;
     case 'dmrec': if (REC) dmRecStop(true); else dmRecStart(); break;
     case 'dmrecx': dmRecStop(false); break;
+    case 'dmpick': $('#dmphoto')?.click(); break;
     case 'dmacc': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); } c.box = 'principal'; S.box = 'principal'; if (DMON()) buildConvos(); save(); toast('Solicitud aceptada'); render(); break; }
     case 'dmhide': { const c = curChat(); if (!c) break; if (c.conv) { (S.set.dmHid = S.set.dmHid || {})[c.conv] = Date.now(); savePrivate(); } else S.convos.splice(S.chat, 1); S.chat = null; if (DMON()) buildConvos(); save(); toast('Solicitud eliminada'); render(); break; }
     case 'dm': if (LIVE && DMON()) { S.dmDraft = uid; buildConvos(); S.chat = S.convos.findIndex(c => c.u === uid); S.box = S.convos[S.chat].box; location.hash = 'mensajes'; break; }
@@ -2353,9 +2377,9 @@ document.addEventListener('click', e => {
     case 'legal': { const g = $('#gate').hidden; openOv(`<div class="modal"><div class="in"><p class="legal">${esc(LEGAL[b.dataset.k])}</p><button class="btn block" data-act="${g?'close':'legalok'}">Entendido</button></div></div>`); ov.style.zIndex = 75; break; }
     case 'legalok': hideOv(); ov.style.zIndex = ''; break;
     case 'logoutask': sheet([['Cerrar sesión', 'logoutgo', '', 'danger']]); break;
-    case 'logoutgo': hideOv(); if (LIVE && typeof window.SERAFINE_SIGNOUT === 'function') { savePrivateNow(); const wait = () => Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 30) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } else { S.reg = false; save(); showGate(); } break;
+    case 'logoutgo': hideOv(); if (LIVE && typeof window.SERAFINE_SIGNOUT === 'function') { let pdone = false; Promise.race([savePrivateNow(), new Promise(r => setTimeout(r, 2500))]).then(() => { pdone = true; }); const wait = () => !pdone || Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 40) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } else { S.reg = false; save(); showGate(); } break;
     case 'logout': S.reg = false; save(); showGate(); break;
-    case 'signout': if (typeof window.SERAFINE_SIGNOUT === 'function') { savePrivateNow(); const wait = () => Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 30) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } break;
+    case 'signout': if (typeof window.SERAFINE_SIGNOUT === 'function') { let pdone = false; Promise.race([savePrivateNow(), new Promise(r => setTimeout(r, 2500))]).then(() => { pdone = true; }); const wait = () => !pdone || Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 40) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } break;
     case 'delacct': sheet([['Eliminar mi cuenta y todo mi contenido para siempre','delacctok','','danger']]); break;
     case 'delacctok': hideOv(); toast('Eliminando tu cuenta…'); Promise.resolve(window.SERAFINE_DELETE && window.SERAFINE_DELETE()).catch(() => toast('No se pudo eliminar la cuenta. Inténtalo de nuevo.')); break;
     case 'reset': sheet([['Sí, borrar todo','resetok','','danger']]); break;
@@ -2569,11 +2593,13 @@ document.addEventListener('submit', e => {
 document.addEventListener('keydown', e => {
   if (ov.hidden) return;
   if (e.key === 'Escape') { if (!$('#gate').hidden) { hideOv(); ov.style.zIndex = ''; } else closeOv(); }
-  if (ST && e.key === 'ArrowRight') nextStory();
-  if (ST && e.key === 'ArrowLeft') prevStory();
+  const inForm = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !ov.querySelector('.story');
+  if (ST && !inForm && e.key === 'ArrowRight') nextStory();
+  if (ST && !inForm && e.key === 'ArrowLeft') prevStory();
+  if (ST && !inForm && e.key === ' ') { e.preventDefault(); storyPause(!STP); }
 });
 
-window.addEventListener('hashchange', () => { onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (REC && location.hash !== '#mensajes') dmRecStop(false); onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
 
 /* =========================================================
    11. MODO COMUNIDAD: datos compartidos y en tiempo real
@@ -2619,8 +2645,25 @@ const pendingMy = new Set();
 function putMy(k){ mutTick++; if (LIVE && !loaded.has(k)) { pendingMy.add(k); return; } dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k], k); }
 let PRIV_OK = false;
 let pvt = null;
-function savePrivateNow(){ if (pvt) { clearTimeout(pvt); pvt = 0; privPut(); } }
-const privPut = () => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}});
+function savePrivateNow(){ if (pvt) { clearTimeout(pvt); pvt = 0; return privPut(); } return PRIVQ; }
+/* el estado privado se comparte entre tus dispositivos: antes de guardar se lee lo que hay y se mezclan bloqueos, solicitudes aceptadas y leídos
+   (así un bloqueo hecho en el móvil no lo deshace el portátil) */
+let PRIVQ = Promise.resolve();
+const privPut = () => (PRIVQ = PRIVQ.catch(() => {}).then(async () => {
+  let d = {}; try { const sn = await DB.doc('data/users/' + MEID + '/state').get(); d = (sn && sn.exists && sn.data()) || {}; } catch (e) {}
+  const blk = {}; (d.blocked || []).forEach(u => { blk[u] = 1; }); Object.assign(blk, (d.blk && typeof d.blk === 'object') ? d.blk : {});
+  S.blk = S.blk || {}; S.blocked.forEach(u => { if (!(u in S.blk)) S.blk[u] = 1; });
+  Object.entries(S.blk).forEach(([u, t]) => { if (!(u in blk) || Math.abs(+t) >= Math.abs(+blk[u])) blk[u] = +t; });
+  S.blk = blk; const nb = new Set(Object.keys(blk).filter(u => blk[u] > 0)); const chg = nb.size !== S.blocked.size || [...nb].some(u => !S.blocked.has(u)); S.blocked = nb;
+  const rs = (d.set && typeof d.set === 'object') ? d.set : {};
+  S.set.dmOk = {...(rs.dmOk || {}), ...(S.set.dmOk || {})};
+  const hid = {...(rs.dmHid || {})}; Object.entries(S.set.dmHid || {}).forEach(([k, t]) => { hid[k] = Math.max(+hid[k] || 0, +t || 0); }); S.set.dmHid = hid;
+  const rd = {...((d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {})}; Object.entries(S.dmRead || {}).forEach(([k, t]) => { rd[k] = Math.max(+rd[k] || 0, +t || 0); }); S.dmRead = rd;
+  const sa = {...((d.seenAt && typeof d.seenAt === 'object') ? d.seenAt : {})}; Object.entries(S.seenAt || {}).forEach(([u, t]) => { sa[u] = Math.max(+sa[u] || 0, +t || 0); });
+  S.seenAt = Object.fromEntries(Object.entries(sa).filter(([, t]) => Date.now() - t < 48*H));
+  if (chg) { rebuild(); scheduleRender(); }
+  put('data/users/' + MEID + '/state', {seenAt:S.seenAt, archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], blk:S.blk, cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}});
+}));
 function savePrivate(){ if (LIVE && !PRIV_OK) return; clearTimeout(pvt); pvt = setTimeout(() => { pvt = 0; privPut(); }, 700); }
 function modWrite(fn){
   const apply = cur => { const m = clone(cur); fn(m); R.mod = m; put('mod/state', m); rebuild(); scheduleRender(); };
@@ -2721,11 +2764,11 @@ function bubble(c, m){
     + (m.a ? `<button type="button" class="dmimg" data-act="dmimg" data-src="${esc(mediaSrc(m.a))}" aria-label="Ver foto"><img src="${esc(mediaSrc(m.a))}" alt="Foto" loading="lazy"></button>` : '')
     + (m.v ? `<div class="vn"><audio controls preload="none" src="${esc(mediaSrc(m.v))}"></audio>${m.d ? `<small>${fmtDur(m.d)}</small>` : ''}</div>` : '')
     + (m.t ? `<span class="tx">${linkify(m.t)}</span>` : '');
-  return `<div class="bub ${m.me?'me':''} ${onlyImg?'bphoto':''} ${rx.length?'hasrx':''}" data-k="${esc(m.k)}">${inner}<small>${hhmm(m.ts)}</small>${rx.length ? `<span class="rxs">${rx.join('')}</span>` : ''}<button type="button" class="bm" data-act="dmmenu" data-k="${esc(m.k)}" aria-label="Opciones del mensaje">···</button></div>`;
+  return `<div class="bub ${m.me?'me':''} ${onlyImg?'bphoto':''} ${rx.length?'hasrx':''}" data-k="${esc(m.k)}">${inner}<small>${m.fail ? '<span class="dmfail">No enviado</span> · ' : ''}${hhmm(m.ts)}</small>${rx.length ? `<span class="rxs">${rx.join('')}</span>` : ''}<button type="button" class="bm" data-act="dmmenu" data-k="${esc(m.k)}" aria-label="Opciones del mensaje">···</button></div>`;
 }
 const curChat = () => S.chat !== null ? S.convos[S.chat] : null;
 const dmMsg = k => { const c = curChat(); return c && c.m.find(m => m.k === k); };
-function dmReact(k, e){ const c = curChat(), m = dmMsg(k); if (!c || !m || m.hint) return; const cur = m.rx && m.rx.me, val = cur === e ? null : e;
+function dmReact(k, e){ const c = curChat(), m = dmMsg(k); if (!c || !m || m.hint || c.box === 'solicitudes') return; const cur = m.rx && m.rx.me, val = cur === e ? null : e;
   m.rx = {...(m.rx || {}), me:val};
   if (LIVE && DMON()) window.SERAFINE_DM.react(uidOf(c.u), (m.who || (m.me ? MEID : uidOf(c.u))) + ':' + m.k, val).catch(() => toast('No se pudo reaccionar.'));
   else save();
@@ -2740,7 +2783,7 @@ function dmSendMsg(msg, c0){ const c = c0 || curChat(); if (!c) return;
   if (LIVE && DMON()) return dmSend(c.u, msg);
   c.m = c.m.filter(x => !x.hint); c.m.push({me:true, ...msg, r:rp ? {me:rp.me, t:rp.t} : null, ts:Date.now(), k:'d' + Date.now().toString(36)}); if (c.box === 'solicitudes') c.box = 'principal'; save(); render(); const i = $('#dmf input[name=t]'); if (i) i.focus(); }
 /* notas de voz (máximo 60 s; 30 s en la demo) */
-let REC = null;
+let REC = null, DMSCROLL = false, DMKEY = null, DMNEAR = true, DMTOP = 0;
 async function dmRecStart(){
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('Tu navegador no permite grabar audio.');
   let st; try { st = await navigator.mediaDevices.getUserMedia({audio:true}); } catch (e) { return toast('Permite el micrófono para grabar notas de voz.'); }
@@ -2773,10 +2816,10 @@ function buildConvos(){
         r:x.r && typeof x.r === 'object' && x.r.k ? {k:str(x.r.k, 40), me:x.r.w === MEID, w:str(x.r.w, 40), t:str(x.r.t, 80)} : null, ts:+x.ts || 0}); }); });
   const list = Object.entries(by).map(([conv, m]) => { const other = conv.split('_').find(x => x !== MEID), u = idOf(other);
     if (!S.users[u] || S.blocked.has(u)) return null; m.sort((a, b) => a.ts - b.ts);
-    const mm = meta[conv] || {rx:{}, seen:{}}; m.forEach(x => { x.rx = mm.rx[x.who + ':' + x.k] || null; });
+    const mm = meta[conv] || {rx:{}, seen:{}}; const ks = new Set(m.map(x => x.who + ':' + x.k)); m.forEach(x => { x.rx = mm.rx[x.who + ':' + x.k] || null; if (x.r && x.r.w && !ks.has(x.r.w + ':' + x.r.k) && m.length < 300) x.r.t = 'Mensaje eliminado'; });
     const hid = ((S.set.dmHid || {})[conv]) || 0; if (hid && m[m.length-1].ts <= hid) return null;
     const lastIn = Math.max(0, ...m.filter(x => !x.me).map(x => x.ts)), iSent = m.some(x => x.me);
-    const box = accType(U(u)) === 'marca' ? 'marcas' : (!iSent && !S.fol.has(u) && !((S.set.dmOk || {})[conv])) ? 'solicitudes' : 'principal';
+    const box = (!iSent && !S.fol.has(u) && !((S.set.dmOk || {})[conv])) ? 'solicitudes' : accType(U(u)) === 'marca' ? 'marcas' : 'principal';
     return {u, conv, box, m, read:lastIn <= ((S.dmRead || {})[conv] || 0), seen:mm.seen[other] || 0, mySeen:mm.seen[MEID] || 0, lastIn, typing:DMTYP[other] || 0}; }).filter(Boolean);
   if (S.dmDraft && !list.some(c => c.u === S.dmDraft) && S.users[S.dmDraft]) { const o = uidOf(S.dmDraft);
     list.push({u:S.dmDraft, conv:[MEID, o].sort().join('_'), box:accType(U(S.dmDraft)) === 'marca' ? 'marcas' : 'principal', m:[], read:true, seen:0, typing:DMTYP[o] || 0}); }
@@ -2784,18 +2827,22 @@ function buildConvos(){
   S.convos = list.map(c => c.m.length ? c : {...c, m:[{me:true, t:'Escribe tu primer mensaje 👇', ts:Date.now(), hint:true, k:'hint'}]});
   S.chat = cur ? Math.max(-1, S.convos.findIndex(c => c.u === cur)) : S.chat; if (S.chat === -1) S.chat = null;
   const oc = S.chat !== null ? S.convos[S.chat] : null;
-  if (oc && location.hash === '#mensajes' && document.visibilityState === 'visible') { oc.read = true; (S.dmRead = S.dmRead || {})[oc.conv] = Date.now();
-    if (oc.box !== 'solicitudes' && oc.lastIn && oc.lastIn > (oc.mySeen || 0) && SEENSENT[oc.conv] !== oc.lastIn) { SEENSENT[oc.conv] = oc.lastIn; window.SERAFINE_DM.seen(uidOf(oc.u)).catch(() => {}); } }
+  if (oc && location.hash === '#mensajes' && document.visibilityState === 'visible') { oc.read = true; (S.dmRead = S.dmRead || {})[oc.conv] = Math.max(Date.now(), oc.lastIn || 0);
+    if (oc.box !== 'solicitudes' && oc.lastIn && oc.lastIn > (oc.mySeen || 0) && SEENSENT[oc.conv] !== oc.lastIn) { SEENSENT[oc.conv] = oc.lastIn; window.SERAFINE_DM.seen(uidOf(oc.u), oc.lastIn).catch(() => {}); } }
 }
 const SEENSENT = {};
 function dmSend(uid, t, silent){
   const msg = typeof t === 'string' ? {t} : t;
   pushNotify(uidOf(uid), 'dm');
-  window.SERAFINE_DM.send(uidOf(uid), msg).then(() => { if (!silent) { const i = $('#dmf input[name=t]'); if (i) { i.value = ''; i.focus(); } } }, () => toast('No se pudo enviar el mensaje.'));
-  const c = S.convos.find(x => x.u === uid); if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, who:MEID, k:'tmp' + Date.now(), ...msg, r:msg.r ? {me:msg.r.me, t:msg.r.t, k:msg.r.k, w:msg.r.w} : null, ts:Date.now()}); if (c.box === 'solicitudes' && c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); c.box = 'principal'; } }
+  if (guardSuspDm()) return;
+  const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), c = S.convos.find(x => x.u === uid);
+  window.SERAFINE_DM.send(uidOf(uid), msg, k).catch(() => { const cc = S.convos.find(x => x.u === uid), mm = cc && cc.m.find(x => x.k === k); if (mm) mm.fail = 1;
+    toast('No se pudo enviar el mensaje. Revisa tu conexión.'); const i = $('#dmf input[name=t]'); if (!silent && i && !i.value && msg.t) i.value = msg.t; scheduleRender(); });
+  if (c) { c.m = c.m.filter(x => !x.hint); c.m.push({me:true, who:MEID, k, ...msg, r:msg.r ? {me:msg.r.me, t:msg.r.t, k:msg.r.k, w:msg.r.w} : null, ts:Date.now()}); if (c.box === 'solicitudes' && c.conv) { (S.set.dmOk = S.set.dmOk || {})[c.conv] = 1; savePrivate(); c.box = 'principal'; } }
   if (S.dmDraft === uid) S.dmDraft = null;
-  if (!silent) render();
+  if (!silent) { DMSCROLL = true; render(); $('#dmf input[name=t]')?.focus({preventScroll:true}); }
 }
+function guardSuspDm(){ if (!amSuspended()) return false; toast('Tu cuenta está suspendida: no puedes enviar mensajes. Puedes apelar desde Ajustes → Ayuda y soporte.'); return true; }
 function liveStories(){
   const out = [];
   Object.entries(LV.sts || {}).forEach(([u, d]) => { const id = idOf(u); if (u === MEID || !S.users[id] || S.blocked.has(id) || S.users[id].susp || !canView(id)) return;
@@ -2896,9 +2943,9 @@ function staffSection(){
 function modView(){
   if (!LIVE || !ADMIN) return `<div class="set"><h1>Moderación</h1><p class="lead">Esta sección es solo para quienes administran la comunidad.</p></div>`;
   const handled = R.mod.handled || {}, reps = [], tickets = [];
-  Object.entries(R.reports).forEach(([u, d]) => Object.entries((d && d.items) || {}).forEach(([rid, x]) => { const k = rid; if (!x || handled[k] || handled[u + ':' + rid]) return;
+  Object.entries(R.reports).forEach(([u, d]) => Object.entries((d && d.items) || {}).forEach(([rid, x]) => { const k = u + ':' + rid; if (!x || handled[k] || handled[rid]) return;
     if (x.sup) tickets.push({k, from:u, kind:str(x.k, 60), t:str(x.t, 1000), ts:+x.ts || 0});
-    else reps.push({k, p:x.p, u:x.u, r:str(x.r, 60), auto:!!x.auto, ts:+x.ts || 0}); }));
+    else { const self = x.u === u || (x.p && P(x.p) && uidOf(P(x.p).u) === u); reps.push({k, p:x.p, u:x.u, r:str(x.r, 60), auto:(u === 'sistema' && !!x.auto) || (!!(x.sf || x.auto) && !!self), ts:+x.ts || 0}); } }));
   reps.sort((a, b) => a.ts - b.ts); tickets.sort((a, b) => a.ts - b.ts);
   const late = [...reps, ...tickets].filter(x => Date.now() - x.ts > 24*H).length;
   const rej = R.mod.vrej || {}, vreq = Object.values(S.users).filter(u => u.vr && !u.ver && !(rej[u.uid] && rej[u.uid].ts >= u.vr.ts));
@@ -2963,14 +3010,36 @@ async function livePublish(d, when, tags, btn, review){
   rebuild(true); S.draft = newDraft(); afterPublish(d, when);
   function done(){ if (btn) { btn.disabled = false; btn.textContent = 'Compartir'; } }
 }
+/* destacadas antiguas: pasan del perfil público al documento de historias (que solo ve quien puede ver tu cuenta) */
+let HLMIG = false;
+function hlMigrate(){
+  if (HLMIG || !LIVE || !loaded.has('stories') || !loaded.has('profile') || !MY.profile || !Array.isArray(MY.profile.hl)) return; HLMIG = true;
+  if (!Array.isArray(MY.stories.hl)) MY.stories.hl = MY.profile.hl; putMy('stories');
+  const done = () => (wq['stories'] && (wq['stories'].busy || wq['stories'].next)) || dirty.has('stories');
+  let n = 0; const go = () => { if (done() && n++ < 100) return setTimeout(go, 300); if (dirty.has('stories')) { HLMIG = false; return; } delete MY.profile.hl; putMy('profile'); }; setTimeout(go, 300);
+}
+/* las historias de más de 24 h pasan solas a tu archivo (y dejan de estar publicadas) */
+function archiveExpired(){
+  if (!LIVE || !PRIV_OK) return;
+  const moves = []; ['stories', 'cstories'].forEach(coll => { if (!loaded.has(coll)) return; const it = (MY[coll] || {}).items || {};
+    const gone = Object.entries(it).filter(([, x]) => x && Date.now() - (+x.ts || 0) >= 24*H); if (gone.length) moves.push([coll, gone]); });
+  if (!moves.length) return;
+  const have = new Set((S.archS || []).map(a => a.sid));
+  moves.forEach(([coll, gone]) => { S.archS = [...(S.archS || []), ...gone.filter(([sid]) => !have.has(sid)).map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts, ...(x.ai ? {ai:1} : {}), ...(coll === 'cstories' ? {close:1} : {})}))]; });
+  S.archS = S.archS.sort((a, b) => b.ts - a.ts).slice(0, 80);
+  clearTimeout(pvt); pvt = 0;
+  privPut().then(() => { moves.forEach(([coll, gone]) => { gone.forEach(([sid]) => { delete MY[coll].items[sid]; }); putMy(coll); }); rebuild(); scheduleRender(); });
+}
+setInterval(() => { if (LIVE && document.visibilityState === 'visible') archiveExpired(); }, 10 * 60 * 1000);
 async function livePublishStory(s, btn, review){
   if (btn) { btn.disabled = true; btn.textContent = 'Subiendo…'; }
   let m = {s:s.s};
   if (s.img) { const a = await upload(await imgBlob(s.img)); if (!a) { if (btn) { btn.disabled = false; btn.textContent = 'Compartir historia'; } return; } m = {a}; }
+  if (s.close && !closeList().length) { if (btn) { btn.disabled = false; btn.textContent = 'Compartir historia'; } closeOpen(); return toast('Tu lista de mejores amigos está vacía: añade a alguien o quita «Solo mejores amigos».'); }
   const close = !!s.close && closeList().length > 0, coll = close ? 'cstories' : 'stories';
   if (close) { try { await closeSync(true); } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Compartir historia'; } return toast('No pudimos preparar tu lista de mejores amigos. Inténtalo otra vez.'); } }
   const gone = Object.entries(MY[coll].items || {}).filter(([, x]) => x && Date.now() - x.ts >= 24*H);
-  if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts, ...(coll === 'cstories' ? {close:1} : {})}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
+  if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts, ...(x.ai ? {ai:1} : {}), ...(coll === 'cstories' ? {close:1} : {})}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
   const items = Object.fromEntries(Object.entries(MY[coll].items || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H));
   const sid = uid36(), lt = String(s.loc || '').trim().slice(0, 60), lon = !!lt && (s.locOn ?? stLocDef());
   items[sid] = {m, ...(s.ai ? {ai:1} : {}), txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ...(lon ? {loc:lt} : {}), ts:Date.now()};
@@ -3024,7 +3093,7 @@ async function boot(){
   try {
     const snap = await Promise.race([DB.doc('data/users/' + MEID + '/state').get(), new Promise((_, rj) => setTimeout(() => rj(0), 8000))]);
     if (snap && snap.exists) { const d = snap.data() || {};
-      S.blocked = new Set(d.blocked || []); S.hidden = new Set(d.hidden || []); S.seen = new Set(d.seen || []); S.readAt = +d.readAt || 0; S.dmRead = (d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {};
+      S.seenAt = (d.seenAt && typeof d.seenAt === 'object') ? {...d.seenAt} : {}; S.blk = (d.blk && typeof d.blk === 'object') ? {...d.blk} : {}; S.blocked = new Set(d.blocked || []); S.hidden = new Set(d.hidden || []); S.seen = new Set(d.seen || []); S.readAt = +d.readAt || 0; S.dmRead = (d.dmRead && typeof d.dmRead === 'object') ? d.dmRead : {};
       S.archS = Array.isArray(d.archS) ? d.archS.slice(0, 80) : [];
       if (d.cols && typeof d.cols === 'object') S.cols = clone(d.cols); if (!S.cols.General) S.cols.General = [];
       if (d.set && typeof d.set === 'object') S.set = {...S.set, ...d.set, n:{...S.set.n, ...(d.set.n || {})}}; applyTheme(); }
@@ -3045,9 +3114,9 @@ async function boot(){
   keys.forEach(([col, key, my]) => DB.collection(col).onSnapshot(snap => {
     const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); }); R[key] = o;
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
-    if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); }
+    if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); if (my === 'stories' || my === 'cstories') { if (ready) hlMigrate(); archiveExpired(); } }
     if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || ''); else deepLink();
-      if (MY.profile && Array.isArray(MY.profile.hl)) { if (!Array.isArray(MY.stories.hl)) MY.stories.hl = MY.profile.hl; delete MY.profile.hl; putMy('stories'); putMy('profile'); }
+      hlMigrate();
       if (DMON()) { window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); if (window.SERAFINE_DM.onTyping) window.SERAFINE_DM.onTyping(onTyping); } return; }
     rebuild();
   }, err => { console.warn(col, err); if (key === 'profiles' && !ready) { clearTimeout(slow); bootScreen('No pudimos abrir la comunidad en este momento.', true); } }));
@@ -3673,7 +3742,7 @@ async function screenMedia(srcs, btn){
   }
   return {review:r.score >= SCAN_REVIEW, score:r.score, scanned:r.ok};
 }
-function autoFlag(p, r){ if (!LIVE) return; (MY.reports.items || (MY.reports.items = {}))[uid36()] = {p:p || null, u:p ? null : MEID, r, auto:1, ts:Date.now()}; putMy('reports'); }
+function autoFlag(p, r){ if (!LIVE) return; (MY.reports.items || (MY.reports.items = {}))[uid36()] = {p:p || null, u:p ? null : MEID, r, sf:1, ts:Date.now()}; putMy('reports'); }
 
 
 /* --- guardián de textos: primera revisión, al momento, en el dispositivo ---
@@ -4314,7 +4383,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && CAM) camCl
 
 /* ---------- preparar el directo ---------- */
 async function dirSetup(){
-  if (DIR.live) return dirShow();
+  if (DIR.live) return dirShow(); if (guardSusp()) return;
+  const tok = DIR.setupTok = {};
   openOv(`<div class="modal kw dir-setup"><div class="in"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>
     <div class="dir-prev" id="dirprevbox"><video id="dirprev" playsinline autoplay muted class="mirror"></video><span class="livepill soft">VISTA PREVIA</span><p class="dir-prev-msg">Pidiendo permiso para la cámara y el micrófono…</p></div>
     <div class="dir-fxwrap"><div class="dir-fxbox">${dirFxStrip()}</div></div>
@@ -4324,8 +4394,8 @@ async function dirSetup(){
     <button class="kw-btn">${ic('live')} Empezar directo</button></form></div></div>`);
   try {
     const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:720}}, audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
-    if (!$('#dirprev')) { st.getTracks().forEach(t => t.stop()); return; }
-    DIR.stream = st; DIR.facing = 'user'; DIR.camTrack = st.getVideoTracks()[0];
+    if (DIR.setupTok !== tok || !$('#dirprev')) { st.getTracks().forEach(t => t.stop()); return; }
+    dirStopStream(); DIR.stream = st; DIR.facing = 'user'; DIR.camTrack = st.getVideoTracks()[0];
     const v = $('#dirprev'); v.srcObject = st; v.play().catch(() => {}); const m = $('.dir-prev-msg'); if (m) m.remove();
     dirFxMount('#dirprevbox'); if (DIR.fxp) v.hidden = true;
   } catch (e) { const m = $('.dir-prev-msg'); if (m) m.textContent = 'No pudimos usar la cámara. Revisa los permisos de cámara y micrófono del navegador.'; }
@@ -4342,7 +4412,7 @@ function dirSetupSubmit(f){
 /* ---------- sala del directo (pantalla completa) ---------- */
 function dirRoomOpen(u, title, host){
   dirRoomClose();
-  const r = document.createElement('div'); r.id = 'dirroom'; r.className = 'dir-room' + (host ? ' host' : '');
+  const r = document.createElement('div'); r.id = 'dirroom'; r.className = 'dir-room' + (host ? ' host' : ''); r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', (host ? 'Tu directo' : 'Directo de @' + u.h) + ': ' + title);
   r.innerHTML = `<div class="dir-shell">
     <div class="dir-stage n1"><div class="dir-tile main"><video id="dirvid" playsinline autoplay></video>
       <div class="dir-ph">${av(u, 96)}<p>${host ? 'Encendiendo tu cámara…' : 'Conectando con el directo…'}</p></div></div></div>
@@ -4362,6 +4432,8 @@ function dirRoomOpen(u, title, host){
     ${host ? `<div class="dir-fxp" id="dirfxp" hidden><div class="dir-fxh"><b>${dirIco('fx')} Filtros y efectos</b><small>Todos te ven con lo que elijas</small></div><div class="dir-fxbox">${dirFxStrip()}</div></div>` : ''}
   </div>`;
   document.body.appendChild(r); document.body.style.overflow = 'hidden';
+  r.tabIndex = -1; r.addEventListener('keydown', e => { if (e.key === 'Escape' && !DIR.host && !document.querySelector('#overlay:not([hidden])')) { e.stopPropagation(); dirLeave(); } });
+  setTimeout(() => { if (!r.isConnected) return; const i = r.querySelector('form input'); (i && matchMedia('(hover:hover)').matches ? i : r).focus({preventScroll:true}); }, 60);
 }
 function dirRoomClose(){ const r = $('#dirroom'); if (r) r.remove(); if (ov.hidden) document.body.style.overflow = ''; }
 function dirShow(){ const r = $('#dirroom'); if (r) r.hidden = false; }
@@ -4383,7 +4455,10 @@ const DIRICO = {
 };
 const dirIco = (k, slash) => `<svg class="dic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${DIRICO[k]}${slash ? '<path class="sl" d="M4 3.6l16.4 16.8"/>' : ''}</svg>`;
 const dirInfo = () => { const me = ME(); return {n:me.n, h:me.h, hue:me.hue, av:me.av || null}; };
-const dirSafeInfo = m => ({n:String(m.n || '').slice(0, 40), h:String(m.h || '').slice(0, 30), hue:+m.hue || 0, av:typeof m.av === 'string' ? m.av : null});
+const dirFromId = f => LIVE ? idOf(f) : f;
+const dirSafeInfo = (m, from) => { const u = from && S.users[dirFromId(from)]; if (u) return {n:u.n, h:u.h, hue:u.hue || 0, av:u.av || null};
+  return LIVE && from ? null : {n:String(m.n || '').slice(0, 40), h:String(m.h || '').slice(0, 30), hue:+m.hue || 0, av:typeof m.av === 'string' && !/^data:/.test(m.av) ? m.av : null}; };
+const dirNo = id => S.blocked.has(dirFromId(id)) || (DIR.kicked && DIR.kicked.has(id));
 
 /* ---------- pantallas de invitados (hasta 5 + quien emite) ---------- */
 function dirTiles(){
@@ -4414,6 +4489,7 @@ function dirTiles(){
 
 /* ---------- emitir ---------- */
 function dirGoLive(title){
+  if (guardSusp()) return;
   Object.assign(DIR, {host:true, live:true, hostId:dirMe(), title, startTs:Date.now(), chat:[], peers:new Map(), vinfo:new Map(), reqs:new Map(), guests:new Map(), gsend:new Map(), invited:new Set()})
   /* el directo queda anotado en tu perfil (solo tú puedes escribirlo): así nadie puede hacerse pasar por ti en la lista de directos */
   ;if (LIVE && MY.profile) { MY.profile.live = {ts:DIR.startTs}; putMy('profile'); };
@@ -4431,7 +4507,7 @@ function dirGoLive(title){
 function dirAnnounce(){ if (!DIR.lobby) return; const me = ME();
   DIR.lobby.announce({live:true, uid:MEID, n:me.n, h:me.h, av:me.av || null, hue:me.hue, title:DIR.title, ts:DIR.startTs, viewers:DIR.peers.size, guests:DIR.guests ? DIR.guests.size : 0, inv:[...(DIR.invited || [])].slice(-20).map(u => dirInvKey(MEID, u))}); }
 function dirHostTick(){
-  dirAnnounce(); if (DIR.room) DIR.room.send({t:'stats', v:DIR.peers.size}); dirCount(DIR.peers.size);
+  dirAnnounce(); if (DIR.room) DIR.room.send({t:'stats', v:dirViewers()}); dirCount(dirViewers());
   const ban = ((R.mod || {}).liveban || {})[MEID]; if (ban && ban > DIR.startTs) { dirEnd(); toast('El equipo de Serafine terminó tu directo por no cumplir las normas.'); }
 }
 const dirIce = (pc, c) => { if (!c) return; if (pc._ready) pc.addIceCandidate(c).catch(() => {}); else (pc._q = pc._q || []).push(c); };
@@ -4439,14 +4515,17 @@ const dirFlush = pc => { pc._ready = true; (pc._q || []).forEach(c => pc.addIceC
 function dirOnHost(m, src){
   if (src === 'h' || (m.to && m.to !== DIR.hostId)) return;
   const g = DIR.guests.get(m.from);
-  if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from);
+  /* bloqueados y expulsados no pueden entrar, comentar ni pedir unirse */
+  if (dirNo(m.from)) { if (m.t === 'join' || m.t === 'req' || m.t === 'invyes') DIR.room.send({t:'denied', to:m.from}); if (m.t !== 'leave') return; }
+  if ((m.t === 'join' || m.t === 'req' || m.t === 'invyes') && !dirSafeInfo(m, m.from)) return;   // sin perfil real, no
+  if (m.t === 'join') { DIR.vinfo.set(m.from, dirSafeInfo(m, m.from)); if (DIR.peers.size >= DIR_MAX && !DIR.peers.has(m.from)) DIR.room.send({t:'full', to:m.from}); else dirPeer(m.from);
     if (DIR.invited.has(m.from) && !dirFull() && !g) setTimeout(() => DIR.room && DIR.room.send({t:'invite', to:m.from, ...dirInfo()}), 1200); dirPanelDraw(); }
   else if (m.t === 'answer') { const pc = DIR.peers.get(m.from); if (pc) pc.setRemoteDescription(m.sdp).then(() => { dirFlush(pc); if (pc._again) { pc._again = false; dirOffer(m.from, pc, true); } }).catch(() => {}); }
   else if (m.t === 'ice') { const pc = DIR.peers.get(m.from); if (pc) dirIce(pc, m.c); }
   else if (m.t === 'leave') { dirDrop(m.from); DIR.vinfo.delete(m.from); DIR.reqs.delete(m.from); if (g) dirGuestOff(m.from, false); dirCount(DIR.peers.size); dirPanelDraw(); }
-  else if (m.t === 'req') { if (g) return; DIR.reqs.set(m.from, dirSafeInfo(m)); dirPanelDraw(); toast('✨ @' + dirSafeInfo(m).h + ' quiere unirse a tu directo'); }
+  else if (m.t === 'req') { if (g) return; const inf = dirSafeInfo(m, m.from); DIR.reqs.set(m.from, inf); dirPanelDraw(); toast('✨ @' + inf.h + ' quiere unirse a tu directo'); }
   else if (m.t === 'reqno') { DIR.reqs.delete(m.from); dirPanelDraw(); }
-  else if (m.t === 'invyes') { if (DIR.invited.has(m.from) && !g) dirGuestStart(m.from, DIR.vinfo.get(m.from) || dirSafeInfo(m)); }
+  else if (m.t === 'invyes') { if (DIR.invited.has(m.from) && !g) dirGuestStart(m.from, dirSafeInfo(m, m.from)); }
   else if (m.t === 'invno') { DIR.invited.delete(m.from); toast('@' + ((DIR.vinfo.get(m.from) || {}).h || 'alguien') + ' no puede unirse ahora'); }
   else if (m.t === 'gofer' && g) dirGuestAnswer(g, m);
   else if (m.t === 'gice' && g && g.pc) dirIce(g.pc, m.c);
@@ -4466,10 +4545,12 @@ async function dirPeer(id){
   const gm = new Map(); DIR.guests.forEach(g => { if (g.stream && g.id !== id) gm.set(g.id, g.stream.getTracks().map(t => pc.addTrack(t, g.stream))); }); if (gm.size) DIR.gsend.set(id, gm);
   pc.onicecandidate = e => { if (e.candidate) DIR.room.send({t:'ice', to:id, c:e.candidate.toJSON()}); };
   pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') dirDrop(id); dirCount(DIR.peers.size); };
+  setTimeout(() => { if (DIR.peers.get(id) === pc && pc.connectionState !== 'connected') { dirDrop(id); dirCount(dirViewers()); } }, 20000);
   await dirOffer(id, pc, false);
   if (gm.size) DIR.room.send(dirDuoMsg(id));
   dirCount(DIR.peers.size);
 }
+const dirViewers = () => [...DIR.peers.values()].filter(pc => pc.connectionState === 'connected').length;
 function dirDrop(id){ const pc = DIR.peers.get(id); if (pc) { try { pc.close(); } catch (e) {} DIR.peers.delete(id); } if (DIR.gsend) DIR.gsend.delete(id); }
 
 /* invitar, aceptar y quitar invitados (quien emite) · hasta 5 invitados a la vez */
@@ -4515,6 +4596,7 @@ function dirDecline(id){ DIR.reqs.delete(id); if (DIR.room) DIR.room.send({t:'de
 function dirGuestStart(id, info){
   if (dirIsGuest(id)) return; if (dirFull()) { if (DIR.room) DIR.room.send({t:'gfull', to:id}); return; }
   DIR.guests.set(id, {id, info, pc:null, stream:null}); DIR.invited.delete(id); DIR.reqs.delete(id); if (dirApi()) dirAnnounce();
+  setTimeout(() => { const g = DIR.guests && DIR.guests.get(id); if (g && !g.pc) { dirGuestOff(id, true); toast('@' + info.h + ' no activó su cámara a tiempo'); } }, 45000);
   dirTiles(); dirPanelDraw(); dirSys('@' + info.h + ' se está uniendo a tu directo ✨');
 }
 async function dirGuestAnswer(g, m){
@@ -4559,7 +4641,7 @@ function dirPanelDraw(){
     <input class="dir-inq" id="dirinvq" type="search" placeholder="Busca por nombre o @usuario" value="${esc(DIR.invq || '')}" autocomplete="off" aria-label="Buscar a quién invitar">
     <div id="dirinvres"></div>
     <p class="dir-plabel">Viendo ahora · ${viewers.length}</p>
-    ${viewers.length ? viewers.map(([id, i]) => row(id, i, DIR.invited.has(id) ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvite" data-u="${esc(id)}"${full ? ' disabled' : ''}>Invitar</button>`)).join('') : '<p class="dir-pnote">Aquí verás a quien esté mirando tu directo.</p>'}`;
+    ${viewers.length ? viewers.map(([id, i]) => row(id, i, DIR.invited.has(id) ? '<button class="pill" disabled>Invitado ✓</button>' : `<button class="pill yes" data-act="dirinvite" data-u="${esc(id)}"${full ? ' disabled' : ''}>Invitar</button>`) + `<button class="pill no" data-act="dirkick" data-u="${esc(id)}" aria-label="Expulsar a @${esc(i.h)}">Expulsar</button>`).join('') : '<p class="dir-pnote">Aquí verás a quien esté mirando tu directo.</p>'}`;
   dirInvRes();
   if (hadFocus) { const q = $('#dirinvq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
 }
@@ -4585,7 +4667,7 @@ async function dirFlip(){
 }
 function dirToggle(kind, btn){
   const tr = DIR.stream && DIR.stream[kind === 'mic' ? 'getAudioTracks' : 'getVideoTracks']()[0]; if (!tr) return;
-  tr.enabled = !tr.enabled; btn.classList.toggle('off', !tr.enabled); if (kind === 'cam' && DIR.fxp) DIR.fxp.out.classList.toggle('dark', !tr.enabled);
+  tr.enabled = !tr.enabled; if (kind === 'cam' && DIR.camTrack && DIR.camTrack !== tr) DIR.camTrack.enabled = tr.enabled; btn.classList.toggle('off', !tr.enabled); btn.setAttribute('aria-pressed', String(!tr.enabled)); if (kind === 'cam' && DIR.fxp) DIR.fxp.out.classList.toggle('dark', !tr.enabled);
   toast(kind === 'mic' ? (tr.enabled ? 'Micrófono encendido' : 'Micrófono silenciado') : (tr.enabled ? 'Cámara encendida' : 'Cámara apagada'));
 }
 
@@ -4594,7 +4676,7 @@ function dirJoin(hostUid){
   if (DIR.live) return dirShow();
   const x = dirList().find(l => l.uid === hostUid); if (!x) { toast('Este directo ya terminó.'); return render(); }
   const u = dirUser(x), api = dirApi();
-  Object.assign(DIR, {host:false, hostId:hostUid, hostInfo:{n:u.n, h:u.h}, chat:[], iceQ:[], hostSid:null, gmeta:[], gstreams:new Map(), asked:false, up:null, myCam:null, amGuest:false});
+  Object.assign(DIR, {host:false, hostId:hostUid, hostTs:+x.ts || 0, hostInfo:{n:u.n, h:u.h}, chat:[], iceQ:[], hostSid:null, gmeta:[], gstreams:new Map(), asked:false, up:null, myCam:null, amGuest:false});
   dirRoomOpen(u, x.title || 'En directo', false); dirCount(x.viewers || 0);
   if (!api) return dirDemoView(u, x);
   DIR.room = api.room(hostUid, dirOnViewer); dirChatOpen(api, hostUid); DIR.room.send({t:'join', ...dirInfo()});
@@ -4609,8 +4691,9 @@ function dirOnViewer(m, src){
   else if (m.t === 'ice' && fromHost) { if (DIR.pc) dirIce(DIR.pc, m.c); else DIR.iceQ.push(m.c); }
   else if (m.t === 'stats' && fromHost) dirCount(m.v);
   else if (m.t === 'end' && fromHost) dirEnded();
+  else if (m.t === 'denied' && fromHost) { dirEnded(); toast('No puedes ver este directo.'); }
   else if (m.t === 'full' && fromHost) { const p = $('.dir-ph p'); if (p) p.textContent = 'Este directo está lleno ahora mismo. Inténtalo en un ratito ♡'; }
-  else if (m.t === 'duo' && fromHost) { DIR.gmeta = (Array.isArray(m.gs) ? m.gs : []).slice(0, DIR_GMAX).map(x => ({id:String(x.id || ''), sid:String(x.sid || ''), info:dirSafeInfo(x.g || {})})); dirTiles(); }
+  else if (m.t === 'duo' && fromHost) { DIR.gmeta = (Array.isArray(m.gs) ? m.gs : []).slice(0, DIR_GMAX).map(x => ({id:String(x.id || ''), sid:String(x.sid || ''), info:dirSafeInfo(x.g || {}, String(x.id || '')) || {n:'', h:'', hue:0, av:null}})); dirTiles(); }
   else if (m.t === 'duooff' && fromHost) { DIR.gmeta = []; dirTiles(); }
   else if (m.t === 'gfull' && fromHost) { dirStopGuest(false); toast('El directo ya tiene 5 invitados. ¡Inténtalo en un ratito!'); }
   else if (m.t === 'accept' && fromHost) dirAccepted();
@@ -4632,6 +4715,9 @@ async function dirAnswer(m){
         v.play().then(dirStageOn).catch(() => { v.muted = true; v.play().catch(() => {}); dirStageOn(); dirSoundBtn(); }); }
       else { DIR.gstreams.set(s.id, s); dirTiles(); } };
     pc.onicecandidate = e => { if (e.candidate && DIR.room) DIR.room.send({t:'ice', to:DIR.hostId, c:e.candidate.toJSON()}); };
+    pc.onconnectionstatechange = () => { clearTimeout(pc._dt); if (DIR.pc !== pc) return;
+      if (pc.connectionState === 'failed') dirLost();
+      else if (pc.connectionState === 'disconnected') pc._dt = setTimeout(() => { if (DIR.pc === pc && pc.connectionState !== 'connected') dirLost(); }, 10000); };
   }
   try { await pc.setRemoteDescription(m.sdp); dirFlush(pc); DIR.iceQ.forEach(c => pc.addIceCandidate(c).catch(() => {})); DIR.iceQ = [];
     const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
@@ -4682,6 +4768,7 @@ function dirStopGuest(tell){
 function dirSoundBtn(){ const s = $('.dir-stage'); if (!s || $('#dirsound')) return;
   const b = document.createElement('button'); b.id = 'dirsound'; b.className = 'dir-sound'; b.textContent = '🔈 Toca para activar el sonido';
   b.onclick = () => { document.querySelectorAll('.dir-tile video').forEach(v => { if (v.closest('[data-gid="self"]') || (DIR.host && v.id === 'dirvid')) return; v.muted = false; v.play().catch(() => {}); }); b.remove(); }; s.appendChild(b); }
+function dirLost(){ if (DIR.host || !DIR.hostId) return; if (dirList().some(l => l.uid === DIR.hostId)) { const p = $('.dir-ph p'); if (p) { p.textContent = 'Se perdió la conexión. Reconectando…'; p.parentElement.hidden = false; } DIR.room && DIR.room.send({t:'join', ...dirInfo()}); setTimeout(() => { if (DIR.pc && DIR.pc.connectionState !== 'connected' && !DIR.host && DIR.hostId) dirEnded(); }, 15000); } else dirEnded(); }
 function dirEnded(){ if (DIR.amGuest) dirStopGuest(false); DIR.gmeta = []; dirTiles();
   const ph = $('.dir-ph'); if (ph) { ph.hidden = false; ph.querySelector('p').textContent = 'El directo terminó ♡ Gracias por acompañar.'; }
   const v = $('#dirvid'); if (v) v.srcObject = null; if (DIR.pc) try { DIR.pc.close(); } catch (e) {} DIR.pc = null; }
@@ -4698,6 +4785,7 @@ function dirLeave(){
 /* ---------- chat y corazones ---------- */
 function dirSys(t){ const c = $('#dirchat'); if (!c) return; const d = document.createElement('div'); d.className = 'dir-msg sys'; d.textContent = t; c.appendChild(d); c.scrollTop = c.scrollHeight; }
 function dirChatAdd(m){
+  if (!m.mine && m.from && S.blocked.has(dirFromId(m.from))) return;
   const text = String(m.text || '').slice(0, 200); if (!text || textGuard(text).block) return;
   DIR.chat.push(m); if (DIR.chat.length > 80) DIR.chat.shift();
   const c = $('#dirchat'); if (!c) return;
@@ -4712,7 +4800,8 @@ function dirChatOpen(api, host){
   if (DIR.chatDb) { DIR.chatDb.close(); DIR.chatDb = null; }
   const room = DIR.room; if (!api.chat || !room || !room.ready) return;
   room.ready.then(() => { if (DIR.room !== room || room.mode !== 'priv') return;
-    DIR.chatDb = api.chat(host, list => list.forEach(x => { if (x.from === MEID) return; const u = S.users[idOf(x.from)];
+    const since = DIR.host ? DIR.startTs : (DIR.hostTs || 0);
+    DIR.chatDb = api.chat(host, list => list.forEach(x => { if (x.from === MEID || (since && x.ts < since - 5000)) return; const u = S.users[idOf(x.from)];
       dirChatAdd({from:x.from, text:x.text, n:u ? u.n : '', h:u ? u.h : 'alguien', hue:u ? u.hue : 0}); })); });
 }
 function dirSend(f){
@@ -4745,6 +4834,7 @@ function dirDemoGuest(info, id){ if (dirFull()) return toast('Ya hay 5 invitados
 function dirDemoView(u, x){
   const ph = $('.dir-ph'); if (ph) { ph.classList.add('demo'); ph.querySelector('p').textContent = 'Vista de demostración: en serafinesocial.com aquí se ve la cámara en vivo.'; }
   const st = $('.dir-stage'); if (st && u.av) st.style.setProperty('--bgimg', `url("${imgSrc(u.av)}")`);
+  setTimeout(() => { if (DIR.demoT) dirDemoTalk(); }, 700);
   let v = x.viewers || 0; DIR.demoT = setInterval(() => { v += Math.random() < .6 ? 1 : 0; dirCount(v); if (Math.random() < .6) dirDemoTalk(); }, 1500);
 }
 
@@ -4812,6 +4902,7 @@ document.addEventListener('click', e => {
   else if (a === 'dirreq') dirRequest();
   else if (a === 'dirpanel') { const pn = $('#dirpanel'); if (pn) { pn.hidden = !pn.hidden; dirPanelDraw(); } }
   else if (a === 'dirinvite') dirInvite(b.dataset.u);
+  else if (a === 'dirkick') { const id = b.dataset.u, h = ((DIR.vinfo.get(id) || {}).h) || 'alguien'; (DIR.kicked = DIR.kicked || new Set()).add(id); DIR.room && DIR.room.send({t:'denied', to:id}); dirDrop(id); DIR.vinfo.delete(id); DIR.reqs.delete(id); if (DIR.guests.has(id)) dirGuestOff(id, true); dirCount(dirViewers()); dirPanelDraw(); toast('Expulsaste a @' + h + ' de tu directo'); }
   else if (a === 'dirinvany') dirInviteAny(b.dataset.u);
   else if (a === 'diraccept') dirAccept(b.dataset.u);
   else if (a === 'dirdecline') dirDecline(b.dataset.u);
@@ -4853,7 +4944,7 @@ function archToggle(id){
   toast(on ? 'Publicación archivada: ya no sale en tu perfil y solo tú la ves en Archivo' : 'La publicación vuelve a tu perfil ♡');
 }
 function archStories(){
-  if (LIVE) return (S.archS || []).map(x => ({...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0, close:!!x.close})).sort((a, b) => b.ts - a.ts);
+  if (LIVE) return (S.archS || []).map(x => ({...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0, close:!!x.close, ai:!!x.ai})).sort((a, b) => b.ts - a.ts);
   return S.myStories.filter(s => Date.now() - s.ts >= 24*H).sort((a, b) => b.ts - a.ts);
 }
 const archEmpty = (b, t) => `<div class="dir-empty"><b>${b}</b><small>${t}</small></div>`;

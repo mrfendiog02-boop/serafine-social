@@ -240,8 +240,8 @@
       const conv = [me, other].sort().join('_'), path = 'dms/' + conv + '/m/' + me;
       this._q = this._q || {};
       const job = (this._q[path] || Promise.resolve()).catch(() => {}).then(async () => {
-        let cur = this.rows[path];
-        if (!cur) { const {data, error} = await sb.from(TABLE).select('data').eq('path', path).maybeSingle(); if (error) throw error; cur = (data && data.data) || {items:{}}; }
+        const {data:fresh, error:e0} = await sb.from(TABLE).select('data').eq('path', path).maybeSingle(); if (e0) throw e0;
+        const cur = (fresh && fresh.data) || {items:{}};
         const data = fn({items:{...(cur.items || {})}, rx:{...(cur.rx || {})}, seen:+cur.seen || 0});
         const keep = Object.entries(data.items).sort((x, y) => x[1].ts - y[1].ts).slice(-300);
         data.items = Object.fromEntries(keep);
@@ -252,19 +252,19 @@
       });
       this._q[path] = job; return job;
     },
-    send(other, msg){
+    send(other, msg, key){
       const m = typeof msg === 'string' ? {t:msg} : (msg || {}), x = {ts:Date.now()};
       if (m.t) x.t = String(m.t).slice(0, 1000);
       if (m.a) x.a = String(m.a).slice(0, 80);
       if (m.v) { x.v = String(m.v).slice(0, 80); x.d = Math.min(600, Math.max(0, +m.d || 0)); }
       if (m.r && m.r.k) x.r = {w:String(m.r.w || '').slice(0, 40), k:String(m.r.k).slice(0, 40), t:String(m.r.t || '').slice(0, 80)};
       if (!x.t && !x.a && !x.v) return Promise.reject(new Error('vacío'));
-      const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const k = /^[0-9a-z]{4,20}$/.test(key || '') ? key : Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       return this.mut(other, d => { d.items[k] = x; return d; });
     },
     del(other, k){ return this.mut(other, d => { delete d.items[k]; return d; }); },
     react(other, key, emoji){ return this.mut(other, d => { if (emoji) d.rx[key] = String(emoji).slice(0, 8); else delete d.rx[key]; return d; }); },
-    seen(other){ return this.mut(other, d => { d.seen = Date.now(); return d; }); },
+    seen(other, ts){ return this.mut(other, d => { d.seen = Math.max(+d.seen || 0, +ts || Date.now()); return d; }); },
     /* «escribiendo…»: aviso efímero por Realtime, no se guarda nada */
     onTyping(cb){ const me = uid(); if (!me || this._tch) return; this._tch = sb.channel('typ-' + me).on('broadcast', {event:'t'}, pl => cb(pl && pl.payload && pl.payload.f)).subscribe(); },
     typing(other){ const me = uid(), now = Date.now(); if (!me || !other || (this._tt && now - this._tt < 2500)) return; this._tt = now;
