@@ -28,7 +28,7 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: suave, editorial, segura de sí misma; un producto pulido para creadores.
    IDEA: una revista de estilo viva; cada publicación es una página 4:5 con su pie de foto.
@@ -298,7 +298,7 @@ svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.
 .car::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;position:relative}
 .slide>svg,.slide>img,.slide>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cnt{position:absolute;top:12px;right:12px;background:rgb(30 10 20/.72);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.cnt{position:absolute;top:12px;right:12px;background:rgb(30 10 20/.78);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
 .arr{position:absolute;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.88);color:#2a0f1e;display:grid;place-items:center;box-shadow:0 2px 10px rgb(0 0 0/.15)}
 .arr svg.i{width:18px;height:18px;stroke-width:2.2}
 .arr.p{left:10px}.arr.n{right:10px}
@@ -308,7 +308,8 @@ svg.ver{cursor:pointer;transition:transform .2s}svg.ver:hover{transform:scale(1.
 .lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:rgb(42 15 30/.6);backdrop-filter:blur(22px);padding:24px;z-index:2}
 .lock b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:24px;display:block}
 .lock p{margin:6px 0 14px}
-.pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;z-index:3}
+.pop{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;opacity:0;z-index:3}.pop.go{display:grid}
+#view .post{content-visibility:auto;contain-intrinsic-size:auto 640px}
 .pop svg{width:100px;height:100px;fill:#fff;stroke:none;filter:drop-shadow(0 8px 20px rgb(160 20 70/.45))}
 .pop.go{animation:pop .85s ease-out}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.12)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
@@ -408,7 +409,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .reels::-webkit-scrollbar{display:none}
 .reel{scroll-snap-align:center;flex:none;height:min(calc(100vh - 80px),820px);aspect-ratio:9/16;max-width:100%;position:relative;border-radius:22px;overflow:hidden;background:#000;color:#fff}
 .reel>svg,.reel>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kb{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 60%}
+.kb{animation:kb 14s ease-in-out infinite alternate;transform-origin:50% 60%}.reel .kb{animation-play-state:paused}.reel.vis .kb{animation-play-state:running}
 @keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.18) translateY(-3%)}}
 .reel .shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(20 5 12/.75))}
 .reel .info{position:absolute;left:16px;right:76px;bottom:18px;z-index:2}
@@ -445,7 +446,7 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .bub small{display:block;font-size:11px;opacity:.7;margin-top:2px}
 .bub{position:relative}
 .bub .tx a{text-decoration:underline;overflow-wrap:anywhere}
-.bub.media{padding:4px;background:transparent}.bub.media small{padding:2px 8px 0;color:var(--mute);opacity:1}
+.bub.bphoto{padding:4px;background:transparent}.bub.bphoto small{padding:2px 8px 0;color:var(--mute);opacity:1}
 .bub.me.media{background:transparent;color:var(--ink)}
 .dmimg{display:block;border-radius:16px;overflow:hidden;width:min(260px,62vw);cursor:zoom-in;margin:2px 0;padding:0}
 .dmimg img{display:block;width:100%;max-height:340px;object-fit:cover}
@@ -720,9 +721,10 @@ h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(32
 .gate .brand .sl{margin:0 0 calc(var(--s)*-.055)}
 .sl{--s:120px;display:inline-block;width:var(--s);height:var(--s);flex:none;line-height:0;vertical-align:middle}
 .sl svg{width:100%;height:100%;overflow:visible}
-.sl-halo{transform-box:fill-box;transform-origin:center;animation:slHalo 3.2s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(255,200,90,.55))}
-.sl-body{transform-box:fill-box;transform-origin:center;animation:slBob 4.2s ease-in-out infinite}
-.sl-sp{transform-box:fill-box;transform-origin:center;animation:slTw 2.4s ease-in-out infinite}
+.sl-halo{transform-box:fill-box;transform-origin:center;animation:slHalo 3.2s ease-in-out 2;filter:drop-shadow(0 0 2px rgba(255,200,90,.55))}
+.sl-body{transform-box:fill-box;transform-origin:center;animation:slBob 4.2s ease-in-out 2}
+.sl-sp{transform-box:fill-box;transform-origin:center;animation:slTw 2.4s ease-in-out 3}
+.sl:hover .sl-halo,.sl:hover .sl-body,.sl:hover .sl-sp,a:hover>.sl .sl-sp{animation-iteration-count:infinite}
 .sl-sp2{animation-delay:-1.2s}
 .sl.draw .sl-s{stroke-dasharray:150;stroke-dashoffset:150;animation:slDraw 1.3s .15s cubic-bezier(.6,0,.2,1) forwards}
 .sl.draw .sl-shine{opacity:0;animation:slIn .5s 1.3s ease forwards}
@@ -792,6 +794,9 @@ a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
   .reel{height:100%;border-radius:0;aspect-ratio:auto;width:100%}
   .dm{grid-template-columns:minmax(0,1fr);height:calc(100vh - 57px - 56px);margin:-14px 0 -96px}
   .dm.open .list{display:none}.dm:not(.open) .chat{display:none}
+  /* con un chat abierto, el teclado y la conversación ocupan toda la pantalla (como Instagram) */
+  body:has(.dm.open) .bottom{display:none}body:has(.dm.open) .dm{height:calc(100dvh - 57px);margin-bottom:-14px}body:has(.dm.open) #view{padding-bottom:0}
+  .dmsend{width:46px;height:46px;padding:0;border-radius:50%;flex:none}.dmsend span{display:none}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.pop.go,.kb{animation:none}*{scroll-behavior:auto!important}}
@@ -816,11 +821,11 @@ a.brand:hover .sl-body,.sl:hover .sl-body{animation-duration:1.6s}
 .livepill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;background:linear-gradient(120deg,#ff5f8f,#ff8a5b);color:#fff;font:800 10.5px/1.3 var(--sans,system-ui);letter-spacing:.09em;box-shadow:0 4px 14px rgba(255,95,143,.35);white-space:nowrap}
 .livepill::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:livePulse 1.2s ease-in-out infinite}
 .livepill.soft{background:rgba(20,14,30,.55);box-shadow:none;backdrop-filter:blur(6px)}
-.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f8f;box-shadow:0 0 0 0 rgba(255,95,143,.6);animation:liveRingP 1.6s infinite}
+.livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f8f;position:relative}.livedot::after,.dot.live.on::after{content:'';position:absolute;inset:0;border-radius:50%;background:#ff5f8f;animation:liveRingP 1.6s ease-out infinite;will-change:transform,opacity}
 @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
-@keyframes liveRingP{0%{box-shadow:0 0 0 0 rgba(255,95,143,.55)}100%{box-shadow:0 0 0 10px rgba(255,95,143,0)}}
+@keyframes liveRingP{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
 .badge.live{background:linear-gradient(120deg,#ff5f8f,#ff8a5b)}
-.dot.live{display:none;background:#ff5f8f}.dot.live.on{display:block;animation:liveRingP 1.6s infinite}
+.dot.live{display:none;background:#ff5f8f}.dot.live.on{display:block}
 .liveRing{position:relative;display:inline-grid;place-items:center;padding:4px;border-radius:50%;isolation:isolate}
 .liveRing::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(#ff5f8f,#ff8a5b,#c3a4ff,#7cc4ff,#ff5f8f);animation:srSpin 2.6s linear infinite}
 .liveRing .av{box-shadow:0 0 0 3px var(--bg)}
@@ -936,8 +941,8 @@ video.mirror{transform:scaleX(-1)}
 .dir-pnote{margin:2px 0 4px;font-size:13px;color:rgba(255,255,255,.7)}
 .dir-prow{display:flex;align-items:center;gap:10px;padding:7px 0}
 .dir-prow .av{flex:none}.dir-prow .dir-pt{flex:1;min-width:0;line-height:1.25}.dir-prow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dir-prow small{color:rgba(255,255,255,.65);font-size:12px}
-.pill{border:0;border-radius:999px;padding:7px 13px;font:800 12.5px system-ui;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
-.pill.yes{background:linear-gradient(120deg,#ff5f8f,#c3a4ff)}.pill.no{background:rgba(255,255,255,.14)}.pill:disabled{opacity:.6;cursor:default}
+button.pill{border:0;border-radius:999px;padding:7px 13px;font:800 12.5px system-ui;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.pill.yes{background:linear-gradient(120deg,#ff5f8f,#c3a4ff)}button.pill.no{background:rgba(255,255,255,.14)}.pill:disabled{opacity:.6;cursor:default}
 .dir-ask-card{position:absolute;z-index:6;left:14px;right:14px;top:34%;padding:18px;border-radius:24px;text-align:center;background:rgba(255,255,255,.96);color:#2b1830;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;animation:kwPop .35s cubic-bezier(.3,1.4,.5,1) both}
 .dir-ask-card b{font-size:16px}.dir-ask-card small{color:#6b5c75}
 .dir-ask-card div{display:flex;gap:8px;justify-content:center;margin-top:8px}.dir-ask-card .pill.no{background:#f1ecf6;color:#5b4a73}
@@ -1000,6 +1005,26 @@ video.mirror{transform:scaleX(-1)}
 /* protección de fotos y videos: sin menú de «Guardar», copiar ni arrastrar */
 img,video,canvas,.av,.media,.imgview{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 img{pointer-events:none}
+
+/* ===== Ronda 1 · diseño ===== */
+.dmsend{display:inline-flex;align-items:center;justify-content:center;gap:6px}.dmsend svg.i{width:20px;height:20px}
+@media (min-width:721px){.dmsend svg.i{display:none}}
+.reel .tag{color:#ffc2d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cover{filter:brightness(.78) saturate(.95)}}
+:root[data-theme=dark] .cover{filter:brightness(.78) saturate(.95)}
+.cc .av{position:relative;z-index:1}
+#view .pill:not(button),.reqs .pill{background:var(--soft);color:var(--roset)}
+.radio span{padding:6px 10px;text-align:center;line-height:1.25}
+.gate a,.gwrap a{color:var(--roset);font-weight:700}
+.feedtabs{max-width:500px;margin-left:auto;margin-right:auto}
+.seg button,.seg a{white-space:nowrap;min-width:0}
+.seg .sm{display:none}
+@media (max-width:560px){.seg .lg{display:none}.seg .sm{display:inline}}
+.conv small{max-width:100%}
+
+.dir-card b,.dir-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+video.camv,#camv,.cam video{object-fit:cover}
+.switch input:not(:checked){background:color-mix(in srgb,var(--mute) 55%,var(--line))}
 </style>
 </head>
 <body>
@@ -1109,10 +1134,10 @@ img{pointer-events:none}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='4c1147ec'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='a262e4fd'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=4c1147ec"></script>
-<script src="auth.js?v=4c1147ec"></script>
+<script src="config.js?v=a262e4fd"></script>
+<script src="auth.js?v=a262e4fd"></script>
 <script>
 {
 /* =========================================================
@@ -1247,7 +1272,7 @@ try {
   const d = JSON.parse(localStorage.getItem(K) || 'null');
   if (d) PERSIST.forEach(k => { if (d[k] === undefined) return; S[k] = S[k] instanceof Set ? new Set(d[k]) : d[k]; });
 } catch (e) {}
-function save(){
+function save(){ mutTick++;
   if (LIVE) return savePrivate();
   try { const o = {}; PERSIST.forEach(k => o[k] = S[k] instanceof Set ? [...S[k]] : S[k]); localStorage.setItem(K, JSON.stringify(o)); }
   catch (e) { toast('Tu navegador no pudo guardar los cambios (quizá el almacenamiento está lleno)'); }
@@ -1280,7 +1305,7 @@ const RESERVED = /^(serafine|staff|soporte|support|admin|moderador|moderacion|op
 const reservedHandle = h => RESERVED.test(h) && !(LIVE && ADMIN);
 const ver = u => verMark(u) + (u && u.staff ? ' ' + staffMark(u) : '');
 const uname = u => `<a href="#perfil" class="uname" data-act="prof" data-u="${u.id}">${esc(u.h)}</a>`;
-const num = n => (n = +n || 0) >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : n.toLocaleString('es');
+const num = n => (n = +n || 0) >= 1e6 ? (n/1e6).toFixed(1).replace('.0','').replace('.',',')+' M' : n >= 1e4 ? (n/1e3).toFixed(1).replace('.0','').replace('.',',')+' mil' : Number.isInteger(n) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : n.toLocaleString('es');
 const money = n => n.toLocaleString('es', {style:'currency', currency:'USD'});
 const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
   return m < 1 ? 'ahora' : m < 60 ? 'hace '+Math.floor(m)+' min' : m < 1440 ? 'hace '+Math.floor(m/60)+' h' : m < 10080 ? 'hace '+Math.floor(m/1440)+' d' : 'hace '+Math.floor(m/10080)+' sem'; };
@@ -1368,7 +1393,7 @@ function art(seed, cls=''){
   }
   return b + '</svg>';
 }
-const reelStill = (it, f='none') => it && (it.img || it.a) ? `<img class="kb" src="${esc(it.img || blobUrl(it.a))}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${f || 'none'}">` : art((it && it.s) || 1, 'kb');
+const reelStill = (it, f='none') => it && (it.img || it.a) ? `<img class="kb" loading="lazy" decoding="async" src="${esc(it.img || blobUrl(it.a))}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${f || 'none'}">` : art((it && it.s) || 1, 'kb');
 const one = (it, f='none', thumb) => it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" style="filter:${f}">` : it.a ? `<img src="${esc(blobUrl(thumb && it.t ? it.t : it.a))}" alt="" loading="lazy" decoding="async" style="filter:${f}">` : art(it.s).replace('<svg', `<svg style="filter:${f}"`);
 
 /* =========================================================
@@ -1469,7 +1494,7 @@ const VIEWS = {
           <p>${rich(p.cap)}</p><span class="aud">${ic('music')} ${esc(p.audio || 'Audio original')}</span></div>
         <div class="side-acts">
           <button class="${p.liked?'liked':''}" data-act="like" data-id="${esc(p.id)}" aria-label="Me gusta">${ic('heart')}${num(p.likes)}</button>
-          <button data-act="open" data-id="${esc(p.id)}" aria-label="Comentarios">${ic('chat')}${p.c.length}</button>
+          <button data-act="open" data-id="${esc(p.id)}" aria-label="Comentarios${p.c.length ? ': ' + p.c.length : ''}">${ic('chat')}${p.c.length ? num(p.c.length) : ''}</button>
           <button data-act="sendto" data-id="${esc(p.id)}" aria-label="Enviar">${ic('send')}</button>
           <button class="${saved?'saved':''}" data-act="save" data-id="${esc(p.id)}" aria-label="Guardar">${ic('save')}</button>
           <button data-act="menu" data-id="${esc(p.id)}" aria-label="Opciones">${ic('more')}</button>
@@ -1505,7 +1530,7 @@ const VIEWS = {
         ${c.box === 'marcas' ? `<div class="quick"><button class="btn sm ghost" data-act="qr" data-t="¡Gracias por escribir! Te comparto mi media kit.">Enviar media kit</button><button class="btn sm ghost" data-act="qr" data-t="¿Podrían compartirme el brief y el presupuesto?">Pedir brief</button></div>` : ''}
         ${rp ? `<div class="replybar"><div>Respondiendo a <b>${rp.me ? 'ti' : esc(u.h)}</b>: ${esc(rp.t || '📷 Foto')}</div><button class="dots3" data-act="dmnoreply" aria-label="Cancelar respuesta">${ic('x')}</button></div>` : ''}
         <form id="dmf">${REC ? `<button type="button" class="ibtn" data-act="dmrecx" aria-label="Cancelar grabación">${ic('x')}</button><div class="recbar"><i></i>Grabando <span id="rect">0:00</span></div><button type="button" class="btn" data-act="dmrec">Enviar</button>`
-          : `<label class="ibtn" title="Enviar foto" aria-label="Enviar foto">${ic('img')}<input type="file" accept="image/*" id="dmphoto" hidden></label><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button type="button" class="ibtn" data-act="dmrec" title="Grabar nota de voz" aria-label="Grabar nota de voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn">Enviar</button>`}</form>`
+          : `<label class="ibtn" title="Enviar foto" aria-label="Enviar foto">${ic('img')}<input type="file" accept="image/*" id="dmphoto" hidden></label><input name="t" maxlength="1000" placeholder="Escribe un mensaje…" aria-label="Mensaje" autocomplete="off"><button type="button" class="ibtn" data-act="dmrec" title="Grabar nota de voz" aria-label="Grabar nota de voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn dmsend" aria-label="Enviar">${ic('send')}<span>Enviar</span></button>`}</form>`
         : `<div class="blank"><div>${ic('chat')}<p>Elige una conversación para empezar.</p></div></div>`}</div></div>`;
   },
   crear(){
@@ -1624,7 +1649,7 @@ const VIEWS = {
     const CS = camps(), me = ME(), mine = CS.filter(c => S.applied[c.id]);
     const list = S.ctab === 'mias' ? mine : CS.filter(c => S.cat === 'Todo' || c.cat === S.cat);
     return `<div class="wrap pad"><div class="sect"><h1>Colaboraciones</h1>${LIVE && ADMIN ? `<button class="btn" data-act="newcamp">${ic('plus')} Publicar campaña</button>` : ''}</div><p class="lead">${LIVE ? 'Marcas que buscan creadores como tú. Postúlate y el equipo de Serafine verá tu perfil.' : 'Marcas que buscan creadores como tú. Postúlate y conversa con ellas desde Mensajes. Campañas y marcas de ejemplo.'}</p>
-      <div class="seg" style="max-width:600px;margin:0 0 16px"><button class="${S.ctab==='todas'?'on':''}" data-act="ctab" data-t="todas">Campañas abiertas</button><button class="${S.ctab==='crea'?'on':''}" data-act="ctab" data-t="crea">Buscar creadores</button><button class="${S.ctab==='mias'?'on':''}" data-act="ctab" data-t="mias">Mis postulaciones${mine.length ? ' ('+mine.length+')' : ''}</button></div>
+      <div class="seg" style="max-width:600px;margin:0 0 16px"><button class="${S.ctab==='todas'?'on':''}" data-act="ctab" data-t="todas">Campañas<span class="lg"> abiertas</span></button><button class="${S.ctab==='crea'?'on':''}" data-act="ctab" data-t="crea"><span class="lg">Buscar creadores</span><span class="sm">Creadores</span></button><button class="${S.ctab==='mias'?'on':''}" data-act="ctab" data-t="mias"><span class="lg">Mis postulaciones</span><span class="sm">Las mías</span>${mine.length ? ' ('+mine.length+')' : ''}</button></div>
       ${S.ctab === 'crea' ? creatorSearch() : ''}
       ${S.ctab==='todas' ? `<div class="chips">${CATS.filter(c => ['Todo','Moda','Belleza','Viajes','Fitness','Comida'].includes(c)).map(c => `<button class="chip ${S.cat===c?'on':''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div>` : ''}
       ${S.ctab === 'crea' ? '' : list.length ? `<div class="camps">${list.map(c => { const b = c.bname ? {id:'', h:c.bname, n:c.bname, hue:350, brand:1} : U(c.b), ok = me.fol >= c.min, st = S.applied[c.id], napp = LIVE && ADMIN ? Object.values(R.apps).filter(x => x && x.items && x.items[c.id]).length : 0;
@@ -1893,13 +1918,13 @@ function render(){
   if (v === 'ajustes' && S.ajTo) { const k = S.ajTo; S.ajTo = null; setTimeout(() => { const t = document.getElementById('aj-' + k); if (t) t.scrollIntoView({block:'start'}); }, 30); }
   { const nm = VNAMES[v] || 'Serafine'; if (!$('#view h1')) $('#view').insertAdjacentHTML('afterbegin', `<h1 class="vh">${nm}</h1>`);
     const t = nm + ' · Serafine Social'; if (document.title !== t) { document.title = t; const lv = $('#srlive'); if (lv) lv.textContent = nm; } }
-  if (!$('#right').hidden) $('#right').innerHTML = right();
+  if (!$('#right').hidden && getComputedStyle($('#right')).display !== 'none') $('#right').innerHTML = right();
   $('#mini').innerHTML = `${av(ME(),38)}<div><b>${esc(ME().h)}</b><small>${esc(ME().n)}</small></div>`;
   badges();
   if (chartRO) chartRO.disconnect();
   if ($('#chart')) { chartRO = new ResizeObserver(drawChart); chartRO.observe($('#chart')); }
   if (reelIO) reelIO.disconnect();
-  if (v === 'reels') { reelIO = new IntersectionObserver(es => es.forEach(e => { const vd = e.target.querySelector('video'); if (!vd) return; vd.muted = S.muted; e.isIntersecting ? vd.play().catch(() => {}) : vd.pause(); }), {threshold:.6});
+  if (v === 'reels') { reelIO = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('vis', e.isIntersecting); const vd = e.target.querySelector('video'); if (!vd) return; vd.muted = S.muted; e.isIntersecting ? vd.play().catch(() => {}) : vd.pause(); }), {threshold:.6});
     document.querySelectorAll('.reel').forEach(r => reelIO.observe(r)); }
   const ms = $('#msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
   observeViews(); observeMore(); profileMusic();
@@ -1918,7 +1943,7 @@ addEventListener('popstate', e => { if (!ov.hidden) { ovTok = 0; if ($('#dirprev
   if (e.state && e.state.ovdead) { onDead = true; deadHash = location.hash; return; }
   // al cambiar de #sección el navegador también avisa con popstate: solo saltamos cuando Atrás no cambió la sección
   if (onDead) { onDead = false; if (location.hash === deadHash) history.back(); } });
-function openOv(html){ const was = ov.hidden; if (was) { ovFrom = document.activeElement; if ($('#gate').hidden) { ovTok = Date.now(); try { history.pushState({ov:ovTok}, ''); } catch (e) { ovTok = 0; } } } ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
+function openOv(html){ const was = ov.hidden; if (was) { mutOpen = mutTick; ovFrom = document.activeElement; if ($('#gate').hidden) { ovTok = Date.now(); try { history.pushState({ov:ovTok}, ''); } catch (e) { ovTok = 0; } } } ov.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden';
   const h = ov.querySelector('h2,h1,[aria-label]'); ov.setAttribute('aria-label', h ? (h.getAttribute('aria-label') || h.textContent.trim()).slice(0, 80) : 'Ventana');
   if (was) requestAnimationFrame(() => { if (ov.hidden || ov.contains(document.activeElement)) return;
     const f = ov.querySelector('[data-act=close]') || ov.querySelector('button,a[href],[tabindex="0"]');
@@ -1933,7 +1958,9 @@ function hideOv(){ clearTimeout(timer); ST = null; ov.hidden = true; ov.innerHTM
   const f = ovFrom; ovFrom = null; if (!f || !f.focus || f === document.body) return;
   const key = f.dataset && f.dataset.act ? `[data-act="${CSS.escape(f.dataset.act)}"]` + (f.dataset.id ? `[data-id="${CSS.escape(f.dataset.id)}"]` : f.dataset.u ? `[data-u="${CSS.escape(f.dataset.u)}"]` : '') : '';
   setTimeout(() => { if (!ov.hidden) return; const t = f.isConnected ? f : key && document.querySelector('#view ' + key + ', #right ' + key); if (t) t.focus({preventScroll:true}); }, 0); }
-function closeOv(){ if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); render(); }
+let mutTick = 0, mutOpen = -1;
+matchMedia('(max-width:1180px)').addEventListener('change', e => { if (!e.matches && $('#gate').hidden) render(); });
+function closeOv(){ if ($('#dirprev') && !DIR.live) dirStopStream(); const ch = mutTick !== mutOpen; hideOv(); if (ch || pend) render(); }
 const openPost = id => openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar">${ic('x')}</button>${postCard(P(id))}</div>`);
 const sheet = items => openOv(`<div class="sheet" role="menu">${items.map(([t,a,extra,cls]) => `<button role="menuitem" class="${cls||''}" data-act="${a}" ${extra||''}>${t}</button>`).join('')}<button role="menuitem" data-act="close">Cancelar</button></div>`);
 
@@ -1974,10 +2001,10 @@ function hlRow(id, me, locked){
 }
 function hlSave(list){
   list = list.slice(0, hlCap.n).map(h => ({id:h.id, t:String(h.t || 'Destacada').slice(0, 20), items:h.items.slice(0, hlCap.items)})).filter(h => h.items.length);
-  if (LIVE) { MY.profile.hl = list; putMy('profile'); rebuild(true); } else { S.hl = list; save(); }
+  if (LIVE) { MY.stories.hl = list; putMy('stories'); if (MY.profile && MY.profile.hl) { delete MY.profile.hl; putMy('profile'); } rebuild(true); } else { S.hl = list; save(); }
 }
 function hlCandidates(){
-  const act = myActiveStories().filter(x => !x.close), arch = archStories();
+  const act = myActiveStories().filter(x => !x.close), arch = archStories().filter(x => !x.close);
   const seen = new Set(), out = [];
   [...act, ...arch].forEach(x => { const k = (x.a || x.img || 's' + x.s) + '|' + x.ts; if (seen.has(k)) return; seen.add(k); out.push(x); });
   return out.sort((a, b) => b.ts - a.ts).slice(0, 60);
@@ -2106,7 +2133,7 @@ window.SERAFINE_HERO = () => `<aside class="ghero" aria-label="Qué es Serafine"
   <div class="gh-brand">${logo3d(64)}<span><b>Serafine</b><small>social</small></span></div>
   <h1 class="gh-t">Tu mundo, <em>con estilo.</em></h1>
   <p class="gh-l">La red social para compartir tu día, crecer como creador y conectar con marcas.</p>
-  <div class="gh-pics" aria-hidden="true"><figure class="p1"><img src="img/valeria-playa.jpg" alt=""><span class="gh-chip">♡ 12,5 mil</span></figure><figure class="p2"><img src="img/amigos-terraza.jpg" alt=""><span class="gh-chip live">● En directo</span></figure><figure class="p3"><img src="img/camila-lino.jpg" alt=""><span class="gh-chip">★ Mejores amigos</span></figure></div>
+  <div class="gh-pics" aria-hidden="true"><figure class="p1"><img src="img/h-valeria-playa.webp" alt="" width="420" height="525" decoding="async"><span class="gh-chip">♡ 12,5 mil</span></figure><figure class="p2"><img src="img/h-amigos-terraza.webp" alt="" width="420" height="525" decoding="async"><span class="gh-chip live">● En directo</span></figure><figure class="p3"><img src="img/h-camila-lino.webp" alt="" width="420" height="525" decoding="async"><span class="gh-chip">★ Mejores amigos</span></figure></div>
   <ul class="gh-who">
     <li><span>${ic('user')}</span><div><b>Para ti y tus amigos</b><small>Historias, mensajes, destacadas y tu lista de mejores amigos.</small></div></li>
     <li><span>${ic('wand')}</span><div><b>Para creadores</b><small>Directos con invitados, filtros pro, panel y suscripciones.</small></div></li>
@@ -2212,7 +2239,7 @@ document.addEventListener('click', e => {
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
     case 'report': report(id, uid); break;
-    case 'block': S.blocked.add(uid); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
+    case 'block': S.blocked.add(uid); if (S.chat != null && S.convos[S.chat] && S.convos[S.chat].u === uid) S.chat = null; if (LIVE) { const k = uidOf(uid); delete (MY.acts.follows||{})[k]; delete (MY.acts.subs||{})[k]; (MY.acts.frej = MY.acts.frej || {})[k] = Date.now(); if (MY.acts.fapp) delete MY.acts.fapp[k]; putMy('acts'); rebuild(true); } else { S.fol.delete(uid); S.subs.delete(uid); } save(); hideOv(); if (S.pu === uid) S.pu = null; render(); toast('Bloqueaste a ' + U(uid).h + '. No verás su contenido.'); break;
     case 'unblock': S.blocked.delete(uid); save(); render(); toast('Desbloqueaste a ' + U(uid).h); break;
     case 'unhide': S.hidden.clear(); save(); render(); break;
     case 'story': openStories(STORIES(), +b.dataset.i); break;
@@ -2228,7 +2255,7 @@ document.addEventListener('click', e => {
     case 'hledit': clearTimeout(timer); hlEditor(+b.dataset.i); break;
     case 'hlopen': hlOpen(b.dataset.u, +b.dataset.i); break;
     case 'hladd': { const fr = curFrame(); if (!fr) break; clearTimeout(timer); hlAddTo(fr); break; }
-    case 'hladdarch': { const x = archStories()[+b.dataset.k]; if (x) hlAddTo(x); break; }
+    case 'hladdarch': { const x = archStories()[+b.dataset.k]; if (x && !x.close) hlAddTo(x); break; }
     case 'hlput': { const x = HLPICK[0]; if (!x) break; const hs = clone(hlsOf('yo'));
       if (b.dataset.i === 'new') { if (hs.length >= hlCap.n) { toast('Puedes tener hasta ' + hlCap.n + ' destacadas'); break; }
         openOv(`<div class="modal"><button class="x" data-act="close" aria-label="Cerrar" style="background:var(--soft);color:var(--ink)">${ic('x')}</button><form class="in" id="hlnf" novalidate><h2>Nueva destacada</h2><label class="field"><span>Nombre</span><input name="t" maxlength="20" required placeholder="Viajes, Looks, Detrás de cámara…" autofocus></label><button class="btn block">Crear y añadir</button></form></div>`); setTimeout(() => { const i = $('#hlnf input'); if (i) i.focus(); }, 30); break; }
@@ -2326,9 +2353,9 @@ document.addEventListener('click', e => {
     case 'legal': { const g = $('#gate').hidden; openOv(`<div class="modal"><div class="in"><p class="legal">${esc(LEGAL[b.dataset.k])}</p><button class="btn block" data-act="${g?'close':'legalok'}">Entendido</button></div></div>`); ov.style.zIndex = 75; break; }
     case 'legalok': hideOv(); ov.style.zIndex = ''; break;
     case 'logoutask': sheet([['Cerrar sesión', 'logoutgo', '', 'danger']]); break;
-    case 'logoutgo': hideOv(); if (LIVE && typeof window.SERAFINE_SIGNOUT === 'function') window.SERAFINE_SIGNOUT(); else { S.reg = false; save(); showGate(); } break;
+    case 'logoutgo': hideOv(); if (LIVE && typeof window.SERAFINE_SIGNOUT === 'function') { savePrivateNow(); const wait = () => Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 30) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } else { S.reg = false; save(); showGate(); } break;
     case 'logout': S.reg = false; save(); showGate(); break;
-    case 'signout': if (typeof window.SERAFINE_SIGNOUT === 'function') window.SERAFINE_SIGNOUT(); break;
+    case 'signout': if (typeof window.SERAFINE_SIGNOUT === 'function') { savePrivateNow(); const wait = () => Object.values(wq).some(q => q.busy || q.next); let n = 0; const go = () => (wait() && n++ < 30) ? setTimeout(go, 100) : window.SERAFINE_SIGNOUT(); go(); } break;
     case 'delacct': sheet([['Eliminar mi cuenta y todo mi contenido para siempre','delacctok','','danger']]); break;
     case 'delacctok': hideOv(); toast('Eliminando tu cuenta…'); Promise.resolve(window.SERAFINE_DELETE && window.SERAFINE_DELETE()).catch(() => toast('No se pudo eliminar la cuenta. Inténtalo de nuevo.')); break;
     case 'reset': sheet([['Sí, borrar todo','resetok','','danger']]); break;
@@ -2571,7 +2598,7 @@ const okFilter = f => FILTERS.some(x => x[1] === f) ? f : 'none';
 
 /* escritura: un documento completo a la vez, combinando ráfagas */
 const wq = {};
-function put(path, data){
+function put(path, data, k){
   const q = wq[path] || (wq[path] = {busy:false, next:null});
   q.next = clone(data);
   if (q.busy) return;
@@ -2584,14 +2611,17 @@ function put(path, data){
           toast(c === 'quota_exceeded' ? 'No se pudo guardar: se alcanzó el límite de espacio. Borra publicaciones antiguas o escribe a soporte.' : c === 'invalid_argument' ? 'Tu acceso a Serafine es de solo lectura.' : 'No se pudo guardar. Revisa tu conexión.');
           console.warn('db', path, e); break; } } }
     q.busy = false;
+    if (k && !q.next) dirty.delete(k);   // ya guardado: lo siguiente que llegue del servidor (otro dispositivo) se aplica
   })();
 }
 /* nunca se escribe un documento propio antes de haberlo leído del servidor: así no se borra lo que ya había (seguidos, me gusta…) */
 const pendingMy = new Set();
-function putMy(k){ if (LIVE && !loaded.has(k)) { pendingMy.add(k); return; } dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k]); }
+function putMy(k){ mutTick++; if (LIVE && !loaded.has(k)) { pendingMy.add(k); return; } dirty.add(k); put(MYPATH[k] + '/' + MEID, MY[k], k); }
 let PRIV_OK = false;
 let pvt = null;
-function savePrivate(){ if (LIVE && !PRIV_OK) return; clearTimeout(pvt); pvt = setTimeout(() => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}}), 700); }
+function savePrivateNow(){ if (pvt) { clearTimeout(pvt); pvt = 0; privPut(); } }
+const privPut = () => put('data/users/' + MEID + '/state', {archS:(S.archS || []).slice(0, 80), blocked:[...S.blocked], cols:S.cols, hidden:[...S.hidden], set:S.set, readAt:S.readAt, seen:[...S.seen], dmRead:S.dmRead || {}});
+function savePrivate(){ if (LIVE && !PRIV_OK) return; clearTimeout(pvt); pvt = setTimeout(() => { pvt = 0; privPut(); }, 700); }
 function modWrite(fn){
   const apply = cur => { const m = clone(cur); fn(m); R.mod = m; put('mod/state', m); rebuild(); scheduleRender(); };
   if (!LIVE) return apply(R.mod);
@@ -2613,7 +2643,7 @@ async function upload(blob){
 }
 
 /* reconstruye la vista a partir de los datos compartidos */
-function rebuild(quiet){
+function rebuild(quiet){ mutTick++;
   const prof = {...R.profiles}; if (MY.profile) prof[MEID] = MY.profile;
   const posts = {...R.posts, [MEID]:MY.posts}, acts = {...R.acts, [MEID]:MY.acts}, coms = {...R.comments, [MEID]:MY.comments}, sts = {...R.stories, [MEID]:MY.stories};
   /* historias de mejores amigos: solo llegan las de quienes te tienen en su lista (lo decide el servidor) */
@@ -2622,14 +2652,20 @@ function rebuild(quiet){
   const ver = R.mod.verified || {}, hid = R.mod.hidden || {}, susp = R.mod.susp || {}, bad = R.mod.bad || {};
   const privOf = u => !!(prof[u] && prof[u].priv), fts = (u, t) => +(((acts[u] || {}).follows || {})[t]) || 0;
   const rejected = (t, u) => +(((acts[t] || {}).frej || {})[u] || 0) >= fts(u, t) && fts(u, t) > 0;
-  const approved = (t, u) => u === t || (!rejected(t, u) && (!privOf(t) || !!(((acts[t] || {}).fapp || {})[u])));
+  const appTs = (t, u) => +(((acts[t] || {}).fapp || {})[u]) || 0;
+  // aprobación válida solo para el seguimiento actual: si alguien deja de seguir y vuelve, tiene que pedirlo otra vez
+  const approved = (t, u) => u === t || (!rejected(t, u) && (!privOf(t) || (appTs(t, u) > 0 && appTs(t, u) >= fts(u, t))));
+  // si cambia qué cuentas privadas puedo ver (me aceptan, me quitan, una cuenta pasa a privada o pública), se vuelven a pedir sus publicaciones e historias
+  if (LIVE && MEID) { const sig = Object.keys(prof).filter(t => t !== MEID && privOf(t)).map(t => t + (fts(MEID, t) && approved(t, MEID) ? '+' : '-')).sort().join(',');
+    if (rebuild.vis !== undefined && rebuild.vis !== sig && typeof window.SERAFINE_REFRESH === 'function') { clearTimeout(rebuild.vt); rebuild.vt = setTimeout(() => window.SERAFINE_REFRESH(['posts', 'stories', 'cstories', 'comments']), 400); }
+    rebuild.vis = sig; }
   const followers = {};
   Object.entries(acts).forEach(([u, x]) => Object.entries((x && x.follows) || {}).forEach(([t, ts]) => { if (prof[t] && t !== u && approved(t, u)) (followers[t] = followers[t] || []).push([u, +ts || 0]); }));
   const users = {};
   Object.entries(prof).forEach(([u, p]) => { if (!p || !p.h) return;
     users[idOf(u)] = {id:idOf(u), uid:u, h:str(p.h, 30).toLowerCase(), n:str(p.n, 40) || str(p.h, 30), hue:(+p.hue || 0) % 360, cat:str(p.cat, 40) || 'Creador de contenido', bio:str(p.bio, 150),
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
-      hl:(Array.isArray(p.hl) ? p.hl : []).slice(0, 12).filter(h => h && Array.isArray(h.items) && h.items.length).map(h => ({id:str(h.id, 12), t:str(h.t, 20) || 'Destacada', items:h.items.slice(0, 30).filter(x => x && typeof x === 'object')})),
+      hl:(Array.isArray((((u === MEID ? MY.stories : (R.stories || {})[u]) || {}).hl)) ? (u === MEID ? MY.stories : R.stories[u]).hl : Array.isArray(p.hl) ? p.hl : []).slice(0, 12).filter(h => h && Array.isArray(h.items) && h.items.length).map(h => ({id:str(h.id, 12), t:str(h.t, 20) || 'Destacada', items:h.items.slice(0, 30).filter(x => x && typeof x === 'object')})),
       av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
       type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], member:memberActive((R.mod.members || {})[u]), song:cleanSong(p.song),
       vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), link2:safeUrl(p.vr.link2), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
@@ -2685,7 +2721,7 @@ function bubble(c, m){
     + (m.a ? `<button type="button" class="dmimg" data-act="dmimg" data-src="${esc(mediaSrc(m.a))}" aria-label="Ver foto"><img src="${esc(mediaSrc(m.a))}" alt="Foto" loading="lazy"></button>` : '')
     + (m.v ? `<div class="vn"><audio controls preload="none" src="${esc(mediaSrc(m.v))}"></audio>${m.d ? `<small>${fmtDur(m.d)}</small>` : ''}</div>` : '')
     + (m.t ? `<span class="tx">${linkify(m.t)}</span>` : '');
-  return `<div class="bub ${m.me?'me':''} ${onlyImg?'media':''} ${rx.length?'hasrx':''}" data-k="${esc(m.k)}">${inner}<small>${hhmm(m.ts)}</small>${rx.length ? `<span class="rxs">${rx.join('')}</span>` : ''}<button type="button" class="bm" data-act="dmmenu" data-k="${esc(m.k)}" aria-label="Opciones del mensaje">···</button></div>`;
+  return `<div class="bub ${m.me?'me':''} ${onlyImg?'bphoto':''} ${rx.length?'hasrx':''}" data-k="${esc(m.k)}">${inner}<small>${hhmm(m.ts)}</small>${rx.length ? `<span class="rxs">${rx.join('')}</span>` : ''}<button type="button" class="bm" data-act="dmmenu" data-k="${esc(m.k)}" aria-label="Opciones del mensaje">···</button></div>`;
 }
 const curChat = () => S.chat !== null ? S.convos[S.chat] : null;
 const dmMsg = k => { const c = curChat(); return c && c.m.find(m => m.k === k); };
@@ -2696,7 +2732,7 @@ function dmReact(k, e){ const c = curChat(), m = dmMsg(k); if (!c || !m || m.hin
   hideOv(); render(); }
 function dmDelete(k){ const c = curChat(), m = dmMsg(k); if (!c || !m || !m.me) return;
   c.m = c.m.filter(x => x !== m);
-  if (LIVE && DMON()) window.SERAFINE_DM.del(uidOf(c.u), m.k).catch(() => toast('No se pudo eliminar.')); else save();
+  if (LIVE && DMON()) { window.SERAFINE_DM.del(uidOf(c.u), m.k).then(() => { if (AST) [m.a, m.v].forEach(a => a && /^[\w-]+$/.test(a) && AST.delete(a).catch(() => {})); }).catch(() => toast('No se pudo eliminar.')); } else save();
   hideOv(); toast('Mensaje eliminado'); render(); }
 function dmSendMsg(msg, c0){ const c = c0 || curChat(); if (!c) return;
   const rp = S.dmReply && S.dmReply.conv === (c.conv || c.u) ? S.dmReply : null;
@@ -2788,7 +2824,7 @@ function liveNotifs(){
     Object.entries(x.clikes || {}).forEach(([cid, ts]) => { if (myC.has(cid)) out.push({u:idOf(u), t:'le gustó tu comentario.', ts:+ts || 0, p:(MY.comments.items[cid] || {}).p}); });
     Object.entries(x.sr || {}).forEach(([sid, ts]) => { if (mySt.has(sid)) out.push({u:idOf(u), t:'reaccionó a tu historia.', ts:+ts || 0}); }); });
   S.posts.forEach(p => { if (p.u !== 'yo' && p.tags.includes('yo') && visible(p)) out.push({u:p.u, t:'te etiquetó en una publicación.', ts:p.ts, p:p.id}); });
-  Object.keys(MY.acts.follows || {}).forEach(t => { const ok = +(((LV.acts[t] || {}).fapp || {})[MEID]) || 0; if (ok && S.users[idOf(t)] && S.users[idOf(t)].priv) out.push({u:idOf(t), t:'aceptó tu solicitud de seguimiento.', ts:ok}); });
+  Object.keys(MY.acts.follows || {}).forEach(t => { const ok = +(((LV.acts[t] || {}).fapp || {})[MEID]) || 0; if (ok && ok >= (+(MY.acts.follows || {})[t] || 0) && S.users[idOf(t)] && S.users[idOf(t)].priv) out.push({u:idOf(t), t:'aceptó tu solicitud de seguimiento.', ts:ok}); });
   const vs = verState(); if (vs.st === 'aprobada') out.push({u:'yo', sys:1, t:'¡Tu cuenta ya está verificada! La insignia aparece junto a tu nombre.', ts:+(R.mod.verified || {})[MEID] || 0});
   if (vs.st === 'rechazada') out.push({u:'yo', sys:1, t:'No aprobamos tu verificación: ' + vs.reason + '. Puedes volver a solicitarla desde Ajustes.', ts:vs.ts || 0});
   return out.filter(n => n.sys || (S.users[n.u] && !S.blocked.has(n.u) && n.u !== 'yo')).sort((a, b) => b.ts - a.ts).slice(0, 100);
@@ -2934,7 +2970,7 @@ async function livePublishStory(s, btn, review){
   const close = !!s.close && closeList().length > 0, coll = close ? 'cstories' : 'stories';
   if (close) { try { await closeSync(true); } catch (e) { if (btn) { btn.disabled = false; btn.textContent = 'Compartir historia'; } return toast('No pudimos preparar tu lista de mejores amigos. Inténtalo otra vez.'); } }
   const gone = Object.entries(MY[coll].items || {}).filter(([, x]) => x && Date.now() - x.ts >= 24*H);
-  if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
+  if (gone.length) { S.archS = [...(S.archS || []), ...gone.map(([sid, x]) => ({sid, m:x.m, txt:String(x.txt || '').slice(0, 80), loc:x.loc || null, ts:+x.ts, ...(coll === 'cstories' ? {close:1} : {})}))].sort((a, b) => b.ts - a.ts).slice(0, 80); savePrivate(); }
   const items = Object.fromEntries(Object.entries(MY[coll].items || {}).filter(([, x]) => x && Date.now() - x.ts < 24*H));
   const sid = uid36(), lt = String(s.loc || '').trim().slice(0, 60), lon = !!lt && (s.locOn ?? stLocDef());
   items[sid] = {m, ...(s.ai ? {ai:1} : {}), txt:s.txt.trim(), poll:s.poll ? {q:s.q.trim(), a:s.a.trim() || 'Sí', b:s.b.trim() || 'No'} : null, ...(lon ? {loc:lt} : {}), ts:Date.now()};
@@ -2953,6 +2989,9 @@ let rq = false, pend = false;
 function scheduleRender(){
   if (rq) return; rq = true;
   requestAnimationFrame(() => { rq = false; const a = document.activeElement;
+    const chatIn = a && a.closest && a.closest('#dmf') && a.matches('input');
+    if (chatIn && ov.hidden && $('#gate').hidden) { const v = a.value, s0 = a.selectionStart, s1 = a.selectionEnd; pend = false; render();
+      const n = $('#dmf input[name=t]'); if (n) { n.value = v; n.focus({preventScroll:true}); try { n.setSelectionRange(s0, s1); } catch (e) {} } return; }
     if ((a && a.matches && a.matches('input,textarea,select') && $('#view').contains(a)) || !ov.hidden || !$('#gate').hidden) { pend = true; if (!ov.hidden) refreshOpen(); return; }
     pend = false; render(); });
 }
@@ -3008,6 +3047,7 @@ async function boot(){
     if (my && !dirty.has(my) && o[MEID]) { const v = clone(o[MEID]); MY[my] = my === 'profile' ? v : {...MY[my], ...v}; if (my !== 'profile' && my !== 'acts') MY[my].items = MY[my].items || {}; }
     if (my && !snap.metadata.fromCache) { loaded.add(my); if (pendingMy.delete(my)) putMy(my); }
     if (key === 'profiles' && !ready && !snap.metadata.fromCache) { ready = true; clearTimeout(slow); hideBoot(); rebuild(true); render(); if (!MY.profile || !MY.profile.h) showGate(me.name || ''); else deepLink();
+      if (MY.profile && Array.isArray(MY.profile.hl)) { if (!Array.isArray(MY.stories.hl)) MY.stories.hl = MY.profile.hl; delete MY.profile.hl; putMy('stories'); putMy('profile'); }
       if (DMON()) { window.SERAFINE_DM.listen(rows => { DMROWS = rows; buildConvos(); scheduleRender(); }); if (window.SERAFINE_DM.onTyping) window.SERAFINE_DM.onTyping(onTyping); } return; }
     rebuild();
   }, err => { console.warn(col, err); if (key === 'profiles' && !ready) { clearTimeout(slow); bootScreen('No pudimos abrir la comunidad en este momento.', true); } }));
@@ -4750,7 +4790,7 @@ function updBanner(){ if ($('#updbar')) return; const d = document.createElement
   d.innerHTML = '<span>✨ Hay una versión nueva de Serafine</span><button type="button" data-act="updnow">Actualizar</button>'; document.body.appendChild(d); }
 function updCheck(){
   if (!window.SERAFINE_BUILD || document.visibilityState !== 'visible') return;
-  fetch('index.html?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.text() : '').then(t => { const m = t.match(/SERAFINE_BUILD='([0-9a-f]+)'/);
+  fetch('version.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(j => { const m = j && /^[0-9a-f]{8}$/.test(j.b) ? [0, j.b] : null;
     if (!m || m[1] === window.SERAFINE_BUILD) return; if (DIR.live || DIR.hostId) { UPD_WAIT = true; return; } updBanner(); }).catch(() => {});
 }
 setInterval(updCheck, 90000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); });
@@ -4813,7 +4853,7 @@ function archToggle(id){
   toast(on ? 'Publicación archivada: ya no sale en tu perfil y solo tú la ves en Archivo' : 'La publicación vuelve a tu perfil ♡');
 }
 function archStories(){
-  if (LIVE) return (S.archS || []).map(x => ({...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0})).sort((a, b) => b.ts - a.ts);
+  if (LIVE) return (S.archS || []).map(x => ({...cleanMedia(x.m), txt:str(x.txt, 80), ts:+x.ts || 0, close:!!x.close})).sort((a, b) => b.ts - a.ts);
   return S.myStories.filter(s => Date.now() - s.ts >= 24*H).sort((a, b) => b.ts - a.ts);
 }
 const archEmpty = (b, t) => `<div class="dir-empty"><b>${b}</b><small>${t}</small></div>`;
@@ -4825,7 +4865,7 @@ VIEWS.archivo = function(){
   const body = t === 'posts'
     ? (posts.length ? `<div class="arch-grid">${posts.map(p => `<div class="arch-it"><button class="cell" data-act="open" data-id="${esc(p.id)}" aria-label="Abrir publicación archivada">${one(p.m[0], p.f, true)}</button><button class="pill yes" data-act="archpost" data-id="${esc(p.id)}">Mostrar en el perfil</button></div>`).join('')}</div>`
       : archEmpty('Aún no has archivado publicaciones', 'En el menú ··· de cualquiera de tus publicaciones elige «Archivar». Desaparece de tu perfil sin borrarse y la recuperas cuando quieras.'))
-    : (sts.length ? `<div class="arch-grid st">${sts.map((s, k) => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}<button class="pill yes" data-act="hladdarch" data-k="${k}">★ Destacar</button></div>`).join('')}</div>`
+    : (sts.length ? `<div class="arch-grid st">${sts.map((s, k) => `<div class="arch-st"><span class="arch-date">${fecha(s.ts)}</span>${one(s, 'none', true)}${s.txt ? `<small>${esc(s.txt)}</small>` : ''}${s.close ? '<small class="note">Mejores amigos</small>' : `<button class="pill yes" data-act="hladdarch" data-k="${k}">★ Destacar</button>`}</div>`).join('')}</div>`
       : archEmpty('Tu archivo de historias está vacío', 'Cuando tus historias cumplen 24 horas se guardan aquí solas, para que no pierdas ningún recuerdo.'));
   return `<div class="wrap"><div class="pad"><a class="backl" href="#ajustes">‹ Configuración y actividad</a><h1>Archivo</h1><p class="lead">🔒 Solo tú puedes ver lo que hay en tu archivo.</p>
     <div class="seg" role="tablist" style="max-width:440px;margin:0 0 18px"><button role="tab" class="${t === 'posts' ? 'on' : ''}" data-act="archtab" data-t="posts">Publicaciones · ${posts.length}</button><button role="tab" class="${t === 'stories' ? 'on' : ''}" data-act="archtab" data-t="stories">Historias · ${sts.length}</button></div>
@@ -4850,7 +4890,7 @@ document.addEventListener('click', e => {
 let LOGO_N = 0;
 function logo3d(size, mode){
   const n = ++LOGO_N, still = matchMedia('(prefers-reduced-motion: reduce)').matches, big = size >= 90;
-  const spin = still ? '' : '<animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="indefinite"/>';
+  const spin = still ? '' : '<animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="1"/>';
   return `<span class="sl ${mode === 'mini' ? 'sl-mini' : ''} ${big ? 'draw' : ''}" style="--s:${size}px" role="img" aria-label="Logo de Serafine"><svg viewBox="0 0 100 100" aria-hidden="true">
 <defs><linearGradient id="slA${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb8a6"/><stop offset=".5" stop-color="#c3a4ff"/><stop offset="1" stop-color="#8fd0ff"/>${spin}</linearGradient>
 <linearGradient id="slG${n}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf6e"/><stop offset=".5" stop-color="#fff0bd"/><stop offset="1" stop-color="#ffbf55"/></linearGradient></defs>
