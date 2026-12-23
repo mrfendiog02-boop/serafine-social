@@ -1077,6 +1077,13 @@ video.camv,#camv,.cam video{object-fit:cover}
 
 <div id="overlay" class="ov" role="dialog" aria-modal="true" hidden></div>
 <div id="gate" class="gate" role="region" aria-label="Entrar a Serafine" hidden></div><div id="srlive" class="vh" aria-live="polite"></div>
+<script>
+/* mientras se ve la pantalla de entrada o registro, lo de detrás no se puede tocar ni recorrer con el teclado */
+(() => { const sync = () => { const on = [...document.querySelectorAll('#gate, #login')].some(g => !g.hidden);
+    document.querySelectorAll('header.top, #shell, nav.bottom').forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); };
+  const mo = new MutationObserver(sync); const watch = () => document.querySelectorAll('#gate, #login').forEach(g => { if (!g.__inw) { g.__inw = 1; mo.observe(g, {attributes:true, attributeFilter:['hidden']}); } });
+  new MutationObserver(() => { watch(); sync(); }).observe(document.body, {childList:true}); watch(); sync(); })();
+</script>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1136,10 +1143,10 @@ video.camv,#camv,.cam video{object-fit:cover}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='d8915e79'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='29da1676'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=d8915e79"></script>
-<script src="auth.js?v=d8915e79"></script>
+<script src="config.js?v=29da1676"></script>
+<script src="auth.js?v=29da1676"></script>
 <script>
 {
 /* =========================================================
@@ -1637,9 +1644,9 @@ const VIEWS = {
         ${links.length ? `<div class="links">${links.map(l => `<a href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener noreferrer">${ic('link')} ${esc(l.t || new URL(safeUrl(l.u)).hostname)}</a>`).join('')}</div>` : ''}</div>
       ${!me && u.price && !u.brand ? `<div class="subbox"><div><b>Comunidad de ${esc(u.n.split(' ')[0])}</b><p class="note" style="margin:2px 0 0">Contenido exclusivo para su comunidad. Por ahora no se cobra nada: los pagos se activan con el servidor propio.</p></div><button class="btn ${S.subs.has(id)?'ghost':''}" data-act="sub" data-u="${id}">${S.subs.has(id) ? 'Suscrito' : 'Suscribirme · '+money(u.price)+'/mes'}</button></div>` : ''}
       <div class="pad"><div class="stats">
-        <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? S.posts.filter(p => p.u === id && !p.arch && !p.modHidden && p.ts <= Date.now()).length : posts.length + reels.length}</b><small>publicaciones</small></div>
-        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="followers"><span class="si">${ic('heart')}</span><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></button>
-        <button class="stat btn-stat" data-act="flist" data-u="${id}" data-k="following"><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).filter(t => (LV.followers[t] || []).some(f => f[0] === u.uid)).length : num(200 + u.hue)}</b><small>seguidos</small></button>
+        <div class="stat"><span class="si">${ic('grid')}</span><b>${locked ? num(+u.pc || 0) : posts.length + reels.length}</b><small>publicaciones</small></div>
+        <${locked ? 'div' : 'button'} class="stat ${locked ? '' : 'btn-stat'}" ${locked ? '' : `data-act="flist" data-u="${id}" data-k="followers"`}><span class="si">${ic('heart')}</span><b>${num(u.fol + (!LIVE && !me && S.fol.has(id) ? 1 : 0))}</b><small>seguidores</small></${locked ? 'div' : 'button'}>
+        <${locked ? 'div' : 'button'} class="stat ${locked ? '' : 'btn-stat'}" ${locked ? '' : `data-act="flist" data-u="${id}" data-k="following"`}><span class="si">${ic('user')}</span><b>${me ? S.fol.size : LIVE ? Object.keys((LV.acts[u.uid]||{}).follows||{}).filter(t => (LV.followers[t] || []).some(f => f[0] === u.uid)).length : num(200 + u.hue)}</b><small>seguidos</small></${locked ? 'div' : 'button'}>
         <div class="stat"><span class="si">${ic('spark')}</span><b>${num(likes)}</b><small>Me gusta</small></div>
       </div>
       ${hlRow(id, me, locked)}</div>
@@ -1919,9 +1926,9 @@ document.addEventListener('keydown', e => { const c = e.target.closest && e.targ
 // Enlaces compartidos: #p/<publicación> abre la publicación, #u/<usuario> abre el perfil
 function deepLink(){ const h = decodeURIComponent(location.hash.slice(1)); let m;
   if ((m = h.match(/^p\/([\w-]{1,40})$/))) { const id = m[1]; history.replaceState(null, '', '#inicio'); render(); if (P(id) && visible(P(id))) openPost(id); else if (LIVE && !S.deepTry) { S.deepP = id; S.deepAt = Date.now(); setTimeout(() => rebuild(true), 6500); } else toast('Esa publicación ya no está disponible'); return true; }
-  if ((m = h.match(/^u\/([a-z0-9._]{1,30})$/i))) { const u = Object.values(S.users).find(x => x.h === m[1].toLowerCase()); history.replaceState(null, '', '#perfil'); if (u) goProfile(u.id); else if (LIVE && !S.deepTry) { S.deepU = m[1].toLowerCase(); S.deepAt = Date.now(); setTimeout(() => rebuild(true), 6500); render(); } else { render(); toast('No encontramos a @' + m[1]); } return true; }
+  if ((m = h.match(/^u\/([a-z0-9._]{1,30})$/i))) { const u = Object.values(S.users).find(x => x.h === m[1].toLowerCase()); if (u) { if (u.h !== m[1]) history.replaceState(history.state, '', '#u/' + u.h); S.pu = u.id === 'yo' ? null : u.id; S.tab = S.puPrev === S.pu ? S.tab : 'posts'; S.puPrev = S.pu; S.colOpen = null; render(); return true; } if (LIVE && !S.deepTry) { S.deepU = m[1].toLowerCase(); S.deepAt = Date.now(); setTimeout(() => rebuild(true), 6500); render(); } else { history.replaceState(null, '', '#perfil'); S.pu = null; render(); toast('No encontramos a @' + m[1]); } return true; }
   return false; }
-function currentView(){ return VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio'; }
+function currentView(){ const h = location.hash.slice(1); return VIEWS[h] ? h : /^u\//.test(h) ? 'perfil' : 'inicio'; }
 function render(){
   const v = currentView();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === v && (v !== 'perfil' || !S.pu)));
@@ -2208,7 +2215,8 @@ function like(id, only){ const p = P(id); if (!p) return toast('Esta publicació
   if (LIVE) { const L = MY.acts.likes || (MY.acts.likes = {}); if (L[id]) delete L[id]; else { L[id] = Date.now(); if (p.u !== 'yo') pushNotify(uidOf(p.u), 'like', id); } putMy('acts'); rebuild(true); return refreshPost(id); }
   p.liked = !p.liked; p.likes += p.liked ? 1 : -1; save(); refreshPost(id); }
 function slide(car, dir){ car.scrollBy({left: dir*car.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
-function goProfile(uid){ S.pu = uid === 'yo' ? null : uid; S.tab = 'posts'; S.colOpen = null; if (!ov.hidden) hideOv(); location.hash === '#perfil' ? (render(), scrollTo(0,0)) : (location.hash = 'perfil'); }
+/* cada perfil tiene su dirección (#u/usuario): Atrás, recargar y copiar el enlace llevan al mismo perfil */
+function goProfile(uid){ S.pu = uid === 'yo' ? null : uid; S.tab = 'posts'; S.colOpen = null; if (!ov.hidden) hideOv(); const want = S.pu && S.users[S.pu] ? '#u/' + S.users[S.pu].h : '#perfil'; location.hash === want ? (render(), scrollTo(0,0)) : (location.hash = want.slice(1)); }
 function readImage(file, max, cb){
   const fr = new FileReader();
   fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
@@ -2280,7 +2288,7 @@ document.addEventListener('click', e => {
     case 'menu': { const p = P(id), own = p.u === 'yo';
       sheet(own ? [['Editar publicación','editpost',`data-id="${id}"`],[P(id) && P(id).arch ? 'Mostrar en el perfil' : 'Archivar','archpost',`data-id="${id}"`],['Copiar enlace','copylink',`data-id="${id}"`],['Eliminar publicación','delask',`data-id="${id}"`,'danger']]
         : [['No me interesa','notint',`data-id="${id}"`],['¿Por qué veo esto?','whythis',`data-id="${id}"`],['Ir al perfil','prof',`data-u="${p.u}"`],['Copiar enlace','copylink',`data-id="${id}"`],[S.fol.has(p.u)?'Dejar de seguir':'Seguir','follow',`data-u="${p.u}"`],['Reportar','report',`data-id="${id}" data-u="${p.u}"`,'danger'],['Bloquear a '+esc(U(p.u).h),'block',`data-u="${p.u}"`,'danger'], ...(LIVE && ADMIN ? [['Ocultar para toda la comunidad','modhide',`data-id="${id}"`,'danger']] : [])]); break; }
-    case 'umenu': sheet([['Copiar enlace del perfil','copylink',`data-u="${uid}"`],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger'], ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
+    case 'umenu': sheet([['Copiar enlace del perfil','copylink',`data-u="${uid}"`],['Reportar cuenta','report',`data-u="${uid}"`,'danger'],(S.blocked.has(uid) ? ['Desbloquear a '+esc(U(uid).h),'unblock',`data-u="${uid}"`] : ['Bloquear a '+esc(U(uid).h),'block',`data-u="${uid}"`,'danger']), ...(LIVE && ADMIN ? [[U(uid).staff ? 'Quitar distinción de staff' : 'Dar distinción de staff','modstaff',`data-u="${uid}"`]] : []), ...(LIVE && ADMIN ? [[U(uid).ver ? 'Quitar verificación por notoriedad' : 'Verificar por notoriedad','modver',`data-u="${uid}"`], [U(uid).member ? 'Quitar membresía Serafine Verificado' : 'Dar membresía Serafine Verificado','modmem',`data-u="${uid}"`]] : [])]); break;
     case 'delask': sheet([['Eliminar definitivamente','delpost',`data-id="${id}"`,'danger']]); break;
     case 'delpost': if (LIVE) liveDelete(id); else S.posts = S.posts.filter(p => p.id !== id); Object.values(S.cols).forEach(arr => { const k = arr.indexOf(id); if (k > -1) arr.splice(k,1); }); save(); if (!ov.hidden) hideOv(); render(); toast('Publicación eliminada'); break;
     case 'pubnow': if (LIVE) { const x = (MY.posts.items||{})[id]; if (x) { x.ts = Date.now(); putMy('posts'); rebuild(true); } } else { P(id).ts = Date.now(); save(); } render(); toast('Publicado'); break;
@@ -2633,7 +2641,7 @@ document.addEventListener('keydown', e => {
   if (ST && !inForm && e.key === ' ') { e.preventDefault(); storyPause(!STP); }
 });
 
-window.addEventListener('hashchange', () => { if (location.hash === '#inicio' || location.hash === '') FEEDORD = null; if (REC && location.hash !== '#mensajes') dmRecStop(false); onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (deepLink()) return; if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (location.hash === '#inicio' || location.hash === '') FEEDORD = null; if (REC && location.hash !== '#mensajes') dmRecStop(false); onDead = !!(history.state && history.state.ovdead); if (onDead) deadHash = location.hash; if (!ov.hidden && $('#gate').hidden) { ovTok = 0; if ($('#dirprev') && !DIR.live) dirStopStream(); hideOv(); } if (location.hash === '#perfil') S.pu = null; if (deepLink()) { scrollTo(0, 0); return; } if (currentView() !== 'mensajes') S.chat = null; PG = {}; render(); scrollTo(0, 0); });
 
 /* =========================================================
    11. MODO COMUNIDAD: datos compartidos y en tiempo real
@@ -2762,7 +2770,7 @@ function rebuild(quiet){ mutTick++;
     users[idOf(u)] = {id:idOf(u), uid:u, h:str(p.h, 30).toLowerCase(), n:str(p.n, 40) || str(p.h, 30), hue:(+p.hue || 0) % 360, cat:str(p.cat, 40) || 'Creador de contenido', bio:str(p.bio, 150),
       links:(Array.isArray(p.links) ? p.links : []).slice(0, 3).map(l => ({t:str(l && l.t, 24), u:safeUrl(l && l.u)})).filter(l => l.u),
       hl:(Array.isArray((((u === MEID ? MY.stories : (R.stories || {})[u]) || {}).hl)) ? (u === MEID ? MY.stories : R.stories[u]).hl : Array.isArray(p.hl) ? p.hl : []).slice(0, 12).filter(h => h && Array.isArray(h.items) && h.items.length).map(h => ({id:str(h.id, 12), t:str(h.t, 20) || 'Destacada', items:h.items.slice(0, 30).filter(x => x && typeof x === 'object')})),
-      av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
+      av:cleanMedia({a:p.av}).a || null, covA:cleanMedia({a:p.covA}).a || null, cov:+p.cov || 907, price:+p.price || null, pc:+p.pc || 0, ver:!!ver[u], fol:(followers[u] || []).length, verReq:+p.verReq || 0, memReq:+p.memReq || 0,
       type:['personal','creador','marca'].includes(p.type) ? p.type : 'creador', vtype:str((R.mod.vtype || {})[u], 20) || null, priv:!!p.priv, susp:!!susp[u], staff:!!(R.mod.staff || {})[u], member:memberActive((R.mod.members || {})[u]), song:cleanSong(p.song),
       vr:p.vr && typeof p.vr === 'object' ? {type:str(p.vr.type, 20), link:safeUrl(p.vr.link), link2:safeUrl(p.vr.link2), why:str(p.vr.why, 300), ts:+p.vr.ts || 0} : null}; });
   if (!users.yo) users.yo = {id:'yo', uid:MEID, h:'tu_usuario', n:'Tú', hue:330, cat:'', bio:'', links:[], fol:0};
@@ -2791,6 +2799,7 @@ function rebuild(quiet){ mutTick++;
   S.subs = new Set(Object.keys(MY.acts.subs || {}).map(idOf));
   S.applied = Object.fromEntries(Object.entries(MY.apps.items || {}).map(([k, v]) => [k, +(v && v.ts) || 1]));
   Object.assign(LV, {acts, followers, likes, cm, sts});
+  if (LIVE && MY.profile && MY.profile.h && loaded.has('posts') && loaded.has('profile')) { const pc = Object.values(MY.posts.items || {}).filter(x => x && !x.arch && !(x.ts > Date.now())).length; if (+MY.profile.pc !== pc) { clearTimeout(rebuild.pct); rebuild.pct = setTimeout(() => { if (MY.profile && +MY.profile.pc !== pc) { MY.profile.pc = pc; putMy('profile'); } }, 2000); } }
   if (PRIV_OK && loaded.has('posts')) { clearTimeout(rebuild.bh); rebuild.bh = setTimeout(blockedHide, 1500); }
   if (DMON()) buildConvos();
   if (!quiet) scheduleRender();
@@ -4007,7 +4016,9 @@ function profileMusic(){
   if (!s || (id !== 'yo' && !canView(id))) { if (PM.owner) stopSong(); return; }
   if (PM.owner === id) return songPill();
   stopSong();
-  if (id !== 'yo' && S.set.pmusic !== false && document.visibilityState === 'visible') playSong(id);
+  /* sin un toque previo el navegador no deja sonar nada: la canción queda lista con su botón de play */
+  const gest = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  if (id !== 'yo' && S.set.pmusic !== false && document.visibilityState === 'visible' && gest) playSong(id);
   else { PM.owner = id; PM.paused = true; songPill(); }
 }
 document.addEventListener('visibilitychange', () => {
