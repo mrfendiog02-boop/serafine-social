@@ -1143,10 +1143,10 @@ video.camv,#camv,.cam video{object-fit:cover}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='29da1676'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='0381700d'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=29da1676"></script>
-<script src="auth.js?v=29da1676"></script>
+<script src="config.js?v=0381700d"></script>
+<script src="auth.js?v=0381700d"></script>
 <script>
 {
 /* =========================================================
@@ -1321,6 +1321,7 @@ const ago = ts => { const m = Math.max(0, (Date.now()-ts)/6e4);
   return m < 1 ? 'ahora' : m < 60 ? 'hace '+Math.floor(m)+' min' : m < 1440 ? 'hace '+Math.floor(m/60)+' h' : m < 10080 ? 'hace '+Math.floor(m/1440)+' d' : 'hace '+Math.floor(m/10080)+' sem'; };
 const fdate = ts => new Date(ts).toLocaleString('es', {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 const av = (u, s=36, ring=null) => {
+  u = u || {n:'', h:'', hue:0};   // mientras carga tu perfil, un avatar vacío en vez de romper la pantalla
   const a = `<span class="av ${u.brand?'brandav':''}" style="--h:${+u.hue||0};width:${s}px;height:${s}px;font-size:${s*.44}px">${u.av ? `<img src="${esc(imgSrc(u.av))}" alt="">` : esc((String(u.n||'?').trim()[0]||'?').toUpperCase())}</span>`;
   if (u.staff && (ring !== null || s >= 40)) return `<span class="ring staffring" style="--rs:${Math.max(9, Math.round(s * .2))}px" title="Equipo de Serafine">${a}</span>`;
   return ring === null ? a : `<span class="ring ${ring?'seen':''}">${a}</span>`;
