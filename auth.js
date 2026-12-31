@@ -359,7 +359,7 @@
     const other = (PROV.apple ? '<button class="btn block" data-l="apple" style="margin-bottom:10px;background:#000;color:#fff">Continuar con Apple</button>' : '')
       + (PROV.google ? '<button class="btn block line" data-l="google" style="margin-bottom:10px">Continuar con Google</button>' : '')
       + (PROV.phone ? '<button class="btn block line" data-l="phone">Continuar con tu teléfono</button>' : '');
-    const legal = `<p class="note" style="text-align:center;margin:16px 0 0">Al continuar aceptas los términos de uso y la política de privacidad de Serafine.</p><p class="credit">Serafine Social · Creado por <b>OPALO. INC</b></p>`;
+    const legal = `<p class="note" style="text-align:center;margin:16px 0 0">Al continuar aceptas los términos de uso y la política de privacidad de Serafine.</p><div class="credit"><div class="maker" aria-label="Creado por OPALO. INC"><small>Creado por</small><span class="opal">OPALO<b>.</b> INC</span></div></div>`;
     const err = msg ? `<p class="err">${esc(msg)}</p>` : '';
     const mail = `<label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required value="${esc(email)}" placeholder="tu@correo.com"></label>`;
     if (step === 'start' && PROV.email) step = 'login';

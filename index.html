@@ -85,9 +85,28 @@ svg.ver{width:17px;height:17px;color:var(--roset);flex:none;vertical-align:-3px;
   background:linear-gradient(150deg,hsl(var(--h) 70% 72%),hsl(calc(var(--h) + 30) 55% 46%))}
 .av.brandav{border-radius:30%}
 .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
-.boot{position:fixed;inset:0;z-index:72;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px}
-.boot p{color:var(--mute);margin:18px 0 0;font-size:15px}
-.boot .btn{margin-top:14px}
+.boot{position:fixed;inset:0;z-index:72;display:grid;grid-template-rows:1fr auto;place-items:center;text-align:center;padding:24px 24px max(22px,env(safe-area-inset-bottom));
+  background:radial-gradient(60% 45% at 50% 38%,light-dark(#ffe3ec,#3a1428) 0%,transparent 70%),radial-gradient(40% 35% at 70% 70%,light-dark(#e8ddff,#21173d) 0%,transparent 70%),var(--bg);overflow:hidden}
+.boot .bt-card{display:flex;flex-direction:column;align-items:center;animation:btIn .7s cubic-bezier(.2,.8,.2,1) both}
+.boot .bt-orb{position:relative;display:grid;place-items:center;width:168px;height:168px}
+.boot .bt-orb::before{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,#ffb8a6,#c3a4ff,#8fd0ff,#ffd98a,#ffb8a6);filter:blur(28px);opacity:.45;animation:btSpin 8s linear infinite}
+.boot .bt-orb::after{content:"";position:absolute;inset:14px;border-radius:50%;background:light-dark(rgba(255,255,255,.72),rgba(30,14,26,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 18px 40px -18px rgba(199,48,106,.45);backdrop-filter:blur(6px)}
+.boot .bt-orb .sl{position:relative;z-index:1}
+.boot .bt-word{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:-.01em;margin:14px 0 0;line-height:1;color:var(--ink)}
+.boot .bt-word span{display:block;font-style:normal;font-family:system-ui,sans-serif;font-weight:700;font-size:12px;letter-spacing:.42em;text-transform:uppercase;margin-top:8px;color:var(--roset);padding-left:.42em}
+.boot .bt-bar{width:132px;height:4px;border-radius:9px;background:light-dark(rgba(42,15,30,.08),rgba(255,255,255,.1));margin:26px 0 0;overflow:hidden}
+.boot .bt-bar i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,#ffb8a6,#c3a4ff,#8fd0ff);animation:btBar 1.4s ease-in-out infinite}
+.boot p{color:var(--mute);margin:14px 0 0;font-size:14px;max-width:300px}
+.boot .btn{margin-top:16px}
+.maker{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:10px}
+.maker small{font:600 10px/1 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);padding-left:.3em}
+.opal{font:800 15px/1.2 system-ui,sans-serif;letter-spacing:.28em;padding-left:.28em;background:linear-gradient(100deg,light-dark(#7a55d4,#c9b8ff) 0%,light-dark(#2683b5,#9fe3ff) 22%,light-dark(#c23f78,#ffd1e6) 44%,light-dark(#a8761c,#fff1c4) 58%,light-dark(#24906d,#b5f0da) 74%,light-dark(#7a55d4,#c9b8ff) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:opal 6s ease-in-out infinite;filter:drop-shadow(0 1px 0 light-dark(rgba(255,255,255,.8),rgba(0,0,0,.4)))}
+.opal b{font-weight:800}
+@keyframes btIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes btSpin{to{transform:rotate(360deg)}}
+@keyframes btBar{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+@keyframes opal{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.boot .bt-orb::before,.boot .bt-bar i,.opal,.boot .bt-card{animation:none}.boot .bt-bar i{width:100%;opacity:.6}}
 .welcome{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;text-align:center;margin-bottom:26px}
 .welcome h2{font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;margin:12px 0 6px}
 .welcome p{color:var(--mute);margin:0 auto 18px;max-width:380px}
@@ -1143,10 +1162,10 @@ video.camv,#camv,.cam video{object-fit:cover}
   <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M17 21H6a3 3 0 0 1-3-3V7"/></symbol>
 </svg>
 
-<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='0381700d'</script>
+<script>window.SERAFINE_LIVE_ONLY=true;window.SERAFINE_BUILD='f45423ee'</script>
 <script src="lib/supabase-2.119.0.js"></script>
-<script src="config.js?v=0381700d"></script>
-<script src="auth.js?v=0381700d"></script>
+<script src="config.js?v=f45423ee"></script>
+<script src="auth.js?v=f45423ee"></script>
 <script>
 {
 /* =========================================================
@@ -1232,7 +1251,8 @@ const FILTERS = [
 ];
 const PRO_VFX = new Set(['Clean Girl','Golden Hour','Editorial','Film 35 mm','Hollywood','Glam','Pasarela','Miami','París','Luxe Noche','Tokio Neón','Velvet Rosé']);
 const MAKER = 'OPALO. INC';
-const credit = () => `<p class="credit">Serafine Social · Creado por <b>${MAKER}</b></p>`;
+const makerMark = () => `<div class="maker" aria-label="Creado por OPALO. INC"><small>Creado por</small><span class="opal">OPALO<b>.</b> INC</span></div>`;
+const credit = () => `<div class="credit">${makerMark()}</div>`;
 const REPORTS = ['Es spam','Desnudos o contenido sexual','Acoso o bullying','Discurso de odio','Violencia o amenazas','Información falsa','Estafa o fraude','Infringe derechos de autor','Otro motivo'];
 /* filtro básico de comentarios ofensivos (ampliable en el servidor) */
 const BAD = /\b(idiota|est[uú]pid[oa]s?|imb[eé]cil(es)?|basura|asco|in[uú]til(es)?|muérete|fe[oa]s?\s+de\s+mierda|mierda|tont[oa]s?)\b/i;
@@ -2192,7 +2212,7 @@ window.SERAFINE_HERO = () => `<aside class="ghero" aria-label="Qué es Serafine"
     <li><span>${ic('wand')}</span><div><b>Para creadores</b><small>Directos con invitados, filtros pro, panel y suscripciones.</small></div></li>
     <li><span>${ic('brief')}</span><div><b>Para marcas</b><small>Colaboraciones con creadores y etiquetas claras de contenido pagado.</small></div></li>
   </ul>
-  <p class="gh-f">Serafine Social · Creado por <b>OPALO. INC</b></p></aside>`;
+  <div class="gh-f">${makerMark()}</div></aside>`;
 function showGate(prefill){
   const g = $('#gate'); g.hidden = false;
   g.innerHTML = `<div class="gwrap">${window.SERAFINE_HERO()}<div class="card"><div class="brand">${logo3d(144)}<span><b>Serafine</b><small>social</small></span></div>
@@ -3137,7 +3157,8 @@ document.addEventListener('focusout', () => { if (pend) setTimeout(scheduleRende
 /* arranque del modo comunidad */
 function bootScreen(msg, demoBtn){
   let b = $('#boot'); if (!b) { b = document.createElement('div'); b.id = 'boot'; b.className = 'boot'; document.body.appendChild(b); }
-  b.innerHTML = `<div>${logo3d(120)}<p>${esc(msg)}</p>${demoBtn ? '<button class="btn line" data-act="demo">Ver la demostración</button>' : ''}</div>`;
+  b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+  b.innerHTML = `<div class="bt-card"><div class="bt-orb">${logo3d(112)}</div><h1 class="bt-word">Serafine<span>social</span></h1><div class="bt-bar" aria-hidden="true"><i></i></div><p>${esc(msg)}</p>${demoBtn ? '<button class="btn line" data-act="demo">Ver la demostración</button>' : ''}</div>${makerMark()}`;
 }
 const hideBoot = () => { const b = $('#boot'); if (b) b.remove(); };
 /* protección de fotos y videos: bloquea el menú al mantener pulsado o con clic derecho, y arrastrarlos fuera */
